@@ -1,0 +1,78 @@
+/* Shared by the Hub and both legacy module documents. */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f9fd;
+  --card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #f4f8ff;
+  --surface-hover: #f4eff9;
+  --tx: #17304e;
+  --mut: #4f647c;
+  --faint: #5b6d86;
+  /* Demo Property brand purple, taken from the logo. */
+  --pri: #54247d;
+  --pri-hover: #431a66;
+  --pri2: #f3ecfa;
+  --pri-deep: #3b1a5c;
+  --line: #dde6f0;
+  --control-border: #8796ad;
+  --line-strong: #b9cce1;
+  --ok: #176b49;
+  --ok-bg: #e9f7ef;
+  --bad: #b52d26;
+  --bad-bg: #fff0ed;
+  --warning: #86500e;
+  --warning-bg: #fff4df;
+  --on-accent: #ffffff;
+  --overlay: rgb(18 33 38 / 38%);
+  --shadow-overlay: 0 12px 36px rgb(22 39 43 / 12%);
+  --font-workspace: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --surface: var(--card);
+  --text: var(--tx);
+  --border: var(--line);
+  --accent: var(--pri);
+  --success: var(--ok);
+  --danger: var(--bad);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-1: 6px;
+  --radius-2: 10px;
+  --radius-3: 14px;
+  /* One size for buttons and fields in the Hub and both embedded modules (UI-21). */
+  --control-radius: 8px;
+  --control-h: 40px;
+  --motion-fast: 120ms;
+  --motion-panel: 200ms;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17212f;
+  --card: #202d3e;
+  --surface-raised: #29394c;
+  --surface-soft: #243448;
+  --surface-hover: #2c2a40;
+  --tx: #edf3fb;
+  --mut: #becce0;
+  --faint: #a3b5cc;
+  --pri: #c9a8f2;
+  --pri-hover: #dcc5f8;
+  --pri2: #33284a;
+  --pri-deep: #e2d3f7;
+  --line: #3a4d63;
+  --control-border: #6b7f99;
+  --line-strong: #607792;
+  --ok: #a3e2be;
+  --ok-bg: #254938;
+  --bad: #ffc0b8;
+  --bad-bg: #563431;
+  --warning: #f0cc96;
+  --warning-bg: #514128;
+  --on-accent: #1e1030;
+  --overlay: rgb(0 0 0 / 56%);
+  --shadow-overlay: 0 12px 36px rgb(0 0 0 / 28%);
+}

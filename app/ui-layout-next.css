@@ -1,0 +1,109 @@
+/* Layout and component refinements, batch 2. */
+.stage #noi-dung { width: 100%; }
+.page { max-width: 1480px; margin-inline: auto; }
+.module-page-heading { max-width: 100ch; }
+.dash { width: 100%; }
+.overview-heading { align-items: center; }
+.dashboard-insights { display: grid; gap: 14px; }
+.dashboard-insights > .section-heading { margin-bottom: 0; }
+.insight-metrics { align-items: stretch; }
+.insight-metric-top { min-height: 36px; }
+.insight-signal-panel { margin-top: 0; }
+.insight-signals { column-gap: 22px; }
+.insight-breakdown { margin-top: 0; }
+.insight-breakdown-card { display: flex; flex-direction: column; }
+.insight-breakdown-card .insight-trend { margin-top: auto; }
+.today-grid { align-items: stretch; }
+.today-item { height: 100%; }
+.quick-links { align-items: stretch; }
+.quick-links a { min-width: min(100%, 190px); }
+.module-directory { min-width: 0; }
+.directory-heading { align-items: center; }
+.directory-summary { min-height: 38px; }
+.directory-grid { align-items: stretch; }
+.module-row { height: 100%; }
+.module-symbol { display: inline-grid; place-items: center; width: 32px; height: 32px; }
+.module-row-link { display: grid; align-content: start; }
+.module-title-row { min-height: 23px; }
+.recent-section { border-top: 1px solid var(--line); }
+.recent-links { align-items: center; }
+.app-screen { width: 100%; }
+.module-shell-tabs { min-width: 0; }
+.fn-group { min-width: 0; }
+.app-body { min-width: 0; }
+.panel.pad { min-width: 0; }
+.form-grid { min-width: 0; }
+.editor-board { align-items: start; }
+.ticket-workspace { grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.5fr); }
+.ticket-queue { min-width: 0; }
+.ticket-detail { min-width: 0; }
+.patrol-coverage-summary > div { min-width: 0; }
+.patrol-export-preview { max-width: 900px; }
+.report-open { align-items: end; }
+.report-snapshot > div { min-width: 0; }
+.access-workspace { min-width: 0; }
+.access-summary > div { min-width: 0; }
+.login-panel { max-width: 560px; }
+.side-user { flex: none; }
+@media (max-width: 1100px) {
+  .ticket-workspace { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr); }
+  .insight-signals { column-gap: 12px; }
+}
+@media (max-width: 900px) {
+  .overview-heading { align-items: flex-start; }
+  .directory-heading { align-items: stretch; }
+  .module-symbol { flex: none; }
+}
+@media (max-width: 700px) {
+  .ticket-workspace { display: block; }
+  .insight-breakdown-card { min-height: 0; }
+  .insight-breakdown-card .insight-trend { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .dashboard-insights { gap: 12px; }
+  .module-row { height: auto; }
+  .quick-links a { min-width: 0; }
+  .recent-links { gap: 8px 18px; }
+  .report-open { align-items: stretch; }
+}
+/* Placeholder cards while home figures stream in. */
+.insight-skeleton { min-height: 132px; border-radius: var(--radius-3); background: linear-gradient(90deg, var(--surface-soft) 0%, var(--surface-hover) 50%, var(--surface-soft) 100%); background-size: 200% 100%; animation: insight-shimmer 1.4s ease-in-out infinite; }
+@keyframes insight-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .insight-skeleton { animation: none; } }
+
+/* Login hero: a confident brand panel instead of an empty tint. */
+.login-split:has(.login-brand) .login-hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #54247d 0%, #3b1a5c 100%); border-right: 0; color: #f6f0fc; }
+.login-split:has(.login-brand) .login-hero::after { content: ""; position: absolute; right: -12%; bottom: -10%; width: 70%; aspect-ratio: 416 / 304; background: url("/brand/logo-dark.svg") no-repeat center / contain; opacity: .08; pointer-events: none; }
+.login-split:has(.login-brand) .login-brand-title { color: #ffffff; }
+.login-split:has(.login-brand) .login-hero-copy { color: #e3d6f2; }
+.login-hero ul.login-hero-points { list-style: none; display: grid; gap: 14px; margin: 28px 0 0; padding: 0; max-width: 38ch; }
+.login-hero .login-hero-points li { display: grid; gap: 2px; padding: 0 0 0 16px; border-bottom: 0; border-left: 2px solid rgb(255 255 255 / 28%); }
+.login-hero-points strong { color: #ffffff; font-size: 15px; font-weight: 650; }
+.login-hero-points span { color: #d9c9ec; font-size: 14px; line-height: 1.5; }
+.login-hero-foot { position: relative; z-index: 1; grid-row: 3; align-self: end; margin: 0; padding-bottom: 28px; color: #bfa8da; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="dark"] .login-split:has(.login-brand) .login-hero { background: linear-gradient(160deg, #2a1840 0%, #1a1226 100%); }
+
+/* Finance single scroll (FinanceHost only). FinanceHost measures the space left below the Hub
+   header/function rows and above the fixed phone tab bar (safe-area padding included), sets it
+   as --finance-fit-h and adds .finance-host--fit; when that space is usable it also adds
+   html.ap-finance-fit. The iframe then fills the viewport exactly and only the legacy app's own
+   <main> scrolls. TasksHost shares .finance-host but never gets these classes. Screen only, so
+   print (usePrintFrame) is untouched. */
+@media screen {
+  .finance-host.finance-host--fit .finance-stage { flex: none; height: var(--finance-fit-h); min-height: 0; }
+  .finance-host.finance-host--fit .finance-stage > iframe:not(.is-parked) { height: 100%; }
+  .app .stage:has(.finance-host.finance-host--fit) { height: auto; min-height: 0; }
+  html.ap-finance-fit, html.ap-finance-fit body { overflow: hidden; overscroll-behavior: none; }
+}
+
+/* Finance focus mode: while the budget entry grid is open, the module header, finance tabs and page
+   padding are hidden so the iframe fills the viewport below the top nav (html.ap-finance-focus is set
+   by FinanceHost on an "ap:focus" message from the frame and removed when it closes). */
+@media screen {
+  html.ap-finance-focus .finance-page > .module-header,
+  html.ap-finance-focus .finance-host > :not(iframe):not(.finance-stage) { display: none !important; }
+  html.ap-finance-focus .finance-stage > :not(iframe) { display: none !important; }
+  html.ap-finance-focus .finance-stage > iframe { position: static !important; width: 100% !important; height: 100% !important; opacity: 1 !important; pointer-events: auto !important; }
+  html.ap-finance-focus .finance-page, html.ap-finance-focus .finance-host { padding: 0 !important; margin: 0 !important; gap: 0 !important; }
+  html.ap-finance-focus .finance-host iframe { border-radius: 0 !important; border: 0 !important; }
+}

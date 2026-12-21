@@ -1,0 +1,73 @@
+/* Neutral surfaces now live in public/workspace-tokens.css (shared with the embedded modules). */
+:root[data-theme="dark"] .module-experimental { border-color: #8b7542; background: #493c25; color: #f2d9a5; }
+body { font-size: 15px; line-height: 1.58; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.page h1 { font-size: clamp(25px, 2.2vw, 31px); }
+.overview-heading h1 { font-size: clamp(26px, 2.5vw, 36px); }
+.overview-description { font-size: 14px; }
+.module-page-heading .lede { font-size: 14px; }
+.breadcrumbs { color: var(--mut); }
+.breadcrumbs > span[aria-current="page"] { color: var(--tx); }
+.brand-words strong { font-size: 13px; }
+.brand-words small { font-size: 12px; }
+.nav-section h2 { color: var(--mut); }
+.side-nav a { color: var(--mut); font-weight: 600; }
+.side-nav a.on { color: var(--pri); }
+.side-user .who b { color: var(--tx); }
+.side-user .who small { color: var(--mut); }
+.directory-heading h2 { font-size: 22px; font-weight: 700; }
+.directory-tabs button { color: var(--mut); }
+.directory-tabs button.on { color: var(--pri); }
+.module-category { text-transform: uppercase; font-size: 11px; }
+.module-title-row h3, .module-row-link h3 { color: var(--tx); font-weight: 700; }
+.module-row-link p { color: var(--mut); }
+.insight-metric-label { color: var(--mut); font-weight: 700; }
+.insight-metric strong { color: var(--tx); font-variant-numeric: tabular-nums; }
+.insight-metric small { color: var(--mut); }
+.insight-signal strong { color: var(--tx); }
+.insight-signal small { color: var(--mut); }
+.insight-breakdown-card > strong { color: var(--tx); }
+.today-item strong { color: var(--tx); }
+.today-item small { color: var(--mut); }
+.panel h2, .panel.pad h2 { color: var(--tx); font-weight: 700; }
+.hint-line, .note { color: var(--mut); }
+.primary, .secondary, .danger { letter-spacing: .005em; }
+.field > span, .labeled > span { line-height: 1.45; }
+.field input, .labeled input, .labeled select, .labeled textarea { font-size: 14px; }
+.it b, .plain b, .mtext b { color: var(--tx); }
+.it small, .plain small, .mtext small { color: var(--mut); }
+.pill, .open, .role { letter-spacing: .01em; }
+.access-table { font-variant-numeric: tabular-nums; }
+.access-table th { letter-spacing: .02em; }
+.report-snapshot strong, .patrol-coverage-summary strong { font-variant-numeric: tabular-nums; }
+.login-panel h2 { letter-spacing: -.025em; }
+.login-help { line-height: 1.7; }
+.text-size-select { display: inline-flex; align-items: center; gap: 7px; flex: none; color: var(--mut); font-size: 12px; }
+.text-size-select select { min-height: 36px; padding: 4px 22px 4px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--tx); cursor: pointer; }
+.text-size-select.in-menu { display: none; }
+:root[data-text-size="compact"] body { font-size: 14px; }
+:root[data-text-size="compact"] .side-nav a { font-size: 13px; }
+:root[data-text-size="compact"] .page h1 { font-size: 24px; }
+:root[data-text-size="compact"] .overview-heading h1 { font-size: 26px; }
+:root[data-text-size="compact"] :is(.module-row-link p, .insight-metric small, .today-item small, .hint-line) { font-size: 11px; }
+:root[data-text-size="large"] body { font-size: 17px; }
+:root[data-text-size="large"] .side-nav a { font-size: 15px; }
+:root[data-text-size="large"] .page h1 { font-size: clamp(28px, 2.5vw, 35px); }
+:root[data-text-size="large"] .overview-heading h1 { font-size: clamp(29px, 2.7vw, 39px); }
+:root[data-text-size="large"] :is(.overview-description, .module-page-heading .lede, .module-row-link p, .insight-metric small, .today-item small, .hint-line) { font-size: 14px; }
+:root[data-text-size="large"] :is(.insight-metric-label, .insight-signal strong, .it b, .plain b, .mtext b) { font-size: 15px; }
+:root[data-text-size="large"] :is(.field input, .labeled input, .labeled select, .labeled textarea, .primary, .secondary) { font-size: 15px; }
+:root[data-text-size="large"] .insight-metric strong { font-size: clamp(23px, 2.15vw, 31px); }
+@media (max-width: 900px) {
+  .chrome-tools > .text-size-select { display: none; }
+  .text-size-select.in-menu { display: flex; justify-content: space-between; padding: 4px 5px; }
+}
+@media (max-width: 600px) {
+  .overview-description { font-size: 13px; }
+  .directory-heading h2 { font-size: 20px; }
+  :root[data-text-size="large"] .insight-metric strong { font-size: 24px; }
+}
+@media print {
+  :root, :root[data-theme] { --bg: #fff; --card: #fff; --tx: #162d48; --mut: #40576f; --line: #c7d1dc; }
+}

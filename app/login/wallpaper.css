@@ -1,0 +1,18 @@
+body .login-split.login-wallpaper {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);grid-template-rows:minmax(0,1fr);gap:24px;min-height:100svh;padding:clamp(20px,3vw,48px);background:#edf1f5;overflow:hidden;}
+.login-wallpaper-image {position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:left center;pointer-events:none;}
+body .login-split.login-wallpaper::before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 25%,rgb(245 247 250 / 10%) 50%,rgb(245 247 250 / 68%) 100%);pointer-events:none;}
+body .login-split.login-wallpaper .login-hero {position:relative;z-index:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0;background:transparent;border:0;overflow:visible;color:var(--tx);}
+body .login-split.login-wallpaper .login-hero::after {display:none;}
+body .login-wallpaper .login-hero-copyblock {grid-row:auto;display:grid;gap:10px;width:min(440px,100%);padding:22px 24px;background:var(--card);background:color-mix(in srgb,var(--card) 93%,transparent);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px rgb(20 30 45 / 8%);backdrop-filter:blur(10px);}
+body .login-split.login-wallpaper .login-brand-title {color:var(--tx);font-size:clamp(24px,2.4vw,34px);line-height:1.25;}
+body .login-split.login-wallpaper .login-hero-copy {max-width:42ch;margin:0;color:var(--mut);font-size:14px;line-height:1.65;}
+body .login-split.login-wallpaper .login-panel {position:relative;z-index:2;grid-row:1;align-self:center;justify-self:center;min-width:0;width:min(460px,100%);max-width:460px;padding:32px 34px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px rgb(20 30 45 / 10%);}
+body .login-wallpaper .login-title-row {align-items:flex-start;justify-content:space-between;}
+body .login-wallpaper .login-title-row h1 {margin:0;font-size:clamp(23px,2vw,29px);}
+body .login-wallpaper .login-brand {margin-bottom:20px;}
+body .login-wallpaper .login-panel .lede {font-size:14px;line-height:1.6;}
+:root[data-theme="dark"] body .login-split.login-wallpaper .login-hero {background:transparent;}
+:root[data-theme="dark"] body .login-split.login-wallpaper::before {background:linear-gradient(90deg,rgb(15 23 42 / 8%),rgb(15 23 42 / 30%));}
+@media(max-width:960px){body .login-split.login-wallpaper {grid-template-columns:minmax(0,1fr);gap:0;padding:28px;}body .login-split.login-wallpaper .login-hero {display:none;}body .login-split.login-wallpaper::before {background:rgb(245 247 250 / 38%);}body .login-wallpaper .login-wallpaper-image {object-position:28% center;}}
+@media(max-width:480px){body .login-split.login-wallpaper {padding:24px 16px;}body .login-split.login-wallpaper .login-panel {padding:24px 22px;border-radius:14px;}body .login-wallpaper .login-panel .company-logo {width:112px;}body .login-wallpaper .login-title-row h1 {font-size:24px;}body .login-wallpaper .login-title-row {gap:8px;}}
+@media(max-width:350px){body .login-split.login-wallpaper {padding:16px 10px;}body .login-split.login-wallpaper .login-panel {padding:22px 16px;}body .login-wallpaper .login-title-row h1 {font-size:21px;}}

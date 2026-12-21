@@ -1,0 +1,22 @@
+@import "../public/workspace-fonts.css";
+@import "../public/workspace-tokens.css";
+@import "./workspace.css";
+@import "./ui-polish.css";
+@import "./ui-layout-next.css";
+@import "./ux-feedback.css";
+@import "./theme-type.css";
+@import "./structure.css";
+/* Xem phạm vi trước khi xuất báo cáo tài chính. */
+.finance-export-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: #102740a8; }
+.finance-export-dialog { width: min(100%, 480px); max-height: min(80vh, 700px); overflow: auto; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--tx); box-shadow: 0 24px 60px #10274044; }
+.finance-export-dialog h2 { margin: 0 0 14px; font-size: 20px; }
+.finance-export-dialog p { margin: 0 0 12px; }
+.finance-export-dialog ul { margin: 0; padding: 12px 12px 12px 30px; border-radius: 10px; background: var(--surface-soft); line-height: 1.7; }
+.finance-export-dialog .finance-export-note { margin-top: 12px; color: var(--mut); font-size: 13px; }
+.finance-export-dialog > div { display: flex; justify-content: flex-end; gap: 10px; }
+.finance-export-dialog button { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--pri); font: inherit; font-weight: 650; cursor: pointer; }
+.finance-export-dialog button:last-child { border-color: var(--pri); background: var(--pri); color: var(--on-accent); }
+html.i18n-pending body { visibility: hidden; }
+
+/* Share the same font URLs with embedded apps, so browser cache is reused. */
+body { font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; }

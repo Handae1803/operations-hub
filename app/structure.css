@@ -1,0 +1,363 @@
+/*
+ * Page structure for the Hub, by tier:
+ *   1. Shell: breadcrumbs (Trang chính › Nhóm › Phân hệ)
+ *   2. Home: greeting, figures, modules grouped by domain
+ *   3. Directory: domain → module → functions (areas)
+ *   4. Module header shared by every module
+ *   5. Admin frame with its own second-level navigation
+ * Loaded last from globals.css so these rules are the final word on layout.
+ */
+
+/* 1. Breadcrumbs ---------------------------------------------------------- */
+.breadcrumbs .crumb { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--mut); }
+.breadcrumbs .crumb a { color: var(--mut); text-decoration: none; }
+.breadcrumbs .crumb a:hover { color: var(--pri); text-decoration: underline; }
+.breadcrumbs .crumb svg { flex: none; opacity: .6; }
+.breadcrumbs > span[aria-current="page"] { color: var(--tx); font-weight: 700; }
+@media (max-width: 1100px) { .breadcrumbs .crumb:first-child { display: none; } }
+
+/* Shared eyebrow above page titles */
+.overview-eyebrow { margin: 0 0 6px; color: var(--pri); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.overview-eyebrow::first-letter { text-transform: uppercase; }
+.overview-heading h1 { font-weight: 700; }
+.overview-description { font-size: 14px; max-width: 70ch; line-height: 1.55; }
+
+/* 2. Home: domain cards --------------------------------------------------- */
+.home-domains { margin: 8px 0 32px; }
+.home-domains .section-heading h2 { font-size: 18px; font-weight: 700; }
+.home-domain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.home-domain { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--card); box-shadow: 0 1px 2px rgb(23 43 77 / 4%); overflow: hidden; }
+.home-domain > header, .directory-group-head { display: flex; align-items: flex-start; gap: 12px; }
+.home-domain > header { padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+.home-domain h3, .directory-group-head h3 { margin: 0; color: var(--tx); font-size: 15px; font-weight: 700; }
+.home-domain header p, .directory-group-head p { margin: 2px 0 0; color: var(--mut); font-size: 13px; line-height: 1.4; }
+.home-domain-icon { display: inline-grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--pri2); color: var(--pri); }
+.home-domain ul { list-style: none; margin: 0; padding: 6px; }
+.home-domain li a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border-radius: 10px; color: var(--tx); text-decoration: none; }
+.home-domain li a > svg:first-child { color: var(--mut); }
+.home-domain li a > svg:last-child { color: var(--faint); opacity: 0; transition: opacity var(--motion-fast); }
+.home-domain li a:hover, .home-domain li a:focus-visible { background: var(--surface-hover); }
+.home-domain li a:hover > svg, .home-domain li a:focus-visible > svg { color: var(--pri); opacity: 1; }
+.home-domain li b { display: block; font-size: 14px; font-weight: 650; }
+.home-domain li small { display: block; overflow: hidden; color: var(--mut); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.home-domain li em { padding: 2px 8px; border-radius: 99px; background: var(--warning-bg); color: var(--warning); font-size: 11px; font-style: normal; font-weight: 700; }
+
+/* 3. Directory: group header + functions inside each module ---------------- */
+.hub-directory-group { margin-top: 8px; }
+.directory-group-head { margin: 24px 0 -8px; }
+.module-areas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; }
+.module-areas li { padding: 3px 9px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface-soft); color: var(--mut); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.module-row:hover .module-areas li { border-color: var(--line-strong); }
+
+/* 4. Module header --------------------------------------------------------- */
+.module-header { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px 24px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+.module-header-icon { display: inline-grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--pri2); color: var(--pri); }
+.module-header-copy { min-width: 0; }
+.module-header-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 2px; color: var(--mut); font-size: 12px; font-weight: 600; }
+.module-header-eyebrow a { color: var(--pri); font-weight: 700; letter-spacing: .03em; text-decoration: none; text-transform: uppercase; }
+.module-header-eyebrow a:hover { text-decoration: underline; }
+.module-header h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--tx); font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.module-header-sub { margin: 2px 0 0; color: var(--mut); font-size: 13px; }
+.module-header-badge { padding: 2px 9px; border-radius: 99px; background: var(--warning-bg); color: var(--warning); font-size: 11px; font-weight: 700; letter-spacing: 0; }
+.finance-page { flex-direction: column; }
+.page.app-page > .module-header, .incident-page > .module-header { margin: 0 0 20px; border: 1px solid var(--line); border-radius: var(--radius-3); }
+.incident-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.incident-toolbar p { margin: 0; color: var(--mut); font-size: 14px; }
+@media (max-width: 900px) {
+  .module-header { padding: 12px 16px; gap: 12px; }
+  .module-header-icon { width: 36px; height: 36px; }
+  .module-header h1 { font-size: 17px; }
+  .module-header-sub { display: none; }
+  .page.app-page > .module-header, .incident-page > .module-header { margin-bottom: 14px; }
+}
+
+/* 5. Admin frame ------------------------------------------------------------ */
+.admin-frame > .admin-frame-head { padding: 20px 36px 0; border-bottom: 1px solid var(--line); background: var(--card); }
+.admin-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.admin-nav::-webkit-scrollbar { display: none; }
+.admin-nav a { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 2px solid transparent; color: var(--mut); font-size: 14px; font-weight: 600; text-decoration: none; }
+.admin-nav a:hover { color: var(--tx); }
+.admin-nav a.on { border-bottom-color: var(--pri); color: var(--pri); }
+@media (max-width: 900px) { .admin-frame > .admin-frame-head { padding: 14px 16px 0; } }
+
+/* 6. Thanh điều hướng ngang (màn hình rộng) ---------------------------------
+   Từ 1100px: thanh bên ẩn, nội dung dùng hết chiều ngang; dưới 1100px giữ thanh bên / menu trượt. */
+.topnav { display: none; }
+@media (min-width: 1100px) {
+  .app .side, .app .nav-scrim { display: none; }
+  .app .stage { margin-left: 0; }
+  .topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgb(23 43 77 / 3%); }
+  .app .chrome { position: static; min-height: 44px; padding-block: 0; background: transparent; border-bottom: 0; box-shadow: none; }
+  .app .chrome .chrome-tools, .app .chrome .mobile-menu { display: none; }
+  .stage:has(.finance-page) { height: auto; }
+}
+.topnav-brand { display: flex; align-items: center; flex: none; padding: 4px; border-radius: 10px; }
+.topnav-brand img { width: 48px; height: auto; }
+.topnav-brand:hover { background: var(--surface-soft); }
+.topnav-menus { display: flex; align-items: stretch; gap: 2px; min-width: 0; align-self: stretch; }
+.topnav-item { position: relative; display: flex; align-items: stretch; }
+.topnav-item > button { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--mut); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.topnav-item > button svg { transform: rotate(90deg); opacity: .55; transition: transform var(--motion-fast); }
+.topnav-item > button:hover, .topnav-item.is-open > button { color: var(--tx); background: var(--surface-soft); }
+.topnav-item.is-open > button svg { transform: rotate(-90deg); }
+.topnav-item.is-active > button { color: var(--pri); border-bottom-color: var(--pri); }
+.topnav-panel { position: absolute; top: calc(100% + 1px); left: 0; z-index: 40; display: grid; gap: 6px; min-width: 380px; max-width: min(640px, 90vw); padding: 10px; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: var(--card); box-shadow: var(--shadow-overlay); }
+.topnav-panel.is-right { left: auto; right: 0; min-width: 260px; border-radius: 14px; top: calc(100% + 8px); }
+.topnav-panel-head { display: flex; align-items: center; gap: 8px; margin: 2px 6px 4px; color: var(--mut); font-size: 12.5px; }
+.topnav-panel-head svg { color: var(--pri); }
+.topnav-panel-list { display: grid; gap: 2px; }
+.topnav-panel-list.is-grid { grid-template-columns: repeat(2, minmax(250px, 1fr)); }
+.topnav-panel-list a { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: 10px; color: var(--tx); text-decoration: none; }
+.topnav-panel-list a:hover, .topnav-panel-list a:focus-visible { background: var(--surface-hover); }
+.topnav-panel-list a.on { background: var(--pri2); }
+.topnav-entry-icon { display: inline-grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--pri2); color: var(--pri); }
+.topnav-entry-copy { display: grid; gap: 2px; min-width: 0; }
+.topnav-entry-copy b { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; font-weight: 650; }
+.topnav-entry-copy em { padding: 1px 7px; border-radius: 99px; background: var(--warning-bg); color: var(--warning); font-size: 11px; font-style: normal; font-weight: 700; }
+.topnav-entry-copy small { color: var(--mut); font-size: 12.5px; line-height: 1.4; }
+.topnav-panel-foot { padding: 8px 10px 4px; border-top: 1px solid var(--line); color: var(--pri); font-size: 13px; font-weight: 600; text-decoration: none; }
+.topnav-tools { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0; }
+.topnav-search { position: relative; display: flex; align-items: center; gap: 8px; width: clamp(160px, 16vw, 260px); min-height: 38px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-soft); color: var(--mut); }
+.topnav-search:focus-within { border-color: var(--pri); background: var(--card); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 14%, transparent); }
+.topnav-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--tx); font: inherit; font-size: 13.5px; outline: none; }
+.topnav-search kbd { padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--faint); font: 11px/1.6 ui-monospace, monospace; }
+.topnav-search:focus-within kbd { display: none; }
+.topnav-search-results { position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; display: grid; width: max(100%, 300px); padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow-overlay); }
+.topnav-search-results a { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--tx); text-decoration: none; }
+.topnav-search-results a:hover, .topnav-search-results a:focus-visible { background: var(--surface-hover); }
+.topnav-search-results span { display: grid; }
+.topnav-search-results small { color: var(--mut); font-size: 12px; }
+.topnav-search-results p { margin: 6px 10px; color: var(--mut); font-size: 13px; }
+.topnav-tools .project-control select { max-width: 220px; min-height: 38px; }
+.topnav-user > button { gap: 4px; padding: 0 4px; border-bottom: 0; border-radius: 99px; }
+.topnav-user > button:hover, .topnav-user.is-open > button { background: var(--surface-soft); }
+.topnav .av, .topnav-user-head .av { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 99px; background: var(--pri2); color: var(--pri); font-size: 13px; font-weight: 700; }
+.topnav-user-head { display: flex; gap: 10px; align-items: center; padding: 6px 6px 10px; border-bottom: 1px solid var(--line); }
+.topnav-user-head span:last-child { display: grid; min-width: 0; }
+.topnav-user-head b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topnav-user-head small { color: var(--mut); font-size: 12px; }
+.topnav-user-link { display: flex; gap: 10px; align-items: center; padding: 9px 8px; border-radius: 8px; color: var(--tx); font-size: 14px; text-decoration: none; }
+.topnav-user-link:hover { background: var(--surface-hover); }
+.me-security { scroll-margin-top: 85px; }
+.topnav-user-settings { display: grid; gap: 8px; padding: 8px; border-radius: 10px; background: var(--surface-soft); }
+.topnav-user-settings .text-size-select, .topnav-user-settings .appearance-select { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.topnav .topnav-logout { justify-content: center; width: 100%; min-height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--tx); font: inherit; font-weight: 600; cursor: pointer; }
+@media (min-width: 1100px) and (max-width: 1550px) {
+  .topnav { gap: 0 10px; flex-wrap: wrap; }
+  .topnav-menus { flex-shrink: 0; min-height: 56px; }
+  .topnav-tools { flex-shrink: 0; min-height: 48px; }
+  .topnav-item > button { padding: 0 9px; font-size: 13.5px; }
+  .topnav-search { width: 150px; }
+  .topnav-tools .project-control select { max-width: 160px; }
+}
+
+/* 7. Trang chính: đầu phần số liệu gọn, thẻ chỉ số dày đặc hơn trên màn hình rộng */
+.insights-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.insights-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.insights-head .insights-updated { color: var(--mut); font-size: 13px; }
+.insights-head .insights-refresh { margin-left: auto; }
+.dashboard-insights .insight-metrics { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.dashboard-insights .insight-metric { min-height: 0; padding: 14px 16px; gap: 6px; }
+.dashboard-insights .insight-metric-top { display: flex; align-items: center; justify-content: space-between; }
+.dashboard-insights .insight-metric-icon { width: 30px; height: 30px; border-radius: 8px; }
+.dashboard-insights .insight-metric-top > svg:last-child { opacity: 0; transition: opacity var(--motion-fast); }
+.dashboard-insights .insight-metric:hover .insight-metric-top > svg:last-child, .dashboard-insights .insight-metric:focus-visible .insight-metric-top > svg:last-child { opacity: 1; }
+.dashboard-insights .insight-metric strong { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
+.overview-heading { margin-bottom: 18px; }
+@media (min-width: 1100px) { .dash, .page { max-width: 1600px; } }
+@media (min-width: 1100px) { .app .chrome.is-home { display: none; } .app .chrome.is-home + * .overview-heading, .page.home { padding-top: 8px; } }
+
+/* 8. Chuyển ngôn ngữ VI / EN / KO */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line, #d9dee5); border-radius: 999px; background: var(--card, #fff); flex: 0 0 auto; }
+.lang-switch button { min-width: 34px; min-height: 30px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: var(--mut, #5b6573); font: inherit; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; cursor: pointer; line-height: 1; }
+.lang-switch button:hover { color: var(--tx, #1c2430); background: var(--hover, rgba(15, 40, 80, .06)); }
+.lang-switch button.on { background: var(--pri, #54247d); color: var(--on-accent, #fff); }
+.lang-switch button:focus-visible { outline: 2px solid var(--pri, #0b3d75); outline-offset: 1px; }
+.login-title-row .lang-switch { margin-left: auto; }
+@media (max-width: 520px) { .lang-switch button { min-width: 30px; padding: 0 7px; font-size: 12px; } }
+
+/* 9. Tài khoản cuối thanh bên: tên và vai trò xếp hai dòng.
+   Kiểu một dòng cũ (workspace.css) ép tên còn 1px khi chuỗi vai trò dài, chỉ còn thấy "· ADMIN · …". */
+.side-user .user-copy { flex-direction: column; align-items: flex-start; gap: 1px; }
+.side-user .who b, .side-user .who small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.side-user .who small::before { content: none; }
+@media (max-width: 900px) { .nav-collapsed .side-user .user-copy { display: flex; } }
+
+/* 10. Ô nhập đạt 3:1 với nền (WCAG 1.4.11). --line chỉ còn cho đường chia trang trí. */
+.field input, .labeled input, .labeled select, .labeled textarea, .composer input, .composer select, .composer textarea,
+.reply input, .project-control select, .onoff-field :is(input, select, textarea), .mobile-tab-picker select { border-color: var(--control-border); }
+.field input:hover, .labeled input:hover, .labeled select:hover, .labeled textarea:hover, .project-control select:hover { border-color: var(--mut); }
+
+/* 11. Một kiểu huy hiệu "Thử nghiệm" ở mọi nơi; chữ phụ tối thiểu 12px (dấu tiếng Việt ở 11px khó đọc). */
+.module-experimental, .module-header-badge, .topnav-entry-copy em, .home-domain li em, .nav-experimental {
+  display: inline-flex; align-items: center; padding: 1px 8px; border: 0; border-radius: 99px;
+  background: var(--warning-bg); color: var(--warning); font-size: 12px; font-style: normal; font-weight: 700;
+  letter-spacing: 0; text-transform: none; white-space: nowrap; line-height: 1.5;
+}
+:root[data-theme="dark"] .module-experimental { border: 0; background: var(--warning-bg); color: var(--warning); }
+.workspace-footer, .directory-tabs button span, .module-category, .fnbar .fn-group > .fn-label { font-size: 12px; }
+
+/* 12. Thao tác nguy hiểm (khóa tài khoản…) có tín hiệu màu riêng, đặt cuối nhóm. */
+.secondary.is-danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.secondary.is-danger:hover:not(:disabled) { background: var(--bad-bg); border-color: var(--bad); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-actions .is-danger { margin-left: auto; }
+
+/* 13. Trang chính: thẻ nhóm cao theo nội dung; mô tả xuống tối đa 2 dòng thay vì bị cắt cạnh huy hiệu. */
+.home-domain-grid { align-items: start; }
+.home-domain li small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+
+/* 14. TopNav một hàng cố định (M-01): chip dự án cạnh logo, ô tìm thu gọn, ngôn ngữ vào menu tài khoản
+   khi hẹp. Trước đây cụm công cụ rớt xuống hàng 2 (60→104px) và cả trang xê dịch khi phông tải xong. */
+.topnav-lang-menu { display: none; }
+@media (min-width: 1100px) {
+  .topnav { flex-wrap: nowrap; }
+  .topnav-menus { flex: 0 1 auto; min-width: 0; } /* no overflow:hidden: it clipped the dropdown panels */
+}
+@media (min-width: 1100px) and (max-width: 1550px) {
+  .topnav { gap: 10px; flex-wrap: nowrap; }
+  .topnav-menus, .topnav-tools { min-height: 0; }
+  .topnav-item > button { padding: 0 8px; font-size: 13.5px; }
+  .topnav-lang { display: none; }
+  .topnav-lang-menu { display: inline-flex; justify-self: start; }
+  /* Search shrinks to an icon; focusing it opens the full field over the menus. */
+  .topnav-search { width: 38px; padding: 0; justify-content: center; }
+  .topnav-search input { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; cursor: pointer; }
+  .topnav-search kbd { display: none; }
+  .topnav-search:focus-within { width: 280px; margin-left: -242px; z-index: 5; padding: 0 10px; justify-content: flex-start; }
+  .topnav-search:focus-within input { position: static; opacity: 1; cursor: text; }
+}
+@media (min-width: 1100px) and (max-width: 1300px) { .topnav-item > button { padding: 0 6px; font-size: 13px; } .topnav-item > button svg { display: none; } }
+
+/* 15. Thanh trên điện thoại/máy tính bảng: chip dự án đọc được (trước đây ô 49px trống chữ);
+   ngôn ngữ và Sáng/Tối chuyển vào menu ☰ khi hẹp. */
+.side-user-prefs { display: none; }
+/* UI-05: below the TopNav breakpoint the side bar holds language and appearance, so the page title
+   in the top bar is no longer squeezed to a few letters (was "Lịc" at 1024px). */
+@media (max-width: 1099px) {
+  .chrome-tools .chrome-lang, .chrome-tools .appearance-select, .chrome-tools > .text-size-select { display: none; }
+  .side-user-prefs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .chrome .breadcrumbs { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+/* Cổng cư dân: cư dân và chủ đầu tư nước ngoài cần thấy nút ngôn ngữ ngay. */
+@media (max-width: 640px) { .chrome.is-resident .chrome-tools .chrome-lang { display: inline-flex; } }
+
+/* 16. Trang phân hệ trên desktop (UI-02): bỏ breadcrumb trùng với dòng nhóm của header (nhóm vẫn là link),
+   header gọn còn ~64px để nội dung bắt đầu sớm hơn. */
+@media (min-width: 1100px) {
+  .app .chrome.is-module { display: none; }
+  .module-header { padding: 10px 24px; gap: 12px; }
+  .module-header-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .module-header h1 { font-size: 19px; }
+  .module-header-sub { display: none; }
+}
+
+/* 17. Điện thoại (M-03): một lớp điều hướng đáy. Giao việc dùng thanh riêng của nó (m4 hiện #phone-nav ≤640px);
+   thanh dính "Lưu/Gửi duyệt" của ON/OFF đứng trên thanh tab Hub thay vì bị che. */
+@media (max-width: 640px) {
+  .app.has-own-nav .tabbar { display: none; }
+  .app.has-own-nav .stage { padding-bottom: 0; }
+}
+@media (max-width: 900px) {
+  .onoff-actions.sticky { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 18. Thanh chức năng/mục báo cáo dài (M-05, QA-11): cuộn ngang trong chính nó, mờ dần ở mép phải,
+   không làm cả trang có thanh cuộn ngang (Báo cáo tháng có 15 mục). */
+.fnbar { flex-wrap: nowrap; min-width: 0; }
+.fnbar .fn-group { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.fnbar .fn-group:last-child { flex: 1 1 auto; }
+.fnbar .fn-group.is-overflowing, .fnbar .fn-group:last-child { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); padding-right: 32px; }
+
+.fnbar .fn-group > .fn-label, .fnbar .fn-group > span:first-child { flex: none; white-space: nowrap; }
+
+/* 19. Quét QR là hành động chính của bảo vệ (M-04): đầu biểu mẫu, rộng hết, cao 56px. */
+.patrol-scan-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; font-size: 16px; font-weight: 700; }
+
+/* 20. Thang tiêu đề (UI-09): H1 mọi trang cùng một bậc; tiêu đề phần không lớn gần bằng H1. */
+.page h1 { font-size: clamp(22px, 1.9vw, 26px); }
+.page h2 { font-size: 18px; }
+.notice-activity h2, .page section > h2 { font-size: 18px; }
+/* Ô số liệu trong Hub cùng mẫu với hai phân hệ (UI-10): nhãn 13px trên, số 24px/650. */
+.onoff-progress > div:not(.onoff-progress-bar) > span, .incident-summary > div > span { order: -1; }
+.onoff-progress > div > strong, .incident-summary > div > strong, .insight-metric strong { font-size: 24px; font-weight: 650; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.onoff-progress > div > span, .incident-summary > div > span { color: var(--mut); font-size: 13px; }
+/* Một kiểu tab cho Hub (UI-12): 14px/600, gạch chân tím khi chọn. */
+.fnbar button, .tabs button, .onoff-tabs button { font-size: 14px; font-weight: 600; }
+
+/* 21. Trang Tài khoản (UX-23): biểu mẫu tạo gấp gọn một dòng; danh sách có ô tìm. */
+.account-create > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.account-create > summary::-webkit-details-marker { display: none; }
+.account-create > summary::before { content: "+"; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 99px; background: var(--pri2); color: var(--pri); font-weight: 700; }
+.account-create[open] > summary::before { content: "−"; }
+.account-create > summary h2 { margin: 0; }
+.account-create[open] > summary { margin-bottom: 12px; }
+.account-search { max-width: 420px; margin: 4px 0 12px; }
+.empty-state-action { display: inline-flex; align-items: center; margin-top: 10px; padding: 0 14px; text-decoration: none; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.not-found-actions a { display: inline-flex; align-items: center; padding: 0 16px; text-decoration: none; }
+
+/* 22. Tài khoản của tôi (UI-26): một trục căn trái, độ rộng vừa đọc. */
+.me-page { max-width: 880px; margin-inline: auto; }
+.me-page .profile, .me-page header { text-align: left; justify-content: flex-start; }
+
+/* 23. Điện thoại (UX-13): chức năng của phân hệ là thanh tab cuộn ngang nhìn thấy được, không giấu trong ô chọn.
+   ≤4 mục chia đều chiều rộng; nhiều hơn thì cuộn, mờ dần ở mép phải (mục 18) và tự đưa mục đang chọn vào giữa. */
+@media (max-width: 600px) {
+  .app-screen .mobile-tab-picker { display: none; }
+  .app-screen .module-shell-tabs { display: flex; margin: 8px 12px 14px; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .app-screen .module-shell-tabs .fn-group { gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; flex: none; }
+  .app-screen .module-shell-tabs .fn-group > span { display: none; }
+  .app-screen .module-shell-tabs button { min-height: 44px; padding: 0 12px; white-space: nowrap; font-size: 14px; }
+  .app-screen .module-shell-tabs:has(.fn-group button:nth-of-type(5)), .app-screen .module-shell-tabs:has(.fn-group + .fn-group) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+  .app-screen .module-shell-tabs:not(:has(.fn-group button:nth-of-type(5))):not(:has(.fn-group + .fn-group)) .fn-group { flex: 1 1 auto; }
+  .app-screen .module-shell-tabs:not(:has(.fn-group button:nth-of-type(5))):not(:has(.fn-group + .fn-group)) button { flex: 1 1 0; }
+}
+
+/* 24. Một kiểu header cho mọi phân hệ (UI-03): băng tràn viền như Tài chính/Giao việc/ON/OFF,
+   thay cho thẻ thụt lề (Tuần tra, CSKH, Báo cáo tháng) và thẻ bị cắt góc (Sự cố). */
+.page.app-page > .module-header, .incident-page > .module-header { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.incident-page > .module-header { margin: 0; }
+.page.app-page > .module-header { margin: -32px -36px 24px; }
+@media (max-width: 900px) { .page.app-page > .module-header { margin: -24px -20px 16px; } }
+@media (max-width: 600px) { .page.app-page > .module-header { margin: -24px -16px 14px; } }
+.page .module-header h1 { font-size: 19px; }
+@media (max-width: 900px) { .page .module-header h1 { font-size: 17px; } }
+/* UI-25b: ngày và ca là giá trị ngắn, không kéo dài hết thẻ. */
+.patrol-coverage-filters { grid-template-columns: repeat(auto-fill, minmax(220px, 320px)); align-items: end; }
+.patrol-coverage-filters .labeled .hint-line, .labeled + .hint-line { margin-bottom: 12px; }
+
+/* 25. Project picker inside the page (module header, activity, notifications), not in the shared top bar. */
+.page-project { position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px; margin-left: auto; min-width: 0; }
+.page-project-label { display: inline-flex; align-items: center; gap: 5px; color: var(--mut); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
+.page-project .project-control select { min-width: 200px; max-width: 300px; height: 38px; padding: 0 30px 0 12px; border: 1px solid var(--control-border); border-radius: var(--control-radius); background-color: var(--card); color: var(--tx); font-size: 14px; font-weight: 650; text-overflow: ellipsis; cursor: pointer; }
+.page-project .project-status, .page-project .error { position: absolute; top: calc(100% + 6px); right: 0; z-index: 41; padding: 6px 10px; border-radius: 8px; background: var(--card); box-shadow: var(--shadow-overlay); white-space: nowrap; }
+.page-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.page-title-row h1 { margin-right: auto; }
+@media (max-width: 767px) {
+  .module-header { flex-wrap: wrap; }
+  .module-header .page-project { flex: 1 1 100%; margin-left: 0; }
+  .page-project .project-control { flex: 1 1 auto; min-width: 0; }
+  .page-project .project-control select { width: 100%; min-width: 0; max-width: none; height: 44px; }
+  .page-title-row .page-project { flex: 1 1 100%; margin-left: 0; }
+}
+
+/* 17. Điện thoại: thanh trên có logo (về Trang chính) thay vì để trống giữa ☰ và ?. */
+.chrome-brand { display: none; }
+@media (max-width: 900px) {
+  .chrome-brand { display: flex; align-items: center; flex: none; padding: 2px 4px; border-radius: 10px; }
+  .chrome-brand img { width: 44px; height: auto; }
+}
+
+/* 18. Trang chính: nhãn Thử nghiệm nằm cạnh tên phân hệ để mô tả có đủ chỗ (trước bị cắt "PL 1 và…");
+   nhóm xếp theo cột để nhóm ngắn không để lại khoảng trống dưới. Danh mục: nhãn không kéo hết chiều ngang. */
+.home-domain li a { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.home-domain li b em { margin-left: 8px; vertical-align: 1px; }
+@media (min-width: 701px) {
+  .home-domain-grid { display: block; columns: 300px 3; column-gap: 16px; }
+  .home-domain-grid > .home-domain { break-inside: avoid; margin-bottom: 16px; }
+}
+.hub-directory-page .module-experimental, .module-row-link > .module-experimental { justify-self: start; align-self: flex-start; width: fit-content; }
+
+/* 19. Tài chính ở chế độ Tất cả dự án: Công nợ và Dòng tiền vẫn theo một dự án, nói rõ dự án nào. */
+.finance-scope-note { margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-2, 10px); background: var(--surface-soft); color: var(--mut); font-size: 13px; }

@@ -1,0 +1,44 @@
+html[data-text-size="large"] #main-app { font-size: 16px; }
+html[data-text-size="large"] #main-app [class~="text-[9px]"],
+html[data-text-size="large"] #main-app [class~="text-[10px]"],
+html[data-text-size="large"] #main-app [class~="text-[11px]"],
+html[data-text-size="large"] #main-app table th,
+html[data-text-size="large"] #main-app table td { font-size: 15px !important; line-height: 1.55; }
+html[data-text-size="large"] #main-app [class~="text-xs"],
+html[data-text-size="large"] #main-app label,
+html[data-text-size="large"] #main-app input,
+html[data-text-size="large"] #main-app select,
+html[data-text-size="large"] #main-app button { font-size: 15px !important; line-height: 1.5; }
+html[data-text-size="large"] #main-app [class~="text-sm"],
+html[data-text-size="large"] #main-app h2 { font-size: 17px !important; }
+html[data-text-size="large"] #app #main { font-size: 16px; line-height: 1.6; }
+html[data-text-size="large"] #app #main [class~="text-xs"],
+html[data-text-size="large"] #app #main [class~="text-[10px]"],
+html[data-text-size="large"] #app #main [class~="text-[11px]"],
+html[data-text-size="large"] #app #main table th,
+html[data-text-size="large"] #app #main table td { font-size: 15px !important; }
+html[data-text-size="large"] #app button,
+html[data-text-size="large"] #app label,
+html[data-text-size="large"] #app input,
+html[data-text-size="large"] #app select,
+html[data-text-size="large"] #app textarea { font-size: 16px !important; }
+html[data-text-size="compact"] #main-app { font-size: 13px; }
+html[data-text-size="compact"] #main-app [class~="text-[9px]"],
+html[data-text-size="compact"] #main-app [class~="text-[10px]"],
+html[data-text-size="compact"] #main-app [class~="text-[11px]"],
+html[data-text-size="compact"] #main-app table th,
+html[data-text-size="compact"] #main-app table td { font-size: 11px !important; line-height: 1.4; }
+html[data-text-size="compact"] #main-app [class~="text-xs"],
+html[data-text-size="compact"] #main-app label,
+html[data-text-size="compact"] #main-app button { font-size: 12px !important; }
+html[data-text-size="compact"] #app #main { font-size: 13px; }
+html[data-text-size="compact"] #app #main [class~="text-xs"],
+html[data-text-size="compact"] #app #main [class~="text-[10px]"],
+html[data-text-size="compact"] #app #main [class~="text-[11px]"],
+html[data-text-size="compact"] #app #main table th,
+html[data-text-size="compact"] #app #main table td { font-size: 12px !important; }
+@media (max-width: 640px) {
+  html[data-text-size="compact"] #app input,
+  html[data-text-size="compact"] #app select,
+  html[data-text-size="compact"] #app textarea { font-size: 16px !important; }
+}

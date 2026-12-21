@@ -1,0 +1,340 @@
+/* Compatibility layer for the Apps Script-derived documents. New screens use
+   the same tokens directly; utilities here bridge the existing HTML safely. */
+*, ::before, ::after { border-color: var(--line); }
+html { font-size: 15px; font-variant-numeric: tabular-nums; }
+body, button, input, select, textarea { font-family: var(--font-workspace) !important; }
+body { background: var(--bg) !important; color: var(--tx) !important; line-height: 1.55; }
+:root { --brand-50: var(--bg); --brand-100: var(--pri2); --brand-200: var(--line); --brand-300: var(--line-strong); --brand-400: var(--mut); --brand-500: var(--pri); --brand-600: var(--pri); --brand-700: var(--pri-hover); --brand-800: var(--tx); --brand-900: var(--tx); --brand-950: var(--tx); --page-bg: var(--bg); --ink: var(--tx); --ring-border: var(--pri); }
+.header-brand { background: var(--card) !important; border-color: var(--line) !important; box-shadow: none !important; backdrop-filter: none !important; }
+.header-brand h1 { color: var(--tx) !important; -webkit-text-fill-color: var(--tx) !important; background: none !important; font-size: 20px !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
+:root :is(.bg-white,.card-brand,.member-card,.kpi-card,.debt-section,.debt-break-card,.metric,.work-col-list) { background: var(--card) !important; border-color: var(--line) !important; border-radius: var(--radius-2) !important; box-shadow: none !important; }
+:root :is(.bg-slate-50,.bg-slate-100,.bg-gray-50,.chat-wash,.bg-violet-50,.bg-purple-50) { background: var(--surface-soft) !important; background-image: none !important; }
+:root :is([class*="bg-slate-50/"],[class*="bg-slate-100/"],[class*="bg-violet-50/"]) { background: var(--surface-soft) !important; }
+:root :is(.bg-violet-100,.bg-purple-100) { background: var(--pri2) !important; }
+:root :is(.text-slate-950,.text-slate-900,.text-slate-800,.text-violet-950,.text-violet-900,.text-violet-800,.text-purple-900,.text-purple-800) { color: var(--tx) !important; }
+:root :is(.text-slate-700,.text-slate-600,.text-slate-500,.text-slate-400,.text-violet-500,.text-violet-400) { color: var(--mut) !important; }
+:root :is(.text-violet-600,.text-violet-700,.text-purple-600,.text-purple-700) { color: var(--pri) !important; }
+:root :is(.border-slate-50,.border-slate-100,.border-slate-200,.border-violet-100,.border-violet-200,.border-purple-100) { border-color: var(--line) !important; }
+:root :is(.bg-violet-600,.bg-violet-700,.bg-purple-600,.from-violet-600,.bubble-me,#btn-create) { background: var(--pri) !important; background-image: none !important; color: var(--on-accent) !important; border-radius: var(--control-radius, 8px) !important; box-shadow: none !important; }
+:root :is(.bg-violet-600,.bg-violet-700,.bg-purple-600,#btn-create):hover { background: var(--pri-hover) !important; }
+:root :is(.bg-violet-600,.bg-purple-600,.bubble-me) .text-white { color: var(--on-accent) !important; }
+:root :is(.text-emerald-600,.text-emerald-700) { color: var(--ok) !important; }
+:root .bg-emerald-50 { background: var(--ok-bg) !important; }
+:root .bg-emerald-600 { background: var(--ok) !important; color: var(--on-accent) !important; }
+:root :is(.bg-rose-600,.bg-red-600) { background: var(--bad) !important; color: var(--on-accent) !important; }
+:root :is(.text-rose-600,.text-rose-700,.text-red-600,.metric.alert strong) { color: var(--bad) !important; }
+:root :is(.bg-rose-50,.bg-red-50) { background: var(--bad-bg) !important; }
+:root :is(.text-amber-600,.text-amber-700,.text-orange-700) { color: var(--warning) !important; }
+:root :is(.bg-amber-50,.bg-orange-50) { background: var(--warning-bg) !important; }
+:root :is(.from-violet-50,.from-purple-50) { background: var(--surface-soft) !important; background-image: none !important; }
+:root :is(.rounded-2xl,.rounded-xl) { border-radius: var(--radius-2) !important; }
+:root :is(.shadow-sm,.shadow,.shadow-lg,.shadow-xl,.shadow-2xl) { box-shadow: none !important; }
+:root :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { color: var(--tx) !important; background: var(--card) !important; border: 1px solid var(--control-border, var(--line)) !important; border-radius: var(--control-radius, 8px) !important; box-shadow: none !important; min-height: 38px; font-size: 13px !important; }
+:root :is(input,textarea,select):focus { border-color: var(--pri) !important; outline: 2px solid var(--pri); outline-offset: 2px; }
+:root :is(button,a):focus-visible { outline: 2px solid var(--pri) !important; outline-offset: 3px !important; }
+input::placeholder,textarea::placeholder { color: var(--faint); }
+button { font-weight: 500 !important; transition: background-color var(--motion-fast),border-color var(--motion-fast),color var(--motion-fast); }
+:root .font-bold { font-weight: 600 !important; }
+:root .text-xs { font-size: 12px; line-height: 1.55; }
+:root :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font-size: 11px !important; line-height: 1.55 !important; }
+:root :is(.chip,.debt-subtab,.quiet-button) { border: 1px solid var(--line) !important; border-radius: var(--control-radius, 8px) !important; background: var(--card) !important; color: var(--mut) !important; box-shadow: none !important; }
+:root :is(.chip.on,.debt-subtab.on) { background: var(--pri2) !important; border-color: var(--line-strong) !important; color: var(--pri) !important; }
+:root .task-on { background: var(--pri2) !important; box-shadow: inset 2px 0 var(--pri) !important; }
+:root .metric { padding: 12px 14px !important; }
+:root .metric span { color: var(--mut) !important; font-size: 13px !important; font-weight: 500 !important; }
+:root .metric strong { color: var(--tx) !important; font-size: 24px !important; font-weight: 650 !important; letter-spacing: -.01em !important; font-variant-numeric: tabular-nums; }
+:root .metric.active { border-color: var(--pri) !important; background: var(--pri2) !important; box-shadow: none !important; }
+:root .metric.alert strong { color: var(--bad) !important; }
+:root :is(.workspace-intro h2,.workspace-intro p) { color: var(--tx) !important; }
+:root :is(.bar,.bar.lg) { height: 5px !important; background: var(--surface-hover) !important; box-shadow: none !important; }
+:root .bar > i,:root .loadbar i { background: var(--pri) !important; background-image: none !important; }
+:root .bubble-them { color: var(--tx) !important; background: var(--card) !important; border-color: var(--line) !important; box-shadow: none !important; }
+:root #toast { background: var(--tx) !important; color: var(--card) !important; border: 0 !important; border-radius: var(--radius-1) !important; box-shadow: var(--shadow-overlay) !important; }
+:root table { color: var(--tx); font-size: 13px; }
+:root thead,:root thead th { color: var(--mut) !important; background: var(--surface-soft) !important; font-weight: 500 !important; font-size: 11px !important; }
+:root :is(#plans-tbody td,#actuals-tbody td,#monthly-tbody td) { font-size: 13px !important; border-color: var(--line) !important; }
+:root :is(.debt-heat-matrix tbody th,.debt-fee-trend tbody th,.debt-long-matrix tbody th) { color: var(--tx) !important; background: var(--card) !important; }
+:root tbody tr { border-color: var(--line) !important; }
+:root tbody tr:hover { background-color: var(--surface-soft); }
+:root #tab-debt :is(h2,h3) { color: var(--tx) !important; letter-spacing: -.01em; }
+:root #tab-debt :is(.bg-white,.debt-section,.debt-break-card) { border-color: var(--line) !important; border-radius: var(--radius-2) !important; }
+:root .doc-drop { background: var(--card) !important; background-image: none !important; border-color: var(--line-strong) !important; }
+:root .doc-drop-title { color: var(--tx) !important; }
+:root .doc-drop-hint { color: var(--mut) !important; }
+:root #main { padding: 24px !important; }
+/* Tailwind's runtime grid-cols-1 is injected after the legacy custom CSS.
+   Keep desktop tasks in three usable columns rather than stacked panels. */
+@media (min-width: 641px) and (max-width: 1023px) {
+  :root .work-grid { display: grid !important; flex: 1 1 auto !important; min-height: 0 !important; grid-template-columns: minmax(250px,38%) minmax(0,1fr) !important; grid-template-rows: minmax(0,1.15fr) minmax(140px,.75fr); gap: 12px !important; overflow: hidden !important; }
+  :root .work-col-list { grid-row: 1 / span 2; min-height: 0; overflow: hidden; }
+  :root .work-col-detail,:root .work-col-chat { min-height: 0; overflow: auto; }
+  :root .work-col-chat { grid-column: 2; }
+  #phone-nav { display: none !important; }
+  #app { padding-bottom: 0 !important; }
+}
+.task-late { color: var(--bad); font-weight: 600; }
+@media(min-width:1024px) {
+  :root .work-grid { display: grid !important; grid-template-columns: minmax(200px,.85fr) minmax(290px,1.5fr) minmax(240px,1fr) !important; gap: 14px !important; overflow: hidden !important; }
+  /* M-06: fixed order List → Details → Conversation in one row. Auto placement used to put the chat
+     box in the first cell, push the task list (and its search) to a second row and leave the middle empty. */
+  :root .work-grid { grid-template-rows: minmax(0, 1fr) !important; }
+  :root .work-col-list { grid-column: 1 !important; grid-row: 1 !important; }
+  :root .work-col-detail { grid-column: 2 !important; grid-row: 1 !important; min-height: 0 !important; }
+  :root .work-col-chat { grid-column: 3 !important; grid-row: 1 !important; min-height: 0 !important; }
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong) !important; border-radius: 4px; }
+@media(max-width:600px) {
+  :root #main { padding: 16px !important; }
+  :root :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { min-height: 42px; }
+  #btn-create { min-height: 42px; }
+}
+.is-unknown { color: var(--faint) !important; font-weight: 500 !important; font-style: normal; }
+#finance-position #fp-spent.is-unknown,
+#finance-position #fp-remain.is-unknown { color: var(--faint) !important; font-size: 13px !important; font-weight: 500 !important; }
+#finance-position #fp-wait-plan.is-count,
+#finance-position #fp-wait-spend.is-count { color: var(--tx) !important; font-weight: 600 !important; }
+#finance-position button.is-quiet { background: var(--card) !important; border-color: var(--line) !important; }
+#finance-position button.is-quiet .text-amber-700,
+#finance-position button.is-quiet .text-amber-800 { color: var(--tx) !important; }
+#budget-actions #plan-f4-note:not([hidden]) { flex-basis: 100%; margin: 0; color: var(--mut); font-size: 13px; }
+#debt-prepaid-line { margin: 8px 0 0; color: var(--mut); font-size: 13px; }
+.debt-lock-row { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.own-ticket { color: var(--mut); font-size: 11px; }
+#variance-unknown:not([hidden]) { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--tx); font-size: 13px; line-height: 1.45; }
+#variance-unknown button { margin-left: 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); color: var(--tx); font-size: 12px; font-weight: 600; }
+#tab-variance .is-quiet-kpi { color: var(--tx) !important; }
+.ops-period-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.ops-period-btn { border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--tx); padding: 6px 10px; font-size: 12px; font-weight: 600; }
+.ops-period-btn.is-on { background: var(--pri); color: var(--on-accent); border-color: var(--pri); }
+.ops-mode-keep { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+#ops-period-label { margin: 8px 0 0; color: var(--mut); font-size: 13px; }
+#ops-map-summary { cursor: pointer; }
+#ops-map-table { max-height: 240px; overflow: auto; margin-top: 8px; }
+.ops-map-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ops-map-table th, .ops-map-table td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.ops-warning button { margin-left: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--tx); padding: 4px 8px; font-size: 12px; font-weight: 600; }
+#pdf-appendix-note { margin: 0; color: var(--mut); font-size: 12px; }
+#btn-pdf-appendix:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Common reading rhythm for finance and task reports. */
+#tab-dashboard,#tab-variance,#tab-monthly,#tab-debt,#tab-operations { color: var(--tx); }
+#tab-dashboard > div:first-child,#tab-variance > div:first-child,#tab-debt > div:first-child { gap: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-2); }
+#tab-dashboard > div:first-child h2,#tab-variance > div:first-child h2,#tab-debt > div:first-child h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 18px !important; line-height: 1.4; font-weight: 600 !important; }
+#tab-dashboard > div:first-child > div,#tab-variance > div:first-child > div,#tab-debt > div:first-child > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#tab-dashboard .scope-pills,#tab-variance .scope-pills,#tab-monthly .scope-pills { display: flex; flex-wrap: wrap; gap: 5px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+#tab-dashboard .scope-pills button,#tab-variance .scope-pills button,#tab-monthly .scope-pills button { min-height: 32px; padding: 5px 10px; border-radius: 7px; font-size: 12px !important; }
+#tab-dashboard > div:first-child button,#tab-variance > div:first-child button,#tab-debt > div:first-child button { min-height: 36px; }
+#tab-dashboard :is(.kpi-card,.card-section),#tab-variance :is(.kpi-card,.card-section) { border-color: var(--line) !important; box-shadow: none !important; }
+#tab-dashboard :is(.card-section,.dash-debt),#tab-variance .card-section { padding: 16px; }
+#tab-dashboard h3,#tab-variance h3 { font-size: 13px !important; line-height: 1.45; font-weight: 600 !important; }
+#tab-dashboard :is(.kpi-card,.card-section) [class*="text-[9px]"],#tab-variance .kpi-card [class*="text-[9px]"] { font-size: 11px !important; }
+#tab-monthly > .report-monthly-heading { margin: 0; color: var(--tx); font-size: 18px; line-height: 1.4; font-weight: 600; }
+#tab-monthly > div:nth-child(2) { font-size: 12px !important; line-height: 1.5; }
+#tab-monthly > div:nth-child(3) { align-items: flex-start; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-2); }
+#tab-monthly > div:nth-child(3) > div { row-gap: 9px; }
+#tab-monthly #monthly-search { width: min(260px, 100%); min-height: 36px; }
+#tab-monthly :is(#mk-total,#mk-spent,#mk-remain,#mk-pct) { font-size: 13px; font-weight: 600; }
+#tab-monthly :is(#monthly-table,#variance-table),#tab-variance #variance-table { font-variant-numeric: tabular-nums; }
+#tab-monthly #monthly-table :is(th,td),#tab-variance #variance-table :is(th,td) { padding: 10px 12px; line-height: 1.45; }
+#tab-monthly #monthly-table th,#tab-variance #variance-table th { font-size: 11px !important; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+#tab-variance #variance-table th[data-sort]:focus-visible { outline: 2px solid var(--pri); outline-offset: -3px; background: var(--pri2); }
+#tab-variance #variance-table th[aria-sort="ascending"],#tab-variance #variance-table th[aria-sort="descending"] { color: var(--pri); background: var(--pri2); }
+#tab-monthly #monthly-table td,#tab-variance #variance-table td { font-size: 12px !important; }
+#tab-monthly #monthly-table tbody tr:hover,#tab-variance #variance-table tbody tr:hover { background: var(--surface-soft); }
+#tab-operations .ops-toolbar { border-color: var(--line); box-shadow: none; }
+#tab-operations .ops-toolbar label { font-size: 12px; color: var(--mut); }
+#tab-operations .ops-pages button { min-height: 38px; }
+#tab-operations .ops-scroll { border-color: var(--line); }
+.task-report { max-width: 1180px; margin: 0 auto; padding-bottom: 24px; }
+.task-report-intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 16px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-2); }
+.task-report-eyebrow { margin: 0 0 4px; color: var(--pri); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.task-report-intro h2 { margin: 0; color: var(--tx); font-size: 20px; font-weight: 600; }
+.task-report-intro p:not(.task-report-eyebrow) { max-width: 670px; margin: 5px 0 0; color: var(--mut); font-size: 12px; line-height: 1.6; }
+.task-report-rate { display: grid; gap: 2px; min-width: 150px; max-width: 190px; text-align: right; }
+.task-report-rate strong { color: var(--pri); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.task-report-rate span { color: var(--mut); font-size: 11px; line-height: 1.45; }
+.task-report-footnote { margin: 0 0 15px; color: var(--mut); font-size: 12px; line-height: 1.5; }
+.task-report-section-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding-bottom: 12px; }
+.task-report-section-head h3 { margin: 0; color: var(--tx); font-size: 15px; font-weight: 600; }
+.task-report-section-head p,.task-report-section-head > span { margin: 3px 0 0; color: var(--mut); font-size: 11px; }
+.task-report-person { padding: 13px 0; border-top: 1px solid var(--line); }
+.task-report-person-top,.task-report-person-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.task-report-person-top { justify-content: space-between; }
+.task-report-person-top strong { color: var(--tx); font-size: 13px; }
+.task-report-person-top button { color: var(--pri); font-size: 12px; font-weight: 600; }
+.task-report-person-meta { margin: 4px 0 9px; color: var(--mut); font-size: 11px; }
+.task-report-person-meta .is-late { color: var(--bad); font-weight: 600; }
+@media(max-width:700px) { .task-report-intro { align-items: flex-start; flex-direction: column; padding: 16px; } .task-report-rate { text-align: left; max-width: none; } #tab-dashboard > div:first-child,#tab-variance > div:first-child,#tab-debt > div:first-child { padding: 12px; } #tab-monthly > div:nth-child(3) { padding: 12px; } }
+#monthly-thead .month-unit th { text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 600; text-align: left; background: var(--pri); color: var(--on-accent); }
+:root :is(button,label):is(.bg-slate-700,.bg-slate-800,.bg-slate-900,.bg-gray-700,.bg-gray-800,.bg-gray-900) {
+  background-color: var(--pri) !important;
+  color: var(--on-accent) !important;
+  border-radius: var(--radius-1) !important;
+  box-shadow: none !important;
+}
+:root :is(button,label):is(.bg-slate-700,.bg-slate-800,.bg-slate-900,.bg-gray-700,.bg-gray-800,.bg-gray-900):hover {
+  background-color: var(--pri-hover) !important;
+}
+#expense-fund-tabs { display: flex; gap: 18px; background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 0 !important; }
+#expense-fund-tabs button { height: 36px; border-radius: 0 !important; border-bottom: 2px solid transparent !important; color: var(--mut) !important; background: transparent !important; box-shadow: none !important; }
+#expense-fund-tabs button.bg-white { background: transparent !important; color: var(--pri) !important; border-bottom-color: var(--pri) !important; box-shadow: none !important; }
+#budget-actions { align-items: center; gap: 8px; }
+#budget-actions .budget-more + .budget-more { margin-left: 0; }
+#btn-create-budget { background: var(--pri) !important; color: var(--on-accent) !important; border: 0 !important; border-radius: var(--radius-1) !important; min-height: 36px; box-shadow: none !important; }
+.budget-more { position: relative; }
+.budget-more > summary { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--card); color: var(--tx); font-size: 13px; font-weight: 500; cursor: pointer; list-style: none; }
+.budget-more > summary::-webkit-details-marker { display: none; }
+.budget-more[open] > summary { border-color: var(--pri); color: var(--pri); }
+.budget-more-menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 196px; display: grid; gap: 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-2); }
+.budget-more-menu > .hidden { display: none !important; }
+.budget-more-menu > button,
+.budget-more-menu > label { width: 100%; justify-content: flex-start; background: transparent !important; color: var(--tx) !important; border: 0 !important; box-shadow: none !important; border-radius: var(--radius-1) !important; min-height: 34px; }
+.budget-more-menu > button:hover,
+.budget-more-menu > label:hover { background: var(--surface-soft) !important; }
+#plans-table > thead > tr > th:nth-child(1),
+#plans-table > tbody > tr > td:nth-child(1):not([colspan]) { position: sticky; left: 0; z-index: 3; background: var(--card); min-width: 32px; }
+#plans-table > thead > tr > th:nth-child(2),
+#plans-table > tbody > tr > td:nth-child(2) { position: sticky; left: 32px; z-index: 3; background: var(--card); min-width: 180px; max-width: 240px; border-right: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#plans-table > tbody > tr > td:nth-child(2):hover,
+#plans-table > tbody > tr > td:nth-child(2):focus-within { overflow: visible; z-index: 5; white-space: normal; }
+#plans-table > thead > tr > th:nth-child(1),
+#plans-table > thead > tr > th:nth-child(2) { z-index: 6; background: var(--surface-soft) !important; }
+#plans-table > tbody > tr[class*="bg-violet"] > td:nth-child(1),
+#plans-table > tbody > tr[class*="bg-violet"] > td:nth-child(2) { background: var(--surface-soft); }
+#tab-plans .table-scroll-hint { container-type: inline-size; }
+#plans-table > tbody > tr > td[colspan] { position: static !important; left: auto !important; padding: 0 !important; background: transparent !important; border-right: 0 !important; }
+#plans-table > tbody > tr > td[colspan] > div { position: sticky; left: 0; z-index: 2; width: 100cqi; max-width: 100cqi; box-sizing: border-box; background: var(--surface-soft); }
+#plans-table > tbody > tr > td[colspan] .overflow-auto { overflow-x: auto; }
+#plans-table > tbody > tr > td[colspan] th:first-child,
+#plans-table > tbody > tr > td[colspan] td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface-soft); border-right: 1px solid var(--line); }
+#monthly-table .mt-frozen { background: var(--card) !important; }
+#monthly-table thead .mt-frozen-head { background: var(--surface-soft) !important; }
+@media (min-width: 1024px) {
+  .header-brand h1 { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; }
+  .header-brand { min-height: 0 !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+}
+#phone-nav { background: var(--card) !important; border-top: 1px solid var(--line) !important; }
+#phone-nav button { min-height: 44px !important; color: var(--mut) !important; font-weight: 500 !important; font-size: 12px !important; line-height: 1.2 !important; white-space: nowrap; }
+#phone-nav button.on { background: var(--pri2) !important; color: var(--pri) !important; }
+.chip { border: 1px solid var(--line) !important; background: var(--card) !important; color: var(--mut) !important; box-shadow: none !important; }
+.chip.on { background: var(--pri2) !important; color: var(--pri) !important; border-color: var(--pri) !important; box-shadow: none !important; }
+span.bg-emerald-50 { background: var(--ok-bg) !important; color: var(--ok) !important; }
+span.bg-violet-50.text-violet-700 { background: var(--pri2) !important; color: var(--pri) !important; }
+.task-child { margin-left: 16px; padding-left: 12px !important; border-left: 2px solid var(--line); }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print { :root,:root[data-theme] { --bg: white; --card: white; --surface-soft: #f0f3f1; --tx: #1f2933; --mut: #52616b; --line: #bac8c5; --pri: #245a73; } body { background: white !important; color: #1f2933 !important; } :root table,:root td,:root th { color: #1f2933 !important; background: white !important; } .tab-content { display: none !important; } .tab-content:not(.hidden) { display: block !important; } .hub-print-money { font-size: 0 !important; line-height: 0 !important; } .hub-print-money::after { content: attr(data-print); font-size: 22px; line-height: 1.25; font-weight: 700; color: #1f2933; } }
+#modal-budget-wizard.is-code-side { justify-content: flex-end !important; align-items: stretch !important; padding: 0 !important; }
+#modal-budget-wizard.is-code-side > div { width: min(420px, 100%) !important; height: 100% !important; max-height: 100% !important; border-radius: 0 !important; }
+#modal-budget-wizard.is-code-side #bw-code-picker,
+#modal-budget-wizard.is-code-side aside,
+#modal-budget-wizard.is-code-side #bw-add,
+#modal-budget-wizard.is-code-side .bw-batch-only { display: none !important; }
+.hub-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 27, 51, .45); font-family: var(--font-workspace); }
+.hub-sheet-card { width: min(720px, 100%); max-height: 80vh; overflow: auto; background: var(--card); color: var(--tx); border: 1px solid var(--line); border-radius: var(--radius-2); padding: 20px; font-family: var(--font-workspace); }
+.hub-sheet-card.is-narrow { width: min(560px, 100%); }
+.hub-sheet-card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--tx); }
+.hub-sheet-card p { margin: 0 0 8px; color: var(--mut); font-size: 13px; line-height: 1.45; }
+.hub-sheet-total { color: var(--tx) !important; font-size: 14px !important; margin-bottom: 12px !important; }
+.hub-sheet-issues { margin: 0 0 12px; padding-left: 18px; color: var(--bad); font-size: 13px; }
+.hub-sheet-card > label { display: block; margin-bottom: 4px; color: var(--tx); font-size: 13px; font-weight: 600; }
+.hub-sheet-card select { width: 100%; min-height: 36px; margin-bottom: 12px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--card); color: var(--tx); font-family: var(--font-workspace); font-size: 14px; font-weight: 600; }
+.hub-sheet-field { display: grid; grid-template-columns: 160px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--tx); }
+.hub-sheet-field select { margin-bottom: 0; }
+.hub-sheet-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.hub-sheet-card button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--card); color: var(--tx); font-family: var(--font-workspace); font-size: 13px; }
+.hub-sheet-card button.is-primary { border-color: transparent; background: var(--pri); color: var(--on-accent); }
+.hub-sheet-card button:disabled { opacity: .45; }
+#tab-plans > .flex-1.min-h-0 { min-height: 280px; }
+@media print {
+  html, body, #main-app, #main-app > div, main, .tab-content:not(.hidden), #tab-plans > .flex-1.min-h-0, .table-scroll-hint, .work-grid, .work-col-list, #main {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  body, #main-app { display: block !important; }
+  table th, table td { position: static !important; left: auto !important; }
+}
+
+/* Finance position strip: readable labels, even cards, compact two-column grid on phones. */
+#finance-position > div { gap: 8px !important; }
+#finance-position button { min-width: 8.5rem !important; padding: 8px 12px !important; border-radius: var(--radius-2) !important; }
+#finance-position button > div:first-child { font-size: 11px !important; letter-spacing: .03em !important; line-height: 1.3; }
+#finance-position button > div:last-child { font-size: 15px !important; margin-top: 2px; }
+#finance-position-scope { font-size: 12px !important; }
+#finance-position [data-i18n="fp_rule"] { font-size: 12px !important; color: var(--mut) !important; }
+@media (max-width: 700px) {
+  #finance-position > div { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #finance-position-scope, #finance-position [data-i18n="fp_rule"] { grid-column: 1 / -1; max-width: none !important; }
+  #finance-position button { min-width: 0 !important; padding: 6px 10px !important; }
+  #finance-position button > div:first-child { text-transform: none !important; letter-spacing: 0 !important; }
+  #finance-position button > div:last-child { font-size: 14px !important; }
+}
+/* Fund tabs: one scrollable row instead of wrapping, with breathing room at the edges. */
+#expense-fund-tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-inline: 2px !important; }
+#expense-fund-tabs::-webkit-scrollbar { display: none; }
+#expense-fund-tabs button { flex: none; white-space: nowrap; font-size: 13px !important; padding-inline: 4px !important; }
+
+/* ===== Readable text floor for embedded legacy apps (m3 finance, m4 tasks) =====
+   Targets (normal size): body/table text >= 13px, small labels/badges >= 11px, nothing < 10px.
+   Selectors here deliberately carry no IDs (except the #monthly-table exceptions), so the
+   ID-scoped !important rules in legacy-text-size.css (compact/large) still win where they overlap.
+   Dense spots (monthly matrix, sticky two-row headers, pills, tiny avatars) are raised less. */
+:root .text-xs { font-size: 13px !important; line-height: 1.5 !important; }
+:root .text-\[11px\] { font-size: 12px !important; line-height: 1.5 !important; }
+:root :is(.text-\[9px\],.text-\[10px\]) { font-size: 11px !important; line-height: 1.45 !important; }
+:root thead th { font-size: 12px !important; }
+:root :is(td,th) .text-xs { font-size: 13px !important; }
+/* Dense: monthly matrix keeps 12px cells / 11px headers; tiny round avatars keep 10px initials. */
+:root #monthly-table :is(.text-xs,.text-\[11px\]) { font-size: 12px !important; }
+:root #monthly-table thead th, :root .debt-rate-sheet thead th { font-size: 11px !important; }
+:root .rounded-full:is(.w-5,.w-6):is(.text-\[9px\],.text-\[10px\]) { font-size: 10px !important; line-height: 1 !important; }
+/* m3 custom classes — body / description text -> 13px */
+:root :is(.debt-section-h p,.debt-rate-sheet-sub,.ops-warning,.ops-report-heading p,.budget-row,.debt-fee-row,.debt-break-row .name,.debt-break-row .meta,.debt-hot-row .meta b,.debt-long-reconcile,.debt-break-empty,.debt-insight-empty,.debt-long-empty) { font-size: 13px !important; line-height: 1.45; }
+/* m3/m4 secondary text, hints, chips, small buttons -> 12px */
+:root :is(.empty-state-hint,.os-option-title,.os-option-desc,.doc-drop-hint,.debt-break-head .lab,.debt-break-head .hint,.debt-aging-card .sub,.debt-matrix-hint,.debt-table-hint,.debt-hot-row .meta em,.debt-hot-row .delta,.debt-long-reconcile.sub,.plan-meta-item,.debt-fee-block-h,.login-saved-chip,.file-chip,.debt-check,.debt-filter-reset,.debt-long-tab,.debt-expand-btn,.debt-month-chip,.debt-delta,.debt-drawer-link,.debt-yoy-head,.ops-settings summary,.own-ticket) { font-size: 12px !important; }
+/* Small labels, badges, pills, matrix sub-labels (were 9-10px) -> 11px */
+:root :is(.mt-group-row .mt-code-pill,.mt-group-row .mt-group-meta,.mt-group-badge,.mt-child-row .mt-child-label,.plan-q-head,.plan-m-lab,.plan-m-val,.badge-overspend,.plan-freeze-badge,.debt-filter-item label,.debt-hero-eyebrow,.debt-ring-inner span,.debt-hero-kpi .lab,.debt-break-row .rank,.debt-break-row .meta .pct,.debt-mini-kpi .lab,.debt-rate-th span,.debt-apt-thead,.debt-aging-card .lab,.debt-hot-row .rk,.debt-hot-row .meta small,.debt-long-tier-label,.debt-long-reconcile .badge,.debt-long-tab-range,.debt-long-tab-meta,.debt-dl-btn,.debt-dl-btn-sm,.debt-yoy-card span,.debt-watch-tag,.dash-now,.debt-expand-table th,.task-report-eyebrow) { font-size: 11px !important; }
+/* Matrix row cells outside #monthly-table (inside it the 12px matrix rule applies) */
+:root :is(.mt-l1-row,.mt-l2-row,.mt-child-row,.mt-sub-row) > td { font-size: 11px; }
+/* Expand-arrow glyph: never below 10px */
+:root .debt-exp { font-size: 10px !important; }
+/* Compact: custom classes one step smaller (still >= 10px). Large: scale them up. */
+html[data-text-size="compact"] :is(.debt-section-h p,.debt-rate-sheet-sub,.ops-warning,.ops-report-heading p,.budget-row,.debt-fee-row,.debt-break-row .name,.debt-break-row .meta,.debt-hot-row .meta b,.debt-long-reconcile,.debt-break-empty,.debt-insight-empty,.debt-long-empty) { font-size: 12px !important; }
+html[data-text-size="compact"] :is(.empty-state-hint,.os-option-title,.os-option-desc,.doc-drop-hint,.debt-break-head .lab,.debt-break-head .hint,.debt-aging-card .sub,.debt-matrix-hint,.debt-table-hint,.debt-hot-row .meta em,.debt-hot-row .delta,.debt-long-reconcile.sub,.plan-meta-item,.debt-fee-block-h,.login-saved-chip,.file-chip,.debt-check,.debt-filter-reset,.debt-long-tab,.debt-expand-btn,.debt-month-chip,.debt-delta,.debt-drawer-link,.debt-yoy-head,.ops-settings summary,.own-ticket) { font-size: 11px !important; }
+html[data-text-size="compact"] :is(.mt-group-row .mt-code-pill,.mt-group-row .mt-group-meta,.mt-group-badge,.mt-child-row .mt-child-label,.plan-q-head,.plan-m-lab,.plan-m-val,.badge-overspend,.plan-freeze-badge,.debt-filter-item label,.debt-hero-eyebrow,.debt-ring-inner span,.debt-hero-kpi .lab,.debt-break-row .rank,.debt-break-row .meta .pct,.debt-mini-kpi .lab,.debt-rate-th span,.debt-apt-thead,.debt-aging-card .lab,.debt-hot-row .rk,.debt-hot-row .meta small,.debt-long-tier-label,.debt-long-reconcile .badge,.debt-long-tab-range,.debt-long-tab-meta,.debt-dl-btn,.debt-dl-btn-sm,.debt-yoy-card span,.debt-watch-tag,.dash-now,.debt-expand-table th,.task-report-eyebrow) { font-size: 10px !important; }
+html[data-text-size="large"] :is(.debt-section-h p,.debt-rate-sheet-sub,.ops-warning,.ops-report-heading p,.budget-row,.debt-fee-row,.debt-break-row .name,.debt-break-row .meta,.debt-hot-row .meta b,.debt-long-reconcile,.debt-break-empty,.debt-insight-empty,.debt-long-empty) { font-size: 15px !important; }
+html[data-text-size="large"] :is(.empty-state-hint,.os-option-title,.os-option-desc,.doc-drop-hint,.debt-break-head .lab,.debt-break-head .hint,.debt-aging-card .sub,.debt-matrix-hint,.debt-table-hint,.debt-hot-row .meta em,.debt-hot-row .delta,.debt-long-reconcile.sub,.plan-meta-item,.debt-fee-block-h,.login-saved-chip,.file-chip,.debt-check,.debt-filter-reset,.debt-long-tab,.debt-expand-btn,.debt-month-chip,.debt-delta,.debt-drawer-link,.debt-yoy-head,.ops-settings summary,.own-ticket) { font-size: 14px !important; }
+html[data-text-size="large"] :is(.mt-group-row .mt-code-pill,.mt-group-row .mt-group-meta,.mt-group-badge,.mt-child-row .mt-child-label,.plan-q-head,.plan-m-lab,.plan-m-val,.badge-overspend,.plan-freeze-badge,.debt-filter-item label,.debt-hero-eyebrow,.debt-ring-inner span,.debt-hero-kpi .lab,.debt-break-row .rank,.debt-break-row .meta .pct,.debt-mini-kpi .lab,.debt-rate-th span,.debt-apt-thead,.debt-aging-card .lab,.debt-hot-row .rk,.debt-hot-row .meta small,.debt-long-tier-label,.debt-long-reconcile .badge,.debt-long-tab-range,.debt-long-tab-meta,.debt-dl-btn,.debt-dl-btn-sm,.debt-yoy-card span,.debt-watch-tag,.dash-now,.debt-expand-table th,.task-report-eyebrow) { font-size: 13px !important; }
+
+/* ===== Dashboards & tables: one consistent data style ===================== */
+/* Figures without data ("chưa có", "—") are marked by workspace-theme.js. Show them
+   quietly so they never look like real numbers in large coloured digits. */
+:root [data-ap-empty] { font-size: 14px !important; font-weight: 600 !important; line-height: 1.6 !important; color: var(--faint) !important; letter-spacing: 0 !important; -webkit-text-fill-color: currentColor; }
+/* Column headers: readable, aligned to the bottom, clearly separated from rows. */
+:root thead th { font-weight: 600 !important; color: var(--mut) !important; letter-spacing: .01em; border-bottom: 1px solid var(--line-strong) !important; vertical-align: bottom; }
+/* Rows: thin separators and a visible hover, numbers in aligned digits. */
+:root tbody td { border-bottom-color: var(--line); vertical-align: middle; }
+:root tbody tr:hover { background-color: var(--surface-hover); }
+:root :is(td, th).text-right, :root td.tabular-nums { font-variant-numeric: tabular-nums; }
+/* Totals rows stand out without heavy colour. */
+:root :is(tfoot td, tfoot th, tr.foot td, tr.foot th, tr.total td, tr.tot td) { font-weight: 700 !important; color: var(--tx) !important; background: var(--surface-soft) !important; border-top: 1px solid var(--line-strong) !important; }
+/* The dashboard KPI ids carry their own 28px !important size; an empty one must still shrink. */
+:root :is(#kpi-rev-budget, #kpi-total-budget, #kpi-remaining, #kpi-rev-actual, #kpi-total-spend, #kpi-rev-pct, #kpi-utilization)[data-ap-empty] { font-size: 15px !important; line-height: 2.2 !important; }
+
+/* UX-09: năm so sánh chưa có số liệu */
+.debt-yoy-empty { margin: 0; color: var(--mut); font-size: 13px; }
+
+/* QA-02: lỗi tải dữ liệu luôn hiện rõ; số liệu bị làm mờ cho tới khi tải lại được. */
+#hub-load-error { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-bg); color: var(--bad); font-size: 13px; line-height: 1.45; }
+#hub-load-error small { color: var(--mut); }
+#hub-load-error button { flex: none; min-height: 34px; padding: 0 14px; border: 1px solid var(--bad); border-radius: var(--radius-1); background: var(--card); color: var(--bad); font-weight: 600; cursor: pointer; }
+#hub-load-error { margin: -12px -12px 12px; border-radius: var(--radius-2); }
+html.hub-load-failed #main-app main > :not(#hub-load-error) { opacity: .45; filter: grayscale(.6); }
+
+/* UI-21: buttons in the embedded modules match the Hub (height, weight). */
+:root :is(.bg-violet-600,.bg-violet-700,.bg-purple-600,#btn-create) { min-height: 38px; font-weight: 600 !important; }
+.debt-delta.up { color: var(--bad) !important; }
+.debt-delta.down { color: var(--ok) !important; }
+.debt-delta:not(.up):not(.down) { color: var(--mut) !important; }

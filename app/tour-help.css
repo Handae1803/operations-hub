@@ -1,0 +1,46 @@
+/* Nút mở hướng dẫn từng bước trong hộp "?" và gợi ý lần đầu. Engine tour nằm ở public/tour/. */
+.page-help-tour { margin-top: 10px; padding: 10px; border: 1px solid color-mix(in srgb, var(--pri) 30%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--pri) 6%, var(--card)); }
+.page-help-tour-start { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--pri); border-radius: 10px; background: var(--pri); color: var(--on-accent, #fff); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; transition: filter .12s ease; }
+.page-help-tour-start:hover { filter: brightness(1.08); }
+.page-help-tour-copy { display: grid; gap: 2px; line-height: 1.25; }
+.page-help-tour-copy small { font-size: 13px; font-weight: 500; opacity: .88; }
+.page-help-tour-start:disabled { opacity: .7; cursor: progress; }
+.page-help-tour-start:focus-visible, .page-help-tour-alt:focus-visible, .page-help-guide summary:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+.page-help-tour-icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--on-accent, #fff) 22%, transparent); font-size: 12px; }
+.page-help-tour-note { margin: 8px 0 0; color: var(--mut); font-size: 13px; line-height: 1.45; }
+.page-help-tour-more { margin-top: 14px; display: grid; gap: 8px; }
+.page-help-tour-more h3 { margin: 0; font-size: 14px; color: var(--mut); }
+.page-help-tour-alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--tx); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
+.page-help-tour-alt:hover { background: color-mix(in srgb, var(--pri) 6%, var(--card)); border-color: color-mix(in srgb, var(--pri) 35%, var(--line)); }
+.page-help-tour-alt small { flex: none; color: var(--mut); font-weight: 500; }
+.page-help-tour-error { margin: 10px 0 0; color: var(--danger, #b42318); font-size: 14px; }
+.page-help-guide { margin-top: 18px; }
+.page-help-guide > summary { display: flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.page-help-guide[open] > summary { margin-bottom: 4px; }
+.tour-prompt { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 12px; width: min(380px, calc(100vw - 32px)); padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--tx); box-shadow: 0 14px 40px rgb(15 23 42 / 18%); animation: tour-prompt-in .25s ease; }
+.tour-prompt p { margin: 0; font-size: 15px; grid-column: 2; }
+.tour-prompt-icon { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--pri) 12%, transparent); color: var(--pri); font-weight: 800; font-size: 18px; }
+.tour-prompt-actions { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 8px; }
+.tour-prompt-start { min-height: 40px; padding: 8px 14px; border: 1px solid var(--pri); border-radius: 9px; background: var(--pri); color: var(--on-accent, #fff); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.tour-prompt-later { min-height: 40px; padding: 8px 10px; border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tour-prompt-close { grid-column: 3; grid-row: 1; align-self: start; min-width: 36px; min-height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--mut); font-size: 22px; line-height: 1; cursor: pointer; }
+.tour-prompt button:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+@keyframes tour-prompt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .tour-prompt { right: 16px; left: 16px; width: auto; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 600px) {
+  .tour-prompt { grid-template-columns: 1fr auto auto; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 12px; }
+  .tour-prompt-icon { display: none; }
+  .tour-prompt p { grid-column: 1; font-size: 14px; }
+  .tour-prompt-actions { grid-column: 2; flex-wrap: nowrap; gap: 4px; }
+  .tour-prompt-start { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .tour-prompt-later { display: none; }
+  .tour-prompt-close { grid-column: 3; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .tour-prompt { animation: none; } }
+@media print { .tour-prompt { display: none !important; } }
+
+/* The finance entry grid is full screen (focus mode): the first-visit tour prompt would cover its Lưu button. */
+.ap-finance-focus .tour-prompt { display: none; }
+/* Chừa chỗ cho nút hộp thư nổi (.ib-fab) để không che "Để sau" và nút đóng. */
+body:has(.ib-fab) .tour-prompt { right: 94px; }
+@media (max-width: 900px) { body:has(.ib-fab) .tour-prompt { right: 16px; bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }

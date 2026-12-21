@@ -1,0 +1,686 @@
+{
+ "source": "AP_PMD sheet 3. Tổng hợp & dòng tiền",
+ "rows": [
+  {
+   "id": "A",
+   "label": "DỰ THU QUỸ VẬN HÀNH",
+   "labelEn": "OPERATING FUND – EXPECTED RECEIPTS",
+   "role": "section",
+   "children": [
+    {
+     "id": "RM",
+     "label": "Phí quản lý",
+     "labelEn": "Management fee",
+     "role": "line",
+     "match": "parent",
+     "code": "RM",
+     "fund": "Quỹ vận hành"
+    },
+    {
+     "id": "RPa",
+     "label": "Nguồn thu xe tháng",
+     "labelEn": "Monthly Parking revenue",
+     "role": "line",
+     "match": "parent",
+     "code": "RPa",
+     "fund": "Quỹ vận hành"
+    },
+    {
+     "id": "RO",
+     "label": "Khác",
+     "labelEn": "Others",
+     "role": "line",
+     "match": "parent",
+     "code": "RO",
+     "fund": "Quỹ vận hành"
+    },
+    {
+     "id": "RI",
+     "label": "Thu kinh phí vận hành đã chi hộ quỹ khai thác khu vực chung",
+     "labelEn": "Collect operating expenses already paid for common area fund",
+     "role": "line",
+     "match": "parent",
+     "code": "RI",
+     "fund": "Quỹ vận hành"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "label": "DỰ CHI QUỸ VẬN HÀNH",
+   "labelEn": "OPERATING FUND – EXPECTED PAYMENTS",
+   "role": "section",
+   "children": [
+    {
+     "id": "I",
+     "label": "Chi phí quản lý & hành chính",
+     "labelEn": "Management & administration",
+     "role": "group",
+     "children": [
+      {
+       "id": "EMH",
+       "label": "Chi phí quản lý và nhân sự",
+       "labelEn": "Human resources & management",
+       "role": "line",
+       "match": "parent",
+       "code": "EMH",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EMA",
+       "label": "Chi phí quản lý văn phòng",
+       "labelEn": "Administrative expense",
+       "role": "line",
+       "match": "parent",
+       "code": "EMA",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EMB",
+       "label": "Ngân hàng và kiểm toán",
+       "labelEn": "Bank & audit",
+       "role": "line",
+       "match": "parent",
+       "code": "EMB",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EMO",
+       "label": "Khác",
+       "labelEn": "Others",
+       "role": "line",
+       "match": "parent",
+       "code": "EMO",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    },
+    {
+     "id": "II",
+     "label": "Chi phí dịch vụ & vận hành",
+     "labelEn": "Services & operations",
+     "role": "group",
+     "children": [
+      {
+       "id": "ESC",
+       "label": "Hoạt động cộng đồng và sự kiện",
+       "labelEn": "Communication & events",
+       "role": "line",
+       "match": "parent",
+       "code": "ESC",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ESS",
+       "label": "Hợp đồng dịch vụ",
+       "labelEn": "Service contracts",
+       "role": "line",
+       "match": "parent",
+       "code": "ESS",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ESI",
+       "label": "Bảo hiểm cho tòa nhà",
+       "labelEn": "Building insurance",
+       "role": "line",
+       "match": "parent",
+       "code": "ESI",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ESM",
+       "label": "Vận hành M&E",
+       "labelEn": "M&E operation",
+       "role": "line",
+       "match": "parent",
+       "code": "ESM",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ESA",
+       "label": "Các chi phí liên quan đến kiểm định (Báo cáo công tác bảo vệ môi trường)",
+       "labelEn": "Inspection & certification costs (environmental protection reporting)",
+       "role": "line",
+       "match": "parent",
+       "code": "ESA",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ESL",
+       "label": "Các chi phí liên quan đến giấy phép",
+       "labelEn": "License-related costs",
+       "role": "line",
+       "match": "parent",
+       "code": "ESL",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    },
+    {
+     "id": "III",
+     "label": "Năng lượng",
+     "labelEn": "Energy",
+     "role": "group",
+     "children": [
+      {
+       "id": "EEW",
+       "label": "Năng lượng – Nước",
+       "labelEn": "Energy – Water",
+       "role": "line",
+       "match": "parent",
+       "code": "EEW",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EEE",
+       "label": "Năng lượng – Điện",
+       "labelEn": "Energy – Electricity",
+       "role": "line",
+       "match": "parent",
+       "code": "EEE",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EED",
+       "label": "Năng lượng – Dầu",
+       "labelEn": "Energy – Diesel",
+       "role": "line",
+       "match": "parent",
+       "code": "EED",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EEG",
+       "label": "Năng lượng – Gas",
+       "labelEn": "Energy – Gas",
+       "role": "line",
+       "match": "parent",
+       "code": "EEG",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EE#",
+       "label": "Dự phòng phát sinh năng lượng",
+       "labelEn": "Energy contingency",
+       "role": "line",
+       "match": "parent",
+       "code": "EE#",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    },
+    {
+     "id": "IV",
+     "label": "Sửa chữa & bảo dưỡng hệ thống",
+     "labelEn": "Repairs & maintenance",
+     "role": "group",
+     "children": [
+      {
+       "id": "ERE",
+       "label": "Bảo trì hệ thống điện hạ thế chính (MSB)",
+       "labelEn": "Main low-voltage switchboard (MSB) maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERE",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERF",
+       "label": "Hệ thống PCCC (báo cháy & chữa cháy)",
+       "labelEn": "Fire protection system (fire alarm & firefighting)",
+       "role": "line",
+       "match": "parent",
+       "code": "ERF",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERAC",
+       "label": "Hệ thống kiểm soát và liên lạc nội bộ",
+       "labelEn": "Access control and intercom system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERAC",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERPA",
+       "label": "Hệ thống loa",
+       "labelEn": "PA System",
+       "role": "line",
+       "match": "parent",
+       "code": "ERPA",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERCC",
+       "label": "Tổng đài",
+       "labelEn": "Call Center",
+       "role": "line",
+       "match": "parent",
+       "code": "ERCC",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERG",
+       "label": "Hệ thống máy phát điện dự phòng",
+       "labelEn": "Standby generator system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERG",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERT",
+       "label": "Bảo trì trạm biến thế",
+       "labelEn": "Transformer station maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERT",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERB",
+       "label": "Bảo trì hệ thống quản lý trung tâm tòa nhà",
+       "labelEn": "Building management system (BMS) maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERB",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERLM",
+       "label": "Bảo trì hệ thống thang máy",
+       "labelEn": "Elevator system maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERLM",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERLM#",
+       "label": "Bảo trì hệ thống thang cuốn",
+       "labelEn": "Escalator system maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERLM#",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERLM##",
+       "label": "Bảo trì hệ thống thang băng chuyền",
+       "labelEn": "Travelator system maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERLM##",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERA",
+       "label": "Bảo trì và sửa chữa máy lạnh",
+       "labelEn": "Air-conditioner repair & maintenance",
+       "role": "line",
+       "match": "parent",
+       "code": "ERA",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERCL",
+       "label": "Hệ thống Chiller (bao gồm Cooling Tower, bơm nước tuần hoàn)",
+       "labelEn": "Chiller system (incl. cooling tower & circulation pumps)",
+       "role": "line",
+       "match": "parent",
+       "code": "ERCL",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERCL#",
+       "label": "Hệ thống Chiller (AHU, PAU)",
+       "labelEn": "Chiller system (AHU, PAU)",
+       "role": "line",
+       "match": "parent",
+       "code": "ERCL#",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERCL##",
+       "label": "Hệ thống Chiller (FCU)",
+       "labelEn": "Chiller system (FCU)",
+       "role": "line",
+       "match": "parent",
+       "code": "ERCL##",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERVR",
+       "label": "Hệ thống lạnh VRV",
+       "labelEn": "VRV system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERVR",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERV",
+       "label": "Hệ thống thông gió",
+       "labelEn": "Ventilation system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERV",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERC",
+       "label": "Hệ thống camera quan sát",
+       "labelEn": "CCTV camera system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERC",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERP",
+       "label": "Hệ thống quản lý bãi xe",
+       "labelEn": "Parking system (barrier, softwares,...)",
+       "role": "line",
+       "match": "parent",
+       "code": "ERP",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERD",
+       "label": "Cửa và các phụ kiện cửa",
+       "labelEn": "Doors and accessories",
+       "role": "line",
+       "match": "parent",
+       "code": "ERD",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERL",
+       "label": "Bảo trì, thay thế hệ thống đèn",
+       "labelEn": "Lighting systems",
+       "role": "line",
+       "match": "parent",
+       "code": "ERL",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERAM",
+       "label": "Hệ thống quan trắc",
+       "labelEn": "Automatic Monitoring & Surveying Treated-Water Parameters",
+       "role": "line",
+       "match": "parent",
+       "code": "ERAM",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERGS",
+       "label": "Hệ thống Gas",
+       "labelEn": "Gas System",
+       "role": "line",
+       "match": "parent",
+       "code": "ERGS",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERF5",
+       "label": "Bảo trì hệ hồ bơi",
+       "labelEn": "Pool system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERF5",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERF6",
+       "label": "Bảo trì hồ cảnh quan",
+       "labelEn": "Water feature",
+       "role": "line",
+       "match": "parent",
+       "code": "ERF6",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERPS",
+       "label": "Hệ thống bơm",
+       "labelEn": "Pump system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERPS",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERST",
+       "label": "Kết cấu & hoàn thiện tòa nhà",
+       "labelEn": "Building structure & finishes",
+       "role": "line",
+       "match": "parent",
+       "code": "ERST",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "EAM",
+       "label": "Tiện ích",
+       "labelEn": "Amenities",
+       "role": "line",
+       "match": "parent",
+       "code": "EAM",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERS",
+       "label": "Hệ thống xử lý nước thải",
+       "labelEn": "Wastewater treatment system",
+       "role": "line",
+       "match": "parent",
+       "code": "ERS",
+       "fund": "Quỹ vận hành"
+      },
+      {
+       "id": "ERCS",
+       "label": "Vệ sinh/ Hút vệ sinh",
+       "labelEn": "Clearance/ Suction",
+       "role": "line",
+       "match": "parent",
+       "code": "ERCS",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    },
+    {
+     "id": "V",
+     "label": "Đầu tư mua sắm thiết bị mới",
+     "labelEn": "New capital expenditure",
+     "role": "group",
+     "children": [
+      {
+       "id": "EN",
+       "label": "Chi phí đầu tư mua sắm thiết bị mới",
+       "labelEn": "New capital expenditure",
+       "role": "line",
+       "match": "parent",
+       "code": "EN",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    },
+    {
+     "id": "VI",
+     "label": "Dự phòng chi phí",
+     "labelEn": "Contingency",
+     "role": "group",
+     "children": [
+      {
+       "id": "E#",
+       "label": "Dự phòng chi phí khẩn cấp chung",
+       "labelEn": "General emergency contingency",
+       "role": "line",
+       "match": "parent",
+       "code": "E#",
+       "fund": "Quỹ vận hành"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "label": "CHÊNH LỆCH DỰ THU – DỰ CHI VẬN HÀNH (C = A – B)",
+   "labelEn": "OPERATING NET CASH FLOW (C = A – B)",
+   "role": "calc",
+   "expr": [
+    {
+     "id": "A",
+     "sign": 1
+    },
+    {
+     "id": "B",
+     "sign": -1
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "label": "THU – CHI RIÊNG & CAM KẾT HOÀN TRẢ",
+   "labelEn": "SEPARATE RECEIPTS/PAYMENTS & COMMITTED REFUND",
+   "role": "section",
+   "children": [
+    {
+     "id": "D1",
+     "label": "Dự thu riêng (thù lao/chi phí BQT, BH cháy nổ…)",
+     "labelEn": "Separate receipts (BOC, fire insurance…)",
+     "role": "line",
+     "match": "typefund",
+     "kind": "DOANH THU",
+     "fund": "Kết dư – Khác"
+    },
+    {
+     "id": "D2",
+     "label": "Dự chi riêng (thù lao/chi phí BQT, BH cháy nổ…)",
+     "labelEn": "Separate payments (BOC, fire insurance…)",
+     "role": "line",
+     "match": "typefund",
+     "kind": "CHI PHÍ",
+     "fund": "Kết dư – Khác",
+     "exclude": [
+      "TAX1"
+     ]
+    },
+    {
+     "id": "D3",
+     "label": "Cam kết hoàn trả theo hợp đồng (chọn Nguồn quỹ = \"Cam kết hoàn trả\")",
+     "labelEn": "Committed refund under the contract (fund = \"Cam kết hoàn trả\")",
+     "role": "group",
+     "children": [
+      {
+       "id": "EMO8",
+       "label": "Hoàn trả kinh phí theo cam kết hợp đồng (chuyển trả BQT/CĐT)",
+       "labelEn": "Committed refund under the management contract (paid to BOC/developer)",
+       "role": "line",
+       "match": "code",
+       "code": "EMO8",
+       "fund": "Cam kết hoàn trả"
+      },
+      {
+       "id": "EMO9",
+       "label": "Tái đầu tư theo cam kết hợp đồng (sự kiện, tiện ích, vệ sinh, sửa chữa…)",
+       "labelEn": "Contractual re-investment (events, facilities, cleaning, repairs…)",
+       "role": "line",
+       "match": "code",
+       "code": "EMO9",
+       "fund": "Cam kết hoàn trả"
+      },
+      {
+       "id": "D3.2",
+       "label": "Chi bảo trì phần sở hữu chung từ quỹ cam kết hoàn trả (CHỈ khi hợp đồng có quy định)",
+       "labelEn": "Common-area maintenance paid from the committed-refund fund (ONLY where the contract provides)",
+       "role": "line",
+       "match": "refundMaint",
+       "fund": "Cam kết hoàn trả"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "label": "NỘP THUẾ",
+   "labelEn": "TAX PAYMENTS",
+   "role": "section",
+   "children": [
+    {
+     "id": "TAX1",
+     "label": "Thuế phải nộp trong kỳ (TNDN, GTGT…)",
+     "labelEn": "Taxes payable in the period (CIT, VAT…)",
+     "role": "line",
+     "match": "code",
+     "code": "TAX1"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "label": "DÒNG TIỀN THUẦN TÀI KHOẢN VẬN HÀNH (G = C + D1 – D2 – D3 – F)",
+   "labelEn": "NET CASH FLOW – OPERATING ACCOUNT (G = C + D1 – D2 – D3 – F)",
+   "role": "calc",
+   "expr": [
+    {
+     "id": "C",
+     "sign": 1
+    },
+    {
+     "id": "D1",
+     "sign": 1
+    },
+    {
+     "id": "D2",
+     "sign": -1
+    },
+    {
+     "id": "D3",
+     "sign": -1
+    },
+    {
+     "id": "F",
+     "sign": -1
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "label": "THÔNG TIN THAM KHẢO (KHÔNG QUA TÀI KHOẢN VẬN HÀNH)",
+   "labelEn": "MEMO (NOT THROUGH THE OPERATING ACCOUNT)",
+   "role": "section",
+   "children": [
+    {
+     "id": "M1",
+     "label": "Dự chi Quỹ bảo trì do Demo Property giải ngân thay CĐT – CHỈ ghi khi chưa thành lập BQT (dự án BQT trực tiếp chi Quỹ bảo trì: không ghi nhận)",
+     "labelEn": "Sinking-fund payments disbursed by Demo Property for the developer – ONLY before the BOC is formed (BOC-managed fund: do not record)",
+     "role": "line",
+     "match": "typefund",
+     "kind": "CHI PHÍ",
+     "fund": "Quỹ bảo trì"
+    },
+    {
+     "id": "M2",
+     "label": "Dự thu ghi vào Quỹ bảo trì",
+     "labelEn": "Receipts to the sinking fund",
+     "role": "line",
+     "match": "typefund",
+     "kind": "DOANH THU",
+     "fund": "Quỹ bảo trì"
+    },
+    {
+     "id": "M3",
+     "label": "Chi phí Demo Property tự chịu (Văn phòng Công ty chi)",
+     "labelEn": "Costs borne by Demo Property (paid by Head Office)",
+     "role": "line",
+     "match": "typefund",
+     "kind": "CHI PHÍ",
+     "fund": "Công ty"
+    }
+   ]
+  }
+ ]
+}

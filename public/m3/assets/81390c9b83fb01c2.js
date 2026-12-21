@@ -1,0 +1,1482 @@
+
+// Budget review round 2026-12-02, Batch 1 (client part of the Finance iframe).
+// Injected by scripts/assemble-m3-budget.mjs; the legacy functions it replaces delegate here.
+// Plain browser script: globals from the Module 3 app (plansData, actualsData, esc, formatR…) are read at call time.
+
+// ---------- small helpers ----------
+function hubBrFold(value) {
+  return typeof hubFoldBudgetText === 'function' ? hubFoldBudgetText(value) : String(value || '').toLowerCase();
+}
+function hubBrSession(key, value) {
+  try {
+    if (value === undefined) return sessionStorage.getItem(key);
+    sessionStorage.setItem(key, value);
+  } catch (e) { /* private window */ }
+  return null;
+}
+function hubBrLocal(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) { /* private window */ }
+  return null;
+}
+function hubBrShortId(id) {
+  var s = String(id || '');
+  return s.length > 6 ? s.slice(-6) : s;
+}
+function hubBrMonthKey(a) {
+  var raw = String((a && (a.Date || a.Month)) || '');
+  var m = /^(\d{4})-(\d{2})/.exec(raw);
+  return m ? m[1] + '-' + m[2] : '';
+}
+function hubBrMonthLabel(a) {
+  var key = hubBrMonthKey(a);
+  return key ? key.slice(5, 7) + '/' + key.slice(0, 4) : '—';
+}
+function hubBrWhen(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  var p = function (n) { return String(n).padStart(2, '0'); };
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+}
+function hubBrIsMine(a) {
+  if (!a) return false;
+  if (window.hubActorId) return String(a.CreatedBy || '') === String(window.hubActorId);
+  return String(a.RequestedBy || '') === String(typeof currentUser === 'string' ? currentUser : '');
+}
+function hubBrPlanForActual(a) {
+  var code = String((a && a.Code) || '');
+  var project = normProject(a && a.Project);
+  var fy = normalizeFiscalYear(String(hubBrMonthKey(a) || '').slice(0, 4) || (a && a.FiscalYear));
+  var hit = (plansData || []).find(function (p) {
+    return p && String(p.Code || '') === code && normProject(p.Project) === project && p.Status === 'Approved' && normalizeFiscalYear(p.FiscalYear) === fy;
+  });
+  if (hit) return hit;
+  return (plansData || []).find(function (p) { return p && String(p.Code || '') === code && normProject(p.Project) === project; }) ||
+    (typeof findPlanForActual === 'function' ? findPlanForActual(a, plansData) : null) || null;
+}
+// B1-21: a budget line named with its own code shows the catalog name instead (marked as such).
+function hubBrPlanName(plan) {
+  if (!plan) return '';
+  var name = String(plan.Name || '').trim();
+  if (name && name !== String(plan.Code || '').trim()) return name;
+  var row = hubBrCatalogRow(plan.Code);
+  return row && row.Name ? String(row.Name) : name;
+}
+function hubBrCatalogRow(code) {
+  var want = String(code || '').trim().toUpperCase();
+  if (!want) return null;
+  return (catalogData || []).find(function (c) { return String(c.CatalogCode || c.Code || '').trim().toUpperCase() === want; }) || null;
+}
+function hubBrFastName(fast) {
+  var row = hubBrCatalogRow(fast);
+  return row ? String(row.Name || '') : '';
+}
+var HUB_FAST_SHAPE = /^(CF|IN)\.[A-Z]{2}\d{2,3}$/;
+function hubBrFastGroup(fast) {
+  var f = String(fast || '').trim().toUpperCase();
+  return f.replace(/\d+$/, '') || f;
+}
+function hubBrMoneyWords(n) {
+  if (typeof currentLang !== 'undefined' && currentLang && currentLang !== 'vi') return '';
+  try { return typeof docSoTien === 'function' ? docSoTien(Math.round(Number(n) || 0)) : ''; } catch (e) { return ''; }
+}
+
+// ---------- B1-02: "spend known" means the expense list loaded, not "at least one expense" ----------
+function hubBrNoSpendNote() {
+  var bar = document.getElementById('finance-position');
+  if (!bar) return;
+  var note = document.getElementById('fp-no-spend');
+  var empty = hubSpendKnown() && !getSpendContext().actuals.length;
+  if (!note) {
+    note = document.createElement('div');
+    note.id = 'fp-no-spend';
+    note.className = 'text-slate-500 text-xs mt-1';
+    bar.appendChild(note);
+  }
+  note.hidden = !empty;
+  note.textContent = empty ? 'Chưa có yêu cầu chi nào trong năm ' + currentFiscalYear + '.' : '';
+}
+
+// ---------- B1-14: one budget check used by the request form and the detail drawer ----------
+function hubBudgetCheckFor(plan, month, amount, excludeId, before) {
+  var out = { monthBudget: 0, yearBudget: 0, monthSpent: 0, yearSpent: 0, monthPending: 0, yearPending: 0 };
+  if (!plan) return out;
+  out.monthBudget = getPlanMonthBudget(plan, month);
+  out.yearBudget = getPlanAnnualAmount(plan);
+  (actualsData || []).forEach(function (a) {
+    if (!a || String(a.ActualID) === String(excludeId || '') || !actualMatchesPlanScope(a, plan)) return;
+    if (before && a.Status === 'Pending' && String(a.CreatedAt || a.ActualID) > String(before)) return;
+    var amt = Number(a.Amount) || 0;
+    var m = getActualMonthNum(a);
+    if (a.Status === 'Approved') { out.yearSpent += amt; if (m === month) out.monthSpent += amt; }
+    else if (a.Status === 'Pending') { out.yearPending += amt; if (m === month) out.monthPending += amt; }
+  });
+  amount = Number(amount) || 0;
+  out.amount = amount;
+  out.monthRemain = out.monthBudget - out.monthSpent;
+  out.yearRemain = out.yearBudget - out.yearSpent;
+  out.monthAfter = out.monthRemain - out.monthPending - amount;
+  out.yearAfter = out.yearRemain - out.yearPending - amount;
+  out.overMonth = amount > 0 && out.monthAfter < 0 && (out.monthBudget > 0 || out.yearBudget > 0);
+  out.overYear = out.yearBudget > 0 && out.yearAfter < 0;
+  out.monthOverPct = out.monthBudget > 0 && out.monthAfter < 0 ? Math.round(-out.monthAfter / out.monthBudget * 100) : 0;
+  return out;
+}
+function hubBrRemainAfter(a) {
+  var plan = hubBrPlanForActual(a);
+  if (!plan || plan.Status !== 'Approved') return null;
+  var month = getActualMonthNum(a);
+  return hubBudgetCheckFor(plan, month, Number(a.Amount) || 0, a.ActualID, a.CreatedAt || a.ActualID);
+}
+function hubBrOverBadge(check) {
+  if (!check) return '';
+  if (check.overYear) return '<span class="br-chip br-chip-bad">Vượt năm</span>';
+  if (check.overMonth) return '<span class="br-chip br-chip-warn">Vượt tháng +' + check.monthOverPct + '%</span>';
+  return '';
+}
+function hubBrOverspendBadge(type, reason) {
+  var t = String(type || '').replace(/^over_/, '');
+  if (!t) return '';
+  var tip = esc(reason || '');
+  var label = t === 'month' ? 'Vượt tháng' : t === 'year' ? 'Vượt năm' : t === 'freeze_year' ? 'Đóng NS tháng' : 'Giải trình';
+  return '<span class="badge-overspend ' + (t === 'year' ? 'badge-over-year' : 'badge-over-other') + '" title="' + tip + '">' + label + '</span>';
+}
+
+// ---------- B1-13: expense list first, with filter chips, search, month and sort ----------
+var hubActView = { chip: '', q: '', month: '', sort: 'new', selected: new Set() };
+function hubBrCanApproveActual() { return hubFinanceAllows('approve_actual'); }
+function hubActChipDefault() { return hubBrCanApproveActual() ? 'review' : 'mine'; }
+function hubActChips(scope) {
+  var canApprove = hubBrCanApproveActual();
+  var count = function (fn) { return scope.filter(fn).length; };
+  var list = [];
+  if (canApprove) list.push({ id: 'review', label: 'Chờ tôi duyệt', n: count(function (a) { return a.Status === 'Pending' && !hubBrIsMine(a); }) });
+  list.push({ id: 'mine', label: 'Của tôi' });
+  list.push({ id: 'pending', label: 'Chờ duyệt', n: count(function (a) { return a.Status === 'Pending'; }) });
+  list.push({ id: 'rejected', label: 'Bị trả lại', n: count(function (a) { return a.Status === 'Rejected'; }) });
+  list.push({ id: 'approved', label: 'Đã duyệt' });
+  list.push({ id: 'all', label: 'Tất cả' });
+  return list;
+}
+function hubActChipMatch(chip, a) {
+  if (chip === 'review') return a.Status === 'Pending' && !hubBrIsMine(a);
+  if (chip === 'mine') return hubBrIsMine(a);
+  if (chip === 'pending') return a.Status === 'Pending';
+  if (chip === 'rejected') return a.Status === 'Rejected';
+  if (chip === 'approved') return a.Status === 'Approved';
+  return true;
+}
+function hubActSearchKey(a) {
+  if (a.__brKey && a.__brKeyAt === a.Status) return a.__brKey;
+  var plan = hubBrPlanForActual(a) || {};
+  a.__brKey = hubBrFold([a.ActualID, a.Code, plan.FastCode, plan.Name, a.Description, a.Note, a.OverspendReason, a.RequestedBy].join(' '));
+  a.__brKeyAt = a.Status;
+  return a.__brKey;
+}
+function hubActSetChip(chip) {
+  hubActView.chip = chip;
+  actualsPage = 1;
+  renderActuals();
+}
+function hubActSetFilter(field, value) {
+  hubActView[field] = value;
+  actualsPage = 1;
+  if (field === 'q') { clearTimeout(hubActSetFilter._t); hubActSetFilter._t = setTimeout(renderActuals, 120); return; }
+  renderActuals();
+}
+function hubActViewRows(scope) {
+  if (!hubActView.chip) hubActView.chip = hubActChipDefault();
+  if (hubActView.chip === 'review' && !hubBrCanApproveActual()) hubActView.chip = 'mine';
+  var q = hubBrFold(hubActView.q);
+  var rows = scope.filter(function (a) {
+    if (!hubActChipMatch(hubActView.chip, a)) return false;
+    if (hubActView.month && hubBrMonthKey(a) !== hubActView.month) return false;
+    if (q && hubActSearchKey(a).indexOf(q) < 0) return false;
+    return true;
+  });
+  var sort = hubActView.sort;
+  rows.sort(function (x, y) {
+    if (sort === 'amount') return (Number(y.Amount) || 0) - (Number(x.Amount) || 0);
+    if (sort === 'over') {
+      var cx = x.Status === 'Pending' ? hubBrRemainAfter(x) : null;
+      var cy = y.Status === 'Pending' ? hubBrRemainAfter(y) : null;
+      return (cx ? cx.yearAfter : Infinity) - (cy ? cy.yearAfter : Infinity);
+    }
+    var ax = String(x.CreatedAt || x.ActualID || ''), ay = String(y.CreatedAt || y.ActualID || '');
+    return sort === 'old' ? ax.localeCompare(ay) : ay.localeCompare(ax);
+  });
+  return rows;
+}
+function hubActToolbar(scope, rows) {
+  var bar = document.getElementById('act-view-bar');
+  if (!bar) return;
+  var chips = hubActChips(scope).map(function (c) {
+    var on = c.id === hubActView.chip;
+    return '<button type="button" class="br-filter' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" onclick="hubActSetChip(\'' + c.id + '\')">' +
+      '<span>' + esc(c.label) + '</span>' + (c.n != null ? '<span class="br-filter-n">' + c.n + '</span>' : '') + '</button>';
+  }).join('');
+  var months = Array.from(new Set(scope.map(hubBrMonthKey).filter(Boolean))).sort().reverse();
+  var monthOpts = '<option value="">Mọi tháng NS</option>' + months.map(function (m) {
+    return '<option value="' + m + '"' + (m === hubActView.month ? ' selected' : '') + '>' + m.slice(5) + '/' + m.slice(0, 4) + '</option>';
+  }).join('');
+  var sorts = [['new', 'Mới nhất'], ['amount', 'Số tiền lớn nhất'], ['over', 'Vượt nhiều nhất'], ['old', 'Cũ nhất']].map(function (s) {
+    return '<option value="' + s[0] + '"' + (s[0] === hubActView.sort ? ' selected' : '') + '>' + s[1] + '</option>';
+  }).join('');
+  if (!bar.dataset.ready) {
+    bar.dataset.ready = '1';
+    bar.innerHTML = '<div class="br-filters" id="act-chip-row" role="group" aria-label="Lọc yêu cầu chi"></div>' +
+      '<div class="br-tools"><input type="search" id="act-view-search" class="br-input" placeholder="Tìm mã, nội dung, người gửi, số phiếu…" aria-label="Tìm yêu cầu chi" oninput="hubActSetFilter(\'q\', this.value)">' +
+      '<select id="act-view-month" class="br-input" aria-label="Tháng ngân sách" onchange="hubActSetFilter(\'month\', this.value)"></select>' +
+      '<select id="act-view-sort" class="br-input" aria-label="Sắp xếp" onchange="hubActSetFilter(\'sort\', this.value)"></select></div>';
+  }
+  document.getElementById('act-chip-row').innerHTML = chips;
+  document.getElementById('act-view-month').innerHTML = monthOpts;
+  document.getElementById('act-view-sort').innerHTML = sorts;
+  var summary = document.getElementById('act-view-summary');
+  if (summary) {
+    if (hubActView.chip === 'review') {
+      var total = rows.reduce(function (s, a) { return s + (Number(a.Amount) || 0); }, 0);
+      summary.hidden = !rows.length;
+      summary.innerHTML = '<strong>Chờ bạn duyệt</strong> <span>' + rows.length + ' yêu cầu</span> <span>' + esc(formatR(total)) + '</span>';
+    } else { summary.hidden = true; summary.innerHTML = ''; }
+  }
+}
+
+// ---------- B1-06: approve exactly the selected requests ----------
+function hubActSelectable(a) {
+  return a && a.Status === 'Pending' && hubBrCanApproveActual() && !hubBrIsMine(a);
+}
+function hubActSelectionBar(rows) {
+  var bar = document.getElementById('act-select-bar');
+  if (!bar) return;
+  var valid = new Set(rows.filter(hubActSelectable).map(function (a) { return String(a.ActualID); }));
+  hubActView.selected.forEach(function (id) { if (!valid.has(id)) hubActView.selected.delete(id); });
+  if (!valid.size) { bar.hidden = true; bar.innerHTML = ''; return; }
+  var picked = rows.filter(function (a) { return hubActView.selected.has(String(a.ActualID)); });
+  var total = picked.reduce(function (s, a) { return s + (Number(a.Amount) || 0); }, 0);
+  var allOn = picked.length === valid.size;
+  bar.hidden = false;
+  bar.innerHTML = '<label class="br-check"><input type="checkbox" ' + (allOn ? 'checked ' : '') + 'onchange="hubActSelectAll(this.checked)"><span>Chọn tất cả</span></label>' +
+    '<button type="button" class="br-btn" onclick="hubActSelectWithin()">Chọn các yêu cầu trong hạn mức</button>' +
+    '<button type="button" class="br-btn br-btn-ok" ' + (picked.length ? '' : 'disabled ') + 'onclick="hubApproveSelectedActuals()">Duyệt đã chọn (' + picked.length + ' · ' + esc(formatShort(total)) + ')</button>' +
+    (picked.length ? '<button type="button" class="br-btn" onclick="hubPrintSpendRequest(Array.from(hubActView.selected))">In đề nghị chi gộp (' + picked.length + ')</button>' : '');
+}
+function hubActCurrentRows() {
+  return hubActViewRows(getFilteredActuals());
+}
+function hubActSelectAll(on) {
+  hubActView.selected.clear();
+  if (on) hubActCurrentRows().filter(hubActSelectable).forEach(function (a) { hubActView.selected.add(String(a.ActualID)); });
+  renderActuals();
+}
+function hubActSelectWithin() {
+  hubActView.selected.clear();
+  hubActCurrentRows().filter(hubActSelectable).forEach(function (a) {
+    var check = hubBrRemainAfter(a);
+    if (check && !check.overYear && !check.overMonth) hubActView.selected.add(String(a.ActualID));
+  });
+  renderActuals();
+}
+function hubActToggle(id, on) {
+  if (on) hubActView.selected.add(String(id)); else hubActView.selected.delete(String(id));
+  hubActSelectionBar(hubActCurrentRows());
+}
+function hubBrDialog(opts) {
+  var old = document.getElementById('br-dialog');
+  if (old) old.remove();
+  var wrap = document.createElement('div');
+  wrap.id = 'br-dialog';
+  wrap.className = 'br-dialog';
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.innerHTML = '<div class="br-dialog-box"><h3 class="br-dialog-title"></h3><div class="br-dialog-body">' + (opts.html || '') + '</div>' +
+    '<div class="br-dialog-actions"><button type="button" class="br-btn" data-act="cancel">' + esc(opts.cancelLabel || 'Hủy') + '</button>' +
+    (opts.okLabel ? '<button type="button" class="br-btn ' + (opts.okClass || 'br-btn-ok') + '" data-act="ok"></button>' : '') + '</div></div>';
+  wrap.querySelector('.br-dialog-title').textContent = opts.title || '';
+  if (opts.okLabel) wrap.querySelector('[data-act="ok"]').textContent = opts.okLabel;
+  var close = function () { wrap.remove(); document.removeEventListener('keydown', onKey); };
+  var onKey = function (e) { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  wrap.addEventListener('click', function (e) {
+    if (e.target === wrap || (e.target.closest && e.target.closest('[data-act="cancel"]'))) close();
+    else if (e.target.closest && e.target.closest('[data-act="ok"]')) {
+      if (opts.onOk && opts.onOk(wrap) === false) return;
+      close();
+    }
+  });
+  document.body.appendChild(wrap);
+  var first = wrap.querySelector('[data-act="ok"]') || wrap.querySelector('button');
+  if (first) first.focus();
+  return wrap;
+}
+function hubApproveSelectedActuals() {
+  if (!hubBrCanApproveActual()) { showToast('Bạn không có quyền duyệt', 'error'); return; }
+  var scope = getFilteredActuals();
+  var picked = scope.filter(function (a) { return hubActView.selected.has(String(a.ActualID)) && hubActSelectable(a); });
+  if (!picked.length) return;
+  var byProject = {};
+  picked.forEach(function (a) {
+    var k = normProject(a.Project);
+    if (!byProject[k]) byProject[k] = { n: 0, amount: 0 };
+    byProject[k].n++;
+    byProject[k].amount += Number(a.Amount) || 0;
+  });
+  var overLeft = scope.filter(function (a) {
+    if (!hubActSelectable(a) || hubActView.selected.has(String(a.ActualID))) return false;
+    var c = hubBrRemainAfter(a);
+    return c && (c.overYear || c.overMonth);
+  }).length;
+  var own = scope.filter(function (a) { return a.Status === 'Pending' && hubBrIsMine(a); }).length;
+  var html = '<table class="br-table"><thead><tr><th>Dự án</th><th class="r">Số yêu cầu</th><th class="r">Tổng tiền</th></tr></thead><tbody>' +
+    Object.keys(byProject).map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="r">' + byProject[k].n + '</td><td class="r">' + esc(formatR(byProject[k].amount)) + '</td></tr>'; }).join('') + '</tbody></table>' +
+    (overLeft ? '<p class="br-warn">' + overLeft + ' yêu cầu vượt ngân sách chưa chọn.</p>' : '') +
+    (own ? '<p class="br-muted">' + own + ' yêu cầu do bạn tạo sẽ bỏ qua.</p>' : '');
+  hubBrDialog({ title: 'Duyệt ' + picked.length + ' yêu cầu chi', html: html, okLabel: 'Duyệt ' + picked.length + ' yêu cầu', onOk: function () { hubSendApproveActuals(picked); } });
+}
+function hubSendApproveActuals(picked) {
+  var ids = picked.map(function (a) { return String(a.ActualID); });
+  picked.forEach(function (a) { a.Status = 'Approved'; a.ReviewedBy = currentUser; a.ReviewedAt = new Date().toISOString(); });
+  hubActView.selected.clear();
+  renderForTab(activeTab);
+  if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+  showLoading();
+  google.script.run
+    .withSuccessHandler(function (res) {
+      hideLoading();
+      if (res && res.success) showToast(res.message || ('Đã duyệt ' + ids.length + ' yêu cầu chi.'), 'success');
+      else showToast(hubBrSaveError(res && res.error), 'error');
+      afterDataMutation();
+    })
+    .withFailureHandler(function (err) { hideLoading(); showToast(hubBrSaveError(err && err.message), 'error'); afterDataMutation(); })
+    .approveAllActuals(currentUser, { ids: ids, project: currentProjectFilter || '' });
+}
+function hubBrSaveError(detail, id) {
+  var text = 'Chưa lưu được. Kiểm tra mạng rồi bấm Thử lại. Nếu vẫn lỗi, báo kế toán' + (id ? ' kèm số phiếu ' + id : '') + '.';
+  return detail ? text + ' (' + String(detail).slice(0, 160) + ')' : text;
+}
+
+// ---------- B1-13/B1-14/B1-26/B1-28: the expense list itself ----------
+function hubRenderActuals() {
+  var tbody = document.getElementById('actuals-tbody');
+  if (!tbody) return;
+  var scope = getFilteredActuals();
+  var rows = hubActViewRows(scope);
+  hubActToolbar(scope, rows);
+  var totalPages = Math.max(1, Math.ceil(rows.length / ACTUALS_PAGE_SIZE));
+  if (actualsPage > totalPages) actualsPage = totalPages;
+  var pageStart = (actualsPage - 1) * ACTUALS_PAGE_SIZE;
+  var pageItems = rows.slice(pageStart, pageStart + ACTUALS_PAGE_SIZE);
+  var canApprove = hubBrCanApproveActual();
+  var canDelete = hubFinanceAllows('soft_delete');
+  tbody.innerHTML = pageItems.map(function (a) {
+    var plan = hubBrPlanForActual(a) || {};
+    var aid = esc(a.ActualID || '');
+    var mine = hubBrIsMine(a);
+    var acts = '';
+    if (canApprove && a.Status === 'Pending') {
+      acts += mine ? '<span class="own-ticket">Phiếu do bạn tạo</span>' :
+        '<button type="button" class="br-act br-act-ok" data-id="' + aid + '" onclick="event.stopPropagation();updateActualStatus(this.getAttribute(\'data-id\'),\'Approved\')">Duyệt</button>' +
+        '<button type="button" class="br-act br-act-no" data-id="' + aid + '" onclick="event.stopPropagation();confirmReject(this.getAttribute(\'data-id\'),\'actual\')">Trả lại</button>';
+    }
+    if (mine && a.Status === 'Rejected' && !a.ResubmittedAs && hubFinanceAllows('create')) {
+      acts += '<button type="button" class="br-act" data-id="' + aid + '" onclick="event.stopPropagation();hubResubmitActual(this.getAttribute(\'data-id\'))">Sửa và gửi lại</button>';
+    }
+    if (canDelete && a.Status !== 'Deleted') {
+      acts += '<button type="button" data-id="' + aid + '" onclick="event.stopPropagation();softDeleteActualRow(this.getAttribute(\'data-id\'))" class="btn-icon-action text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Xóa"><i data-feather="trash-2" class="w-3.5 h-3.5"></i></button>';
+    }
+    var check = a.Status === 'Pending' ? hubBrRemainAfter(a) : null;
+    var remainHtml = check ? '<div class="tabular-nums ' + (check.yearAfter < 0 ? 'text-rose-600 font-bold' : 'text-emerald-700') + '">' + esc(formatShort(check.yearAfter)) + '</div>' + hubBrOverBadge(check) : '<span class="text-slate-300">—</span>';
+    var desc = String(a.Description || '').trim();
+    var note = String(a.Note || '').trim();
+    var files = attachmentLinksHtml(a.Attachments);
+    var content = (desc ? '<div class="br-clamp">' + esc(desc) + '</div>' : '') +
+      (a.OverspendType || a.OverspendReason ? '<div class="mt-1">' + hubBrOverspendBadge(a.OverspendType || 'other', a.OverspendReason) + (a.OverspendReason ? ' <span class="text-amber-900">' + esc(a.OverspendReason) + '</span>' : '') + '</div>' : '') +
+      (note ? '<div class="text-slate-500 mt-1"><span>Ghi chú:</span> ' + esc(note) + '</div>' : '') +
+      (files ? '<div class="flex flex-wrap gap-1 mt-1">' + files + '</div>' : '') +
+      (!desc && !note && !files && !a.OverspendReason ? '<span class="text-slate-300">—</span>' : '');
+    var status = getStatusBadge(a.Status) +
+      (a.Status === 'Rejected' && a.ReviewNote ? '<div class="br-reason"><span>Lý do trả lại:</span> ' + esc(a.ReviewNote) + '</div>' : '') +
+      (a.ResubmittedAs ? '<div class="br-muted">Đã gửi lại: ' + esc(hubBrShortId(a.ResubmittedAs)) + '</div>' : '');
+    var box = hubActSelectable(a) ? '<input type="checkbox" class="br-row-check" aria-label="Chọn yêu cầu ' + aid + '" ' + (hubActView.selected.has(String(a.ActualID)) ? 'checked ' : '') + 'onclick="event.stopPropagation()" onchange="hubActToggle(\'' + aid + '\', this.checked)">' : '';
+    var fastChip = plan.FastCode ? '<span class="br-code-fast" title="' + esc(hubBrFastName(plan.FastCode)) + '">FAST ' + esc(plan.FastCode) + '</span>' : '<span class="br-code-nofast">Chưa gán FAST</span>';
+    return '<tr class="br-act-row" data-id="' + aid + '" onclick="hubOpenActualDetail(this.getAttribute(\'data-id\'))">' +
+      '<td class="px-3 py-2 br-cell-id" data-label="Số phiếu"><div class="flex items-center gap-1.5">' + box + '<span class="font-mono text-[11px]" title="' + aid + '">' + esc(hubBrShortId(a.ActualID)) + '</span>' +
+        '<button type="button" class="br-copy" title="Sao chép số phiếu" aria-label="Sao chép số phiếu" data-id="' + aid + '" onclick="event.stopPropagation();hubBrCopy(this.getAttribute(\'data-id\'))">⧉</button></div></td>' +
+      '<td class="px-3 py-2 text-slate-500 br-cell-month" data-label="Tháng NS">' + esc(hubBrMonthLabel(a)) + '</td>' +
+      '<td class="px-3 py-2 text-[10px] text-violet-700 font-medium br-cell-project" data-label="Dự án">' + esc(normProject(a.Project) !== 'N/A' ? normProject(a.Project) : '—') + '</td>' +
+      '<td class="px-3 py-2 br-cell-code" data-label="Mã NS"><span class="br-code-ns">' + esc(a.Code || '') + '</span>' + fastChip + '</td>' +
+      '<td class="px-3 py-2 text-slate-600 max-w-[200px] br-cell-name" data-label="Hạng mục"><div class="truncate" title="' + esc(hubBrPlanName(plan)) + '">' + (hubBrPlanName(plan) ? esc(hubBrPlanName(plan)) : '<span class="text-slate-300 italic">Không rõ</span>') + '</div></td>' +
+      '<td class="px-3 py-2 text-right font-bold text-slate-800 tabular-nums br-cell-amount" data-label="Số tiền">' + esc(formatR(a.Amount)) + '</td>' +
+      '<td class="px-3 py-2 text-right br-cell-remain" data-label="Còn lại sau duyệt">' + remainHtml + '</td>' +
+      '<td class="px-3 py-2 text-slate-700 max-w-[260px] text-[11px] br-cell-content" data-label="Nội dung / lý do">' + content + '</td>' +
+      '<td class="px-3 py-2 text-slate-600 br-cell-who" data-label="Người tạo">' + esc(a.RequestedBy || '') + '</td>' +
+      '<td class="px-3 py-2 text-center br-cell-status" data-label="Trạng thái">' + status + '</td>' +
+      '<td class="px-3 py-2 text-center br-cell-history"><button type="button" class="btn-icon-action text-violet-500 hover:text-violet-700 hover:bg-violet-50" title="Lịch sử mã ngân sách" aria-label="Lịch sử mã ngân sách" data-code="' + esc(a.Code || '') + '" data-project="' + esc(normProject(a.Project)) + '" onclick="event.stopPropagation();openHistoryModal(this.getAttribute(\'data-code\'), this.getAttribute(\'data-project\'))"><i data-feather="clock" class="w-3.5 h-3.5"></i></button></td>' +
+      ((canApprove || canDelete || hubFinanceAllows('create')) ? '<td class="px-3 py-2 text-center br-cell-actions"><div class="flex justify-center gap-1 items-center flex-wrap">' + acts + '</div></td>' : '<td style="display:none"></td>') +
+    '</tr>';
+  }).join('');
+  if (!rows.length) {
+    var project = hubFace(currentProjectFilter) || 'các dự án đang mở';
+    var filtered = hubActView.chip !== 'all' || hubActView.q || hubActView.month;
+    tbody.innerHTML = '';
+    var empty = document.getElementById('act-empty');
+    if (empty) {
+      empty.hidden = false;
+      empty.innerHTML = filtered && scope.length
+        ? '<p>Không có yêu cầu chi khớp bộ lọc.</p><button type="button" class="br-btn" onclick="hubActView.q=\'\';hubActView.month=\'\';var s=document.getElementById(\'act-view-search\');if(s)s.value=\'\';hubActSetChip(\'all\')">Xem tất cả yêu cầu</button>'
+        : '<p>Chưa có yêu cầu chi nào trong năm ' + esc(String(currentFiscalYear)) + ' của ' + esc(project) + '.</p>' + (hubFinanceAllows('create') ? '<button type="button" class="br-btn br-btn-ok" onclick="hubOpenActualForm(true)">Tạo yêu cầu chi</button>' : '');
+    }
+  } else {
+    var emptyBox = document.getElementById('act-empty');
+    if (emptyBox) { emptyBox.hidden = true; emptyBox.innerHTML = ''; }
+  }
+  var countLabel = document.getElementById('actuals-count-label');
+  var pageLabel = document.getElementById('actuals-page-label');
+  if (countLabel) countLabel.textContent = rows.length + ' yêu cầu · trang ' + actualsPage + '/' + totalPages;
+  if (pageLabel) pageLabel.textContent = 'Hiển thị ' + (pageItems.length ? (pageStart + 1) : 0) + '-' + (pageStart + pageItems.length) + ' / ' + rows.length;
+  hubActSelectionBar(rows);
+  updateApproveAllActualsButton();
+  if (actBudgetPickKey) checkBudget(); else renderSpendBudgetList();
+  scheduleFeatherIcons();
+}
+function hubBrCopy(text) {
+  var done = function () { showToast('Đã sao chép ' + text, 'success'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(String(text)).then(done, function () { window.prompt('Sao chép số phiếu', text); }); return; }
+  } catch (e) { /* fall through */ }
+  window.prompt('Sao chép số phiếu', text);
+}
+function hubOpenActualForm(open) {
+  var wrap = document.getElementById('act-form-wrap');
+  if (!wrap) return;
+  wrap.open = open !== false;
+  hubBrSession('ap-act-form-open', wrap.open ? '1' : '0');
+  if (wrap.open) setTimeout(function () { wrap.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
+}
+function hubActFormInit() {
+  var wrap = document.getElementById('act-form-wrap');
+  if (!wrap || wrap.dataset.ready) return;
+  wrap.dataset.ready = '1';
+  wrap.open = hubBrSession('ap-act-form-open') === '1';
+  wrap.addEventListener('toggle', function () { hubBrSession('ap-act-form-open', wrap.open ? '1' : '0'); });
+}
+// The top "Chờ duyệt chi" card opens the reviewer's queue (or all pending for others).
+function hubOpenPendingSpend() {
+  hubActView.chip = hubBrCanApproveActual() ? 'review' : 'pending';
+  actualsPage = 1;
+  Promise.resolve(switchTab('tab-actuals')).then(function () {
+    var list = document.getElementById('act-list-card');
+    if (list) list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+}
+function hubOpenActualsChip(chip) {
+  hubActView.chip = chip === 'review' && !hubBrCanApproveActual() ? 'pending' : chip;
+  actualsPage = 1;
+  switchTab('tab-actuals');
+}
+
+// ---------- B1-14: request detail drawer with timeline ----------
+function hubOpenActualDetail(id) {
+  var a = (actualsData || []).find(function (x) { return String(x.ActualID) === String(id); });
+  if (!a) return;
+  var plan = hubBrPlanForActual(a) || {};
+  var month = getActualMonthNum(a);
+  var check = plan.Status === 'Approved' ? hubBudgetCheckFor(plan, month, a.Status === 'Pending' ? Number(a.Amount) || 0 : 0, a.ActualID, a.Status === 'Pending' ? (a.CreatedAt || a.ActualID) : '') : null;
+  var card = function (title, budget, spent, pending, after) {
+    return '<div class="br-card"><div class="br-card-title">' + title + '</div>' +
+      '<div class="budget-row"><span>Ngân sách</span><b>' + esc(formatR(budget)) + '</b></div>' +
+      '<div class="budget-row"><span>Đã duyệt chi</span><b>' + esc(formatR(spent)) + '</b></div>' +
+      '<div class="budget-row"><span>Chờ duyệt khác</span><b>' + esc(formatR(pending)) + '</b></div>' +
+      '<div class="budget-row"><span>Còn lại sau duyệt</span><b class="' + (after < 0 ? 'text-rose-600' : 'text-emerald-700') + '">' + esc(formatR(after)) + '</b></div></div>';
+  };
+  var recent = (actualsData || []).filter(function (x) {
+    return x !== a && String(x.Code || '') === String(a.Code || '') && normProject(x.Project) === normProject(a.Project);
+  }).sort(function (x, y) { return String(y.CreatedAt || y.ActualID).localeCompare(String(x.CreatedAt || x.ActualID)); }).slice(0, 5);
+  var reviewed = a.Status === 'Approved' || a.Status === 'Rejected';
+  var timeline = '<ol class="br-timeline">' +
+    '<li class="is-done"><b>Đã gửi</b><span>' + esc([a.RequestedBy, hubBrWhen(a.CreatedAt)].filter(Boolean).join(' · ')) + '</span></li>' +
+    '<li class="' + (reviewed ? 'is-done' : 'is-now') + '"><b>Chờ duyệt</b></li>' +
+    (reviewed ? '<li class="' + (a.Status === 'Rejected' ? 'is-bad' : 'is-done') + '"><b>' + (a.Status === 'Rejected' ? 'Bị trả lại' : 'Đã duyệt') + '</b><span>' + esc([a.ReviewedBy, hubBrWhen(a.ReviewedAt)].filter(Boolean).join(' · ')) + '</span>' +
+      (a.ReviewNote ? '<span class="br-reason">' + esc(a.ReviewNote) + '</span>' : '') + '</li>' : '') +
+    '</ol><p class="br-muted">Hub ghi nhận một bước duyệt.</p>';
+  var canApprove = hubBrCanApproveActual() && a.Status === 'Pending' && !hubBrIsMine(a);
+  var aid = esc(a.ActualID);
+  var html = '<div class="br-drawer-head"><div><div class="br-muted">Số phiếu <span class="font-mono">' + aid + '</span></div>' +
+      '<h3 class="br-drawer-title">Chi tiết yêu cầu</h3></div><button type="button" class="br-btn" data-close aria-label="Đóng">✕</button></div>' +
+    '<div class="br-drawer-body">' +
+      '<div class="flex flex-wrap items-center gap-1.5">' + getStatusBadge(a.Status) + '<span class="br-code-ns">' + esc(a.Code || '') + '</span>' +
+        (plan.FastCode ? '<span class="br-code-fast">FAST ' + esc(plan.FastCode) + (hubBrFastName(plan.FastCode) ? ' · ' + esc(hubBrFastName(plan.FastCode)) : '') + '</span>' : '<span class="br-code-nofast">Chưa gán mã FAST</span>') + '</div>' +
+      '<div class="mt-1 text-slate-700">' + esc(hubBrPlanName(plan)) + '</div>' +
+      '<div class="mt-2 text-2xl font-extrabold tabular-nums">' + esc(formatR(a.Amount)) + '</div>' +
+      '<div class="br-muted">' + esc(hubBrMoneyWords(a.Amount)) + '</div>' +
+      '<div class="br-muted mt-1">Tháng NS ' + esc(hubBrMonthLabel(a)) + ' · ' + esc(normProject(a.Project)) + '</div>' +
+      (check ? '<div class="br-cards">' + card('Tháng T' + month, check.monthBudget, check.monthSpent, check.monthPending, check.monthAfter) + card('Cả năm', check.yearBudget, check.yearSpent, check.yearPending, check.yearAfter) + '</div>' : '<p class="br-warn">Chưa có ngân sách đã duyệt cho mã này trong năm.</p>') +
+      '<h4 class="br-h4">Nội dung / lý do</h4>' +
+      '<div class="br-text">' + (a.Description ? esc(a.Description) : '<span class="text-slate-300">—</span>') + '</div>' +
+      (a.OverspendReason || a.OverspendType ? '<div class="mt-1">' + hubBrOverspendBadge(a.OverspendType || 'other', a.OverspendReason) + ' ' + esc(a.OverspendReason || '') + '</div>' : '') +
+      (a.Note ? '<div class="br-muted mt-1"><span>Ghi chú:</span> ' + esc(a.Note) + '</div>' : '') +
+      '<h4 class="br-h4">Chứng từ</h4><div class="flex flex-wrap gap-1">' + (attachmentLinksHtml(a.Attachments) || '<span class="br-muted">Không có chứng từ</span>') + '</div>' +
+      '<h4 class="br-h4">Dòng thời gian</h4>' + timeline +
+      (a.ResubmitOf ? '<p class="br-muted">Gửi lại thay cho ' + esc(a.ResubmitOf) + '</p>' : '') +
+      (a.ResubmittedAs ? '<p class="br-muted">Đã gửi lại: ' + esc(a.ResubmittedAs) + '</p>' : '') +
+      '<h4 class="br-h4">Yêu cầu gần đây cùng mã</h4>' +
+      (recent.length ? '<table class="br-table"><tbody>' + recent.map(function (x) {
+        return '<tr><td>' + esc(hubBrMonthLabel(x)) + '</td><td class="r tabular-nums">' + esc(formatR(x.Amount)) + '</td><td>' + getStatusBadge(x.Status) + '</td><td>' + esc(x.RequestedBy || '') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p class="br-muted">Chưa có yêu cầu khác cùng mã.</p>') +
+    '</div>' +
+    '<div class="br-drawer-actions">' +
+      (canApprove ? '<button type="button" class="br-btn br-btn-ok br-tap" data-id="' + aid + '" onclick="hubCloseDrawer();updateActualStatus(this.getAttribute(\'data-id\'),\'Approved\')">Duyệt</button>' +
+        '<button type="button" class="br-btn br-btn-no br-tap" data-id="' + aid + '" onclick="hubCloseDrawer();confirmReject(this.getAttribute(\'data-id\'),\'actual\')">Trả lại</button>' : '') +
+      (hubBrIsMine(a) && a.Status === 'Rejected' && !a.ResubmittedAs && hubFinanceAllows('create') ? '<button type="button" class="br-btn br-tap" data-id="' + aid + '" onclick="hubCloseDrawer();hubResubmitActual(this.getAttribute(\'data-id\'))">Sửa và gửi lại</button>' : '') +
+      '<button type="button" class="br-btn br-tap" data-id="' + aid + '" onclick="hubPrintSpendRequest([this.getAttribute(\'data-id\')])">In đề nghị chi</button>' +
+    '</div>';
+  hubShowDrawer(html);
+}
+function hubShowDrawer(html) {
+  hubCloseDrawer();
+  var shade = document.createElement('div');
+  shade.id = 'br-drawer';
+  shade.className = 'br-drawer-shade';
+  shade.innerHTML = '<aside class="br-drawer" role="dialog" aria-modal="true" aria-label="Chi tiết yêu cầu">' + html + '</aside>';
+  shade.addEventListener('click', function (e) { if (e.target === shade || (e.target.closest && e.target.closest('[data-close]'))) hubCloseDrawer(); });
+  document.body.appendChild(shade);
+  document.addEventListener('keydown', hubDrawerKey);
+  var close = shade.querySelector('[data-close]');
+  if (close) close.focus();
+  scheduleFeatherIcons();
+}
+function hubDrawerKey(e) { if (e.key === 'Escape') hubCloseDrawer(); }
+function hubCloseDrawer() {
+  var old = document.getElementById('br-drawer');
+  if (old) old.remove();
+  document.removeEventListener('keydown', hubDrawerKey);
+}
+
+// ---------- B1-19: printable spend request (one or several) ----------
+function hubPrintSpendRequest(ids) {
+  var list = (ids || []).map(function (id) { return (actualsData || []).find(function (a) { return String(a.ActualID) === String(id); }); }).filter(Boolean);
+  if (!list.length) return;
+  var esc2 = esc;
+  var total = 0;
+  var rows = list.map(function (a, i) {
+    var plan = hubBrPlanForActual(a) || {};
+    var month = getActualMonthNum(a);
+    var c = plan.Status === 'Approved' ? hubBudgetCheckFor(plan, month, a.Status === 'Pending' ? Number(a.Amount) || 0 : 0, a.ActualID, a.Status === 'Pending' ? (a.CreatedAt || a.ActualID) : '') : null;
+    total += Number(a.Amount) || 0;
+    return '<tr><td>' + (i + 1) + '</td><td>' + esc2(a.ActualID) + '</td><td>' + esc2(a.Code || '') + '</td><td>' + (plan.FastCode ? esc2(plan.FastCode + (hubBrFastName(plan.FastCode) ? ' – ' + hubBrFastName(plan.FastCode) : '')) : 'Chưa gán mã FAST') + '</td>' +
+      '<td class="r">' + (c ? formatR(c.yearBudget) : '—') + '</td><td class="r">' + (c ? formatR(c.monthBudget) : '—') + '</td><td class="r">' + (c ? formatR(c.yearSpent) : '—') + '</td><td class="r">' + (c ? formatR(c.yearPending) : '—') + '</td>' +
+      '<td class="r">' + (c ? formatR(c.yearRemain - c.yearPending) : '—') + '</td><td class="r"><b>' + formatR(a.Amount) + '</b></td><td class="r">' + (c ? formatR(c.yearAfter) : '—') + '</td><td class="r">' + (c && c.yearAfter < 0 && c.yearBudget ? Math.round(-c.yearAfter / c.yearBudget * 100) + '%' : '') + '</td></tr>';
+  }).join('');
+  var details = list.map(function (a) {
+    var files = String(a.Attachments || '').split('\n').map(function (line) { return line.split('|')[0].trim(); }).filter(Boolean);
+    return '<div class="item"><b>' + esc2(a.ActualID) + '</b> · Tháng NS ' + esc2(hubBrMonthLabel(a)) + '<br>Nội dung: ' + esc2(a.Description || '—') +
+      (a.Note ? '<br>Ghi chú: ' + esc2(a.Note) : '') + (a.OverspendReason ? '<br>Giải trình vượt: ' + esc2(a.OverspendReason) : '') +
+      '<br>Chứng từ: ' + (files.length ? esc2(files.join(', ')) : 'Không có') +
+      '<br>Trên Hub: Đã gửi ' + esc2([a.RequestedBy, hubBrWhen(a.CreatedAt)].filter(Boolean).join(' · ')) +
+      (a.ReviewedBy ? ' → ' + (a.Status === 'Rejected' ? 'Bị trả lại' : 'Đã duyệt') + ' ' + esc2([a.ReviewedBy, hubBrWhen(a.ReviewedAt)].filter(Boolean).join(' · ')) : '') + '</div>';
+  }).join('');
+  var project = hubFace(normProject(list[0].Project));
+  var today = new Date();
+  var doc = '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đề nghị chi</title><style>' +
+    'body{font-family:"Times New Roman",serif;font-size:13px;color:#111;margin:18mm 14mm}h1{text-align:center;font-size:17px;margin:10px 0 2px}.c{text-align:center}.r{text-align:right}' +
+    'table{border-collapse:collapse;width:100%;margin-top:10px}th,td{border:1px solid #555;padding:4px 5px;font-size:11px;vertical-align:top}th{background:#f1f1f1}.item{margin:8px 0;line-height:1.45}' +
+    '.sign{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;margin-top:28px;page-break-inside:avoid}.sign div{min-height:90px}.bar{position:sticky;top:0;background:#fff;padding:6px 0;text-align:right}@media print{.bar{display:none}}' +
+    '</style></head><body><div class="bar"><button onclick="window.print()">In / lưu PDF</button></div>' +
+    '<div class="c"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b></div>' +
+    '<h1>PHIẾU ĐỀ NGHỊ CHI</h1><div class="c">Số phiếu: ' + esc2(list.length === 1 ? list[0].ActualID : list.length + ' yêu cầu') + ' · Ngày ' + today.getDate() + '/' + (today.getMonth() + 1) + '/' + today.getFullYear() + '</div>' +
+    '<p>Dự án: <b>' + esc2(project) + '</b><br>Kính gửi: <span contenteditable="true">Ban Quản lý tòa nhà</span></p>' +
+    '<table><thead><tr><th>STT</th><th>Số phiếu</th><th>Mã chi tiết</th><th>Mã FAST (tên)</th><th>NS năm</th><th>NS tháng</th><th>Đã duyệt chi</th><th>Chờ duyệt khác</th><th>Còn lại trước</th><th>Đề nghị lần này</th><th>Còn lại sau</th><th>% vượt</th></tr></thead><tbody>' + rows +
+    (list.length > 1 ? '<tr><td colspan="9" class="r"><b>Tổng</b></td><td class="r"><b>' + formatR(total) + '</b></td><td colspan="2"></td></tr>' : '') + '</tbody></table>' +
+    '<p>Số tiền bằng chữ: <i>' + esc2(hubBrMoneyWords(total)) + '</i></p>' + details +
+    '<div class="sign"><div><b>Người đề xuất</b></div><div><b>Quản lý tòa nhà (BM)</b></div><div><b>Quản lý dự án (PM)</b></div><div><b>Trợ lý khối</b></div><div><b>Trưởng khối</b></div></div>' +
+    '</body></html>';
+  var url = URL.createObjectURL(new Blob([doc], { type: 'text/html;charset=utf-8' }));
+  var win = window.open(url, '_blank');
+  if (!win) {
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'DeNghiChi_' + (list.length === 1 ? list[0].ActualID : list.length + '_yeu_cau') + '.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+}
+
+// ---------- B1-16: edit a returned request and send it again as a new one ----------
+function hubResubmitActual(id) {
+  var a = (actualsData || []).find(function (x) { return String(x.ActualID) === String(id); });
+  if (!a) return;
+  var plan = hubBrPlanForActual(a);
+  hubOpenActualForm(true);
+  if (typeof resetBudgetCheck === 'function') resetBudgetCheck();
+  if (plan && plan.Status === 'Approved') pickSpendBudget(spendPlanKey(plan));
+  var set = function (elId, value) { var el = document.getElementById(elId); if (el) el.value = value; };
+  var monthKey = hubBrMonthKey(a);
+  if (monthKey) { set('act-month', monthKey); var m = document.getElementById('act-month'); if (m) m.dataset.touched = '1'; }
+  set('act-amount', Math.round(Number(a.Amount) || 0).toLocaleString('vi-VN'));
+  set('act-description', a.Description || '');
+  set('act-note', a.Note || '');
+  set('act-overspend-reason', a.OverspendReason || '');
+  window.__hubResubmitOf = String(a.ActualID);
+  var banner = document.getElementById('act-resubmit-note');
+  if (banner) {
+    banner.hidden = false;
+    banner.innerHTML = '<b>Đang sửa và gửi lại yêu cầu ' + esc(hubBrShortId(a.ActualID)) + '.</b> <span>Tải lại chứng từ cho lần gửi này.</span>' +
+      (a.ReviewNote ? '<div class="br-reason"><span>Lý do trả lại:</span> ' + esc(a.ReviewNote) + '</div>' : '') +
+      ' <button type="button" class="br-btn" onclick="hubCancelResubmit()">Bỏ sửa</button>';
+  }
+  if (typeof checkBudget === 'function') checkBudget();
+}
+function hubCancelResubmit() {
+  window.__hubResubmitOf = '';
+  var banner = document.getElementById('act-resubmit-note');
+  if (banner) { banner.hidden = true; banner.innerHTML = ''; }
+}
+
+// ---------- B1-07: budget month follows the document date until edited by hand ----------
+function hubLocalDate(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function hubActDateChanged() {
+  var date = document.getElementById('act-date');
+  var month = document.getElementById('act-month');
+  if (date && month && month.dataset.touched !== '1' && /^\d{4}-\d{2}/.test(date.value)) month.value = date.value.slice(0, 7);
+}
+function hubActMonthTouched() {
+  var month = document.getElementById('act-month');
+  if (month) month.dataset.touched = '1';
+}
+
+// ---------- B1-24: the review before sending ----------
+function hubActualReviewHtml(chk, code, date, month, amt, description, note, overspendReason, files) {
+  var plan = chk.plan || {};
+  var m = parseInt(String(month || '').slice(5, 7), 10) || chk.month;
+  var c = hubBudgetCheckFor(plan, m, amt, '', '');
+  var row = function (label, value) { return '<tr><th>' + label + '</th><td>' + value + '</td></tr>'; };
+  return '<div class="font-bold text-violet-900 mb-2">Xem lại trước khi gửi</div><table class="br-review">' +
+    row('Dự án', esc(hubFace(normProject(plan.Project)))) +
+    row('Mã NS / Mã FAST', esc(code) + ' · ' + (plan.FastCode ? esc(plan.FastCode) : 'Chưa gán mã FAST') + '<div class="br-muted">' + esc(hubBrPlanName(plan)) + '</div>') +
+    row('Tháng NS', esc(String(month || '').slice(5, 7) + '/' + String(month || '').slice(0, 4)) + '<div class="br-muted">Ngày chứng từ ' + esc(date || '—') + '</div>') +
+    row('Số tiền', '<b>' + esc(formatR(amt)) + '</b><div class="br-muted">' + esc(hubBrMoneyWords(amt)) + '</div>') +
+    row('Còn lại tháng', esc(formatR(c.monthRemain - c.monthPending)) + ' → <b class="' + (c.monthAfter < 0 ? 'text-rose-600' : '') + '">' + esc(formatR(c.monthAfter)) + '</b>') +
+    row('Còn lại năm', esc(formatR(c.yearRemain - c.yearPending)) + ' → <b class="' + (c.yearAfter < 0 ? 'text-rose-600' : '') + '">' + esc(formatR(c.yearAfter)) + '</b>') +
+    row('Nội dung chi', esc(description || '—')) +
+    row('Ghi chú', esc(note || '—')) +
+    (overspendReason ? row('Giải trình vượt', esc(overspendReason)) : '') +
+    row('Chứng từ', files.length ? esc(files.map(function (f) { return f.name; }).join(', ')) : 'Không có') +
+    '</table><p class="mt-2 text-violet-800">Kiểm tra thông tin rồi nhấn “Xác nhận gửi yêu cầu”.</p>';
+}
+function hubShowAmountWords() {
+  var out = document.getElementById('act-amount-words');
+  if (!out) return;
+  var n = getRawAmount('act-amount');
+  out.textContent = n > 0 ? hubBrMoneyWords(n) : '';
+}
+function hubFormatMoneyInput(input) {
+  var digits = String(input.value || '').replace(/\D/g, '');
+  input.value = digits ? parseInt(digits, 10).toLocaleString('vi-VN') : '';
+}
+
+// ---------- B1-05/B1-06/B1-15: budget approval queue ----------
+var hubPlanSelected = new Set();
+function hubPlanCompare(p) {
+  var fy = normalizeFiscalYear(p.FiscalYear);
+  var same = (plansData || []).filter(function (x) {
+    return x && x !== p && x.Status === 'Approved' && String(x.Code || '') === String(p.Code || '') && normProject(x.Project) === normProject(p.Project) && normalizeFiscalYear(x.FiscalYear) === fy;
+  });
+  var current = same.reduce(function (s, x) { return s + getPlanAnnualAmount(x); }, 0);
+  var add = getPlanAnnualAmount(p);
+  var spent = (actualsData || []).filter(function (a) {
+    return a.Status === 'Approved' && String(a.Code || '') === String(p.Code || '') && normProject(a.Project) === normProject(p.Project) && normalizeFiscalYear(String(hubBrMonthKey(a)).slice(0, 4)) === fy;
+  }).reduce(function (s, a) { return s + (Number(a.Amount) || 0); }, 0);
+  return { current: current, after: current + add, pct: current ? Math.round(add / current * 1000) / 10 : null, spent: spent };
+}
+function hubPlanRowHtml(p, rejected) {
+  var id = esc(p.PlanID);
+  var fy = normalizeFiscalYear(p.FiscalYear) || '';
+  var cmp = hubPlanCompare(p);
+  var months = planRequestMonthText(p);
+  var canPick = !rejected && !(window.hubActorId && false);
+  return '<div class="br-queue-row">' +
+    (canPick ? '<input type="checkbox" class="br-row-check" aria-label="Chọn dòng ngân sách ' + esc(p.Code || '') + '" ' + (hubPlanSelected.has(String(p.PlanID)) ? 'checked ' : '') + 'onchange="hubPlanToggle(\'' + id + '\', this.checked)">' : '') +
+    '<div class="min-w-0 flex-1">' +
+      '<div class="flex items-center gap-2 flex-wrap"><span class="br-code-ns">' + esc(p.Code || '') + '</span>' +
+      (fy ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded px-1.5 py-0.5">Năm TC ' + fy + '</span>' : '') +
+      getBudgetTypeBadge(p.BudgetType, p.BudgetMonth) + '<span class="text-[11px] text-slate-700">' + esc(hubBrPlanName(p)) + '</span>' + (rejected ? getStatusBadge('Rejected') : '') + '</div>' +
+      '<div class="text-[10px] text-violet-700 mt-1">' + esc(normProject(p.Project) === 'N/A' ? 'Chưa gán dự án' : normProject(p.Project)) + (formatBudgetPeriod(p) ? ' · ' + esc(formatBudgetPeriod(p)) : '') + (p.RequestedBy ? ' · ' + esc(p.RequestedBy) : '') + '</div>' +
+      '<div class="br-compare">Đang duyệt ' + esc(formatShort(cmp.current)) + ' → sau duyệt ' + esc(formatShort(cmp.after)) + (cmp.pct != null ? ' (+' + String(cmp.pct).replace('.', ',') + '%)' : '') + ' · Đã duyệt chi ' + esc(formatShort(cmp.spent)) + ' · ' + (p.FastCode ? 'FAST ' + esc(p.FastCode) : 'Chưa gán mã FAST') + '</div>' +
+      (months ? '<div class="text-[10px] text-slate-500 mt-1 leading-snug">' + esc(months) + '</div>' : '') +
+      (p.RequestNote ? '<div class="br-text mt-1">' + esc(p.RequestNote) + '</div>' : '') +
+      (rejected && p.ReviewNote ? '<div class="br-reason"><span>Lý do trả lại:</span> ' + esc(p.ReviewNote) + (p.ReviewedBy ? ' · ' + esc(p.ReviewedBy) : '') + (p.ReviewedAt ? ' · ' + esc(hubBrWhen(p.ReviewedAt)) : '') + '</div>' : '') +
+    '</div>' +
+    '<div class="shrink-0 text-right"><div class="text-[10px] text-slate-400">Yêu cầu</div><div class="text-sm font-extrabold text-slate-800 tabular-nums">' + esc(formatR(getPlanAnnualAmount(p))) + '</div>' +
+      '<div class="mt-1.5 flex justify-end gap-1">' +
+        '<button type="button" data-ids="' + id + '" onclick="approvePendingPlanIds(this.getAttribute(\'data-ids\'))" class="br-act br-act-ok">Duyệt</button>' +
+        (rejected ? '' : '<button type="button" data-id="' + id + '" onclick="confirmReject(this.getAttribute(\'data-id\'), \'plan\')" class="br-act br-act-no">Trả lại</button>') +
+      '</div></div></div>';
+}
+function hubRejectedPlansForQueue() {
+  var list = (plansData || []).filter(function (p) { return p && p.PlanID && p.Status === 'Rejected'; });
+  if (currentProjectFilter) list = list.filter(function (p) { return sameProjectName(p.Project, currentProjectFilter); });
+  return list;
+}
+function hubRenderBudgetQueue() {
+  var box = document.getElementById('plans-request-queue');
+  var list = document.getElementById('plans-request-list');
+  var summary = document.getElementById('plans-request-summary');
+  if (!box || !list) return;
+  if (!hubFinanceAllows('approve_plan')) { box.classList.add('hidden'); return; }
+  var pending = getPendingPlansForQueue();
+  var rejected = hubRejectedPlansForQueue();
+  if (!pending.length && !rejected.length) { box.classList.add('hidden'); if (summary) summary.textContent = ''; list.innerHTML = ''; return; }
+  box.classList.remove('hidden');
+  var valid = new Set(pending.map(function (p) { return String(p.PlanID); }));
+  hubPlanSelected.forEach(function (id) { if (!valid.has(id)) hubPlanSelected.delete(id); });
+  var total = pending.reduce(function (s, p) { return s + getPlanAnnualAmount(p); }, 0);
+  var otherFy = pending.filter(function (p) { return normalizeFiscalYear(p.FiscalYear) !== normalizeFiscalYear(currentFiscalYear); }).length;
+  if (summary) summary.textContent = pending.length + ' yêu cầu · Tổng ' + formatR(total) + (otherFy ? ' · ' + otherFy + ' mã ngoài năm TC ' + currentFiscalYear : '');
+  applyPlansRequestQueueOpen(isPlansRequestQueueOpen());
+  var picked = pending.filter(function (p) { return hubPlanSelected.has(String(p.PlanID)); });
+  var pickedTotal = picked.reduce(function (s, p) { return s + getPlanAnnualAmount(p); }, 0);
+  var bar = pending.length ? '<div class="br-select-bar"><label class="br-check"><input type="checkbox" ' + (picked.length && picked.length === pending.length ? 'checked ' : '') + 'onchange="hubPlanSelectAll(this.checked)"><span>Chọn tất cả</span></label>' +
+    '<button type="button" class="br-btn br-btn-ok" ' + (picked.length ? '' : 'disabled ') + 'onclick="hubApproveSelectedPlans()">Duyệt đã chọn (' + picked.length + ' · ' + esc(formatShort(pickedTotal)) + ')</button></div>' : '';
+  list.innerHTML = bar + pending.map(function (p) { return hubPlanRowHtml(p, false); }).join('') +
+    (rejected.length ? '<details class="br-rejected"><summary>Đã trả lại, chờ người lập sửa (' + rejected.length + ')</summary>' + rejected.map(function (p) { return hubPlanRowHtml(p, true); }).join('') + '</details>' : '');
+}
+function hubPlanToggle(id, on) {
+  if (on) hubPlanSelected.add(String(id)); else hubPlanSelected.delete(String(id));
+  hubRenderBudgetQueue();
+}
+function hubPlanSelectAll(on) {
+  hubPlanSelected.clear();
+  if (on) getPendingPlansForQueue().forEach(function (p) { hubPlanSelected.add(String(p.PlanID)); });
+  hubRenderBudgetQueue();
+}
+function hubApproveSelectedPlans() {
+  if (!hubFinanceAllows('approve_plan')) { showToast('Bạn không có quyền duyệt ngân sách', 'error'); return; }
+  var picked = getPendingPlansForQueue().filter(function (p) { return hubPlanSelected.has(String(p.PlanID)); });
+  if (!picked.length) return;
+  var byYear = {};
+  picked.forEach(function (p) {
+    var k = normProject(p.Project) + ' · Năm TC ' + (normalizeFiscalYear(p.FiscalYear) || '');
+    if (!byYear[k]) byYear[k] = { n: 0, amount: 0 };
+    byYear[k].n++;
+    byYear[k].amount += getPlanAnnualAmount(p);
+  });
+  var html = '<table class="br-table"><thead><tr><th>Dự án · năm</th><th class="r">Số dòng</th><th class="r">Tổng tiền</th></tr></thead><tbody>' +
+    Object.keys(byYear).map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="r">' + byYear[k].n + '</td><td class="r">' + esc(formatR(byYear[k].amount)) + '</td></tr>'; }).join('') +
+    '</tbody></table><p class="br-muted">Dòng do bạn tạo sẽ bỏ qua.</p>';
+  hubBrDialog({ title: 'Duyệt ' + picked.length + ' dòng ngân sách', html: html, okLabel: 'Duyệt ' + picked.length + ' dòng', onOk: function () { hubSendApprovePlans(picked); } });
+}
+function hubSendApprovePlans(picked) {
+  var ids = picked.map(function (p) { return String(p.PlanID); });
+  picked.forEach(function (p) { p.Status = 'Approved'; p.ApprovedBy = currentUser; });
+  hubPlanSelected.clear();
+  invalidateScopeMemo();
+  renderForTab(activeTab);
+  if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+  showLoading();
+  google.script.run
+    .withSuccessHandler(function (res) {
+      hideLoading();
+      if (res && res.success) showToast(res.message || ('Đã duyệt ' + ids.length + ' dòng ngân sách.'), 'success');
+      else showToast(hubBrSaveError(res && res.error), 'error');
+      afterDataMutation({ quiet: true });
+    })
+    .withFailureHandler(function (err) { hideLoading(); showToast(hubBrSaveError(err && err.message), 'error'); afterDataMutation({ quiet: true }); })
+    .approveAllPlans(currentUser, { ids: ids, project: currentProjectFilter || '' });
+}
+
+// ---------- B1-04: return with a reason; reviewer and time are shown from the server trail ----------
+function hubConfirmReject(id, type) {
+  var modal = document.getElementById('modal-action');
+  var txt = document.getElementById('modal-action-reason');
+  var btn = document.getElementById('modal-action-submit');
+  if (!modal || !txt || !btn) return;
+  txt.value = '';
+  modal.classList.remove('hidden');
+  setTimeout(function () { txt.focus(); }, 30);
+  btn.onclick = function () {
+    var reason = txt.value.trim();
+    if (reason.length < 5) { showToast('Nhập lý do trả lại (ít nhất 5 ký tự) để người lập biết cần sửa gì.', 'error'); txt.focus(); return; }
+    closeActionModal();
+    if (type === 'plan') updatePlanStatus(id, 'Rejected', reason);
+    else updateActualStatus(id, 'Rejected', reason);
+  };
+}
+function hubStatusBadge(status) {
+  switch (status) {
+    case 'Pending': return '<span class="badge badge-pending">Chờ duyệt</span>';
+    case 'Approved': return '<span class="badge badge-approved">Đã duyệt</span>';
+    case 'Rejected': return '<span class="badge badge-rejected">Bị trả lại</span>';
+    case 'Not Configured': return '<span class="badge badge-notconfig">Chưa có ngân sách</span>';
+    default: return '<span class="text-[10px] text-slate-300">—</span>';
+  }
+}
+function hubAfterReview(res, refresh) {
+  if (!res || !res.success) showToast(hubBrSaveError(res && res.error), 'error');
+  if (refresh) refresh();
+}
+
+// ---------- B1-10/B1-17a/B1-17b/B1-20/B1-21: budget tree ----------
+function hubBrViewMode() { return hubBrLocal('ap-budget-view') === 'fast' ? 'fast' : 'group'; }
+function hubSetBudgetView(mode) {
+  hubBrLocal('ap-budget-view', mode === 'fast' ? 'fast' : 'group');
+  hubSyncBudgetToolbar();
+  renderPlans();
+}
+function hubBrMoreCols() { return hubBrLocal('ap-budget-more-cols') === '1'; }
+function hubToggleBudgetCols() {
+  hubBrLocal('ap-budget-more-cols', hubBrMoreCols() ? '0' : '1');
+  hubSyncBudgetToolbar();
+  renderPlans();
+}
+var hubBudgetKpiFilter = '';
+function hubSetBudgetKpi(kind) {
+  hubBudgetKpiFilter = hubBudgetKpiFilter === kind ? '' : kind;
+  renderPlans();
+}
+function hubSyncBudgetToolbar() {
+  var host = document.getElementById('br-budget-tools');
+  if (!host) return;
+  var mode = hubBrViewMode();
+  host.innerHTML = '<div class="ops-period-buttons" role="group" aria-label="Xem theo"><span class="br-muted">Xem theo:</span>' +
+    '<button type="button" class="ops-period-btn' + (mode === 'group' ? ' is-on' : '') + '" onclick="hubSetBudgetView(\'group\')">Nhóm hạng mục</button>' +
+    '<button type="button" class="ops-period-btn' + (mode === 'fast' ? ' is-on' : '') + '" onclick="hubSetBudgetView(\'fast\')">Mã FAST</button></div>' +
+    '<button type="button" class="br-btn" aria-pressed="' + hubBrMoreCols() + '" onclick="hubToggleBudgetCols()">' + (hubBrMoreCols() ? 'Bớt cột' : 'Thêm cột') + '</button>';
+}
+function hubBrUsage(budget, spent, pending) {
+  if (!budget) return spent > 0 ? 'over' : (pending > 0 ? 'will' : '');
+  if (spent > budget) return 'over';
+  if (spent + pending > budget) return 'will';
+  if (spent >= budget * 0.8) return 'warn';
+  return '';
+}
+function hubBrUsageBadge(state) {
+  if (state === 'over') return '<span class="br-chip br-chip-bad">Vượt</span>';
+  if (state === 'will') return '<span class="br-chip br-chip-orange" title="Sẽ vượt nếu duyệt yêu cầu chờ">Sẽ vượt nếu duyệt yêu cầu chờ</span>';
+  if (state === 'warn') return '<span class="br-chip br-chip-warn">≥80%</span>';
+  return '';
+}
+function hubBrPctBar(budget, spent) {
+  if (!budget) return '<span class="text-slate-300">—</span>';
+  var pct = Math.round(spent / budget * 100);
+  var color = pct >= 100 ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-400' : 'bg-emerald-400';
+  return '<div class="flex items-center gap-1.5 justify-end"><div class="progress-bar w-14"><div class="progress-fill ' + color + '" style="width:' + Math.min(pct, 100) + '%"></div></div><span class="tabular-nums text-[10px]">' + pct + '%</span></div>';
+}
+function hubBrPendingSpendByCode() {
+  var map = {};
+  getSpendContext({ status: 'Pending' }).actuals.forEach(function (a) {
+    var code = String(a.Code || '');
+    if (!code) return;
+    if (!map[code]) map[code] = new Array(13).fill(0);
+    var m = budgetActualMonth(a);
+    var amt = Number(a.Amount) || 0;
+    if (m >= 1 && m <= 12) { map[code][m] += amt; map[code][0] += amt; }
+  });
+  return map;
+}
+function hubBrChildName(child) {
+  var own = (child.plans || []).find(function (p) { return p && p.Name && String(p.Name).trim() && String(p.Name).trim() !== String(child.code); });
+  var name = own ? String(own.Name) : String(child.name || '');
+  var fromCatalog = !own;
+  var parts = name.split(/\s+\/\s+|\s+[—–]\s+/);
+  return { main: parts[0] || name, extra: parts.slice(1).join(' / '), fromCatalog: fromCatalog && !!name };
+}
+function hubBrCodeChips(child) {
+  var fast = String(child.fast || '').trim();
+  var html = '<span class="br-code-ns" title="Mã NS">' + esc(child.code) + '</span>';
+  if (!fast) html += '<span class="br-code-nofast">Chưa gán FAST</span>';
+  else if (!HUB_FAST_SHAPE.test(fast.toUpperCase())) html += '<span class="br-code-badfast" title="Mã FAST ghi trong danh mục không đúng dạng CF./IN.">FAST chưa hợp lệ: ' + esc(fast) + '</span>';
+  else html += '<span class="br-code-fast" title="' + esc(hubBrFastName(fast)) + '">FAST ' + esc(fast) + '</span>';
+  return html;
+}
+function hubBrCells(node, opts) {
+  var known = budgetSpendKnown();
+  var remain = node.budget - node.spent;
+  var cls = opts && opts.group ? 'font-bold' : '';
+  return '<td class="px-3 py-2 text-right ' + cls + ' text-slate-800">' + budgetMoneyHtml(node.budget) +
+      (node.pendingBudget ? '<div><span class="br-chip br-chip-warn" title="Ngân sách chờ duyệt, chưa cộng vào cột này">+' + esc(formatShort(node.pendingBudget)) + ' chờ duyệt</span></div>' : '') + '</td>' +
+    '<td class="px-3 py-2 text-right text-violet-700 ' + cls + '">' + budgetSpendHtml(node.spent) + '</td>' +
+    '<td class="px-3 py-2 text-right text-amber-700">' + (node.pendingSpend ? budgetMoneyHtml(node.pendingSpend) : '<span class="text-slate-300">0</span>') + '</td>' +
+    '<td class="px-3 py-2 text-right ' + cls + ' ' + (known ? (remain < 0 ? 'text-rose-600' : 'text-emerald-700') : 'text-slate-400') + '">' + budgetRemainHtml(node.budget, node.spent) + '</td>' +
+    '<td class="px-3 py-2 text-right br-extra">' + (known ? budgetMoneyHtml(remain - node.pendingSpend) : '—') + '</td>' +
+    '<td class="px-3 py-2 text-right br-extra">' + hubBrPctBar(node.budget, node.spent) + '</td>';
+}
+function hubBrSum(nodes) {
+  var out = { budget: 0, spent: 0, pendingSpend: 0, pendingBudget: 0, count: 0 };
+  nodes.forEach(function (n) { out.budget += n.budget; out.spent += n.spent; out.pendingSpend += n.pendingSpend || 0; out.pendingBudget += n.pendingBudget || 0; out.count += n.count || 1; });
+  return out;
+}
+function hubBrChildRow(child, depth) {
+  var cKey = 'CD|' + expenseFundTab + '|' + child.code;
+  var open = budgetTreeOpen.has(cKey);
+  var nm = hubBrChildName(child);
+  var state = hubBrUsage(child.budget, child.spent, child.pendingSpend);
+  var meta = [];
+  if (child.crossFyPending) meta.push(child.crossFyPending + ' chờ duyệt ngoài năm TC ' + currentFiscalYear);
+  var row = '<tr class="cursor-pointer hover:bg-slate-50 border-b border-slate-50' + (child.status === 'Not Configured' ? ' opacity-60' : '') + '" data-tree-key="' + esc(cKey) + '">' +
+    '<td class="px-3 py-1.5 text-slate-400" style="padding-left:' + (12 + depth * 12) + 'px">' + (open ? '▼' : '▶') + '</td>' +
+    '<td class="px-3 py-1.5"><div class="flex items-center gap-1.5 flex-wrap">' + hubBrCodeChips(child) + hubBrUsageBadge(state) + '</div>' +
+      '<div class="text-slate-700 mt-0.5"' + (nm.fromCatalog ? ' title="Tên lấy từ danh mục"' : '') + '>' + esc(nm.main) + '</div>' +
+      (nm.extra ? '<div class="text-[10px] text-slate-400">' + esc(nm.extra) + '</div>' : '') +
+      (meta.length ? '<div class="text-[10px] text-slate-400 mt-0.5">' + esc(meta.join(' · ')) + '</div>' : '') + '</td>' +
+    hubBrCells(child) +
+    '<td class="px-3 py-1.5 text-center">' + getStatusBadge(child.status) + '</td>' +
+    '<td class="px-3 py-1.5 text-center" onclick="event.stopPropagation()">' + budgetPlanActionsHtml(child) + '</td></tr>';
+  if (open) row += '<tr><td colspan="10" class="p-0">' + hubBudgetPanelHtml(child) + '</td></tr>';
+  return row;
+}
+function hubBrGroupRow(key, title, sub, node, depth, extraCls) {
+  var open = budgetTreeOpen.has(key);
+  var state = hubBrUsage(node.budget, node.spent, node.pendingSpend);
+  return '<tr class="cursor-pointer border-b ' + (extraCls || 'bg-violet-50/70 border-violet-100') + '" data-tree-key="' + esc(key) + '">' +
+    '<td class="px-3 py-2 text-violet-600 font-bold" style="padding-left:' + (12 + depth * 12) + 'px">' + (open ? '▼' : '▶') + '</td>' +
+    '<td class="px-3 py-2"><div class="font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">' + title + hubBrUsageBadge(state) + '</div><div class="text-[10px] text-slate-500">' + sub + '</div></td>' +
+    hubBrCells(node, { group: true }) + '<td class="px-3 py-2"></td><td class="px-3 py-2"></td></tr>';
+}
+function hubBrDecorate(groups) {
+  var pendingMap = hubBrPendingSpendByCode();
+  groups.forEach(function (g) {
+    g.children.forEach(function (child) {
+      var ps = pendingMap[child.code] || new Array(13).fill(0);
+      child.pendingSpend = ps[0];
+      child.monthsP = ps;
+    });
+    var sum = hubBrSum(g.children);
+    g.budget = sum.budget; g.spent = sum.spent; g.pendingSpend = sum.pendingSpend; g.pendingBudget = sum.pendingBudget;
+  });
+  return groups;
+}
+function hubBrKpiMatch(child) {
+  var k = hubBudgetKpiFilter;
+  if (!k) return true;
+  var state = hubBrUsage(child.budget, child.spent, child.pendingSpend);
+  if (k === 'over') return state === 'over';
+  if (k === 'warn') return state === 'warn' || state === 'will';
+  if (k === 'nofast') return !String(child.fast || '').trim();
+  if (k === 'ytd') return hubBrYtdOver(child);
+  return true;
+}
+function hubBrYtdOver(child) {
+  var now = new Date();
+  var upto = String(now.getFullYear()) === String(currentFiscalYear) ? now.getMonth() + 1 : 12;
+  var b = 0, s = 0;
+  for (var m = 1; m <= upto; m++) { b += child.monthsB[m] || 0; s += child.monthsS[m] || 0; }
+  return s > b && s > 0;
+}
+function hubBudgetKpis(children, fastNodes) {
+  var host = document.getElementById('br-budget-kpis');
+  if (!host) return;
+  var now = new Date();
+  var upto = String(now.getFullYear()) === String(currentFiscalYear) ? now.getMonth() + 1 : 12;
+  var over = children.filter(function (c) { return hubBrUsage(c.budget, c.spent, c.pendingSpend) === 'over'; }).length;
+  var warn = children.filter(function (c) { var s = hubBrUsage(c.budget, c.spent, c.pendingSpend); return s === 'warn' || s === 'will'; }).length;
+  var fastOver = fastNodes.filter(function (f) { return f.code && f.spent > f.budget && f.spent > 0; }).length;
+  var ytd = children.filter(hubBrYtdOver).length;
+  var noFast = children.filter(function (c) { return !String(c.fast || '').trim() && (c.budget || c.spent); });
+  var noFastAmount = noFast.reduce(function (s, c) { return s + c.budget; }, 0);
+  var item = function (kind, label) {
+    return '<button type="button" class="br-kpi' + (hubBudgetKpiFilter === kind ? ' is-on' : '') + '" aria-pressed="' + (hubBudgetKpiFilter === kind) + '" onclick="hubSetBudgetKpi(\'' + kind + '\')">' + label + '</button>';
+  };
+  host.innerHTML = item('over', '<span>Mã vượt</span> <b>' + over + '</b>') +
+    item('warn', '<span>Mã ≥80%</span> <b>' + warn + '</b>') +
+    item('fastover', '<span>Mã FAST vượt</span> <b>' + fastOver + '</b>') +
+    item('ytd', '<span>Vượt lũy kế đến T' + upto + '</span> <b>' + ytd + '</b>') +
+    item('nofast', '<span>Chưa gán FAST</span> <b>' + noFast.length + ' mã · ' + esc(formatShort(noFastAmount)) + '</b>');
+}
+function hubBrFastTree(children) {
+  var groups = {};
+  var missing = [];
+  children.forEach(function (c) {
+    var fast = String(c.fast || '').trim().toUpperCase();
+    if (!fast) { missing.push(c); return; }
+    var g = hubBrFastGroup(fast);
+    if (!groups[g]) groups[g] = { code: g, codes: {} };
+    if (!groups[g].codes[fast]) groups[g].codes[fast] = [];
+    groups[g].codes[fast].push(c);
+  });
+  var list = Object.keys(groups).sort().map(function (g) {
+    var codes = Object.keys(groups[g].codes).sort().map(function (f) {
+      var kids = groups[g].codes[f];
+      return Object.assign({ code: f, children: kids }, hubBrSum(kids));
+    });
+    return Object.assign({ code: g, codes: codes }, hubBrSum(codes.reduce(function (all, f) { return all.concat(f.children); }, [])));
+  });
+  return { groups: list, missing: missing, missingSum: hubBrSum(missing) };
+}
+function hubRenderPlans() {
+  var tbody = document.getElementById('plans-tbody');
+  if (!tbody) return;
+  hubSetPlansHeader();
+  initBudgetTreeDelegation();
+  hubSyncBudgetToolbar();
+  var table = document.getElementById('plans-table');
+  if (table) table.classList.toggle('br-more', hubBrMoreCols());
+  var groups = hubBrDecorate(buildBudgetTree(expenseFundTab, { useFilters: true }));
+  var allChildren = groups.reduce(function (all, g) { return all.concat(g.children); }, []);
+  var fastTree = hubBrFastTree(allChildren);
+  hubBudgetKpis(allChildren, fastTree.groups.reduce(function (all, g) { return all.concat(g.codes); }, []));
+  var parts = [];
+  var mode = hubBrViewMode();
+  var kpi = hubBudgetKpiFilter;
+  if (kpi === 'fastover') {
+    mode = 'fast';
+  }
+  if (mode === 'fast') {
+    fastTree.groups.forEach(function (g) {
+      var codes = g.codes.map(function (f) { return Object.assign({}, f, { children: f.children.filter(hubBrKpiMatch) }); })
+        .filter(function (f) { return kpi === 'fastover' ? (f.spent > f.budget && f.spent > 0) : f.children.length; });
+      if (!codes.length || kpi === 'nofast') return;
+      var gKey = 'FG|' + expenseFundTab + '|' + g.code;
+      var gName = hubBrFastName(g.code);
+      parts.push(hubBrGroupRow(gKey, '<span class="br-code-fast">' + esc(g.code) + '</span>' + (gName ? ' ' + esc(gName) : ''), esc(g.codes.length + ' mã FAST · ' + g.count + ' mã chi tiết'), g, 0));
+      if (!budgetTreeOpen.has(gKey)) return;
+      codes.forEach(function (f) {
+        var fKey = 'FC|' + expenseFundTab + '|' + f.code;
+        var fName = hubBrFastName(f.code);
+        var node = hubBrSum(f.children.length ? f.children : []);
+        if (kpi === 'fastover') node = f;
+        parts.push(hubBrGroupRow(fKey, '<span class="br-code-fast">' + esc(f.code) + '</span>' + (fName ? ' – ' + esc(fName) : '') + (HUB_FAST_SHAPE.test(f.code) ? '' : ' <span class="br-code-badfast">FAST chưa hợp lệ</span>'), esc(f.children.length + ' mã con'), node, 1, 'bg-slate-50 border-slate-100'));
+        if (!budgetTreeOpen.has(fKey)) return;
+        (kpi === 'fastover' ? f.children : f.children).forEach(function (child) { parts.push(hubBrChildRow(child, 2)); });
+      });
+    });
+    var miss = fastTree.missing.filter(hubBrKpiMatch);
+    if (miss.length && kpi !== 'fastover') {
+      var mKey = 'FG|' + expenseFundTab + '|__none';
+      var mSum = hubBrSum(miss);
+      parts.push(hubBrGroupRow(mKey, '<span class="text-rose-700">Chưa gán mã FAST (' + miss.length + ' mã · ' + esc(formatShort(mSum.budget)) + ')</span>', 'Cần gán mã FAST trong danh mục để gộp lên báo cáo kế toán.', mSum, 0, 'bg-rose-50 border-rose-100'));
+      if (budgetTreeOpen.has(mKey)) miss.forEach(function (child) { parts.push(hubBrChildRow(child, 1)); });
+    }
+  } else {
+    groups.forEach(function (g) {
+      var kids = g.children.filter(hubBrKpiMatch);
+      if (!kids.length) return;
+      var node = kpi ? hubBrSum(kids) : g;
+      var gKey = 'L2|' + expenseFundTab + '|' + g.l2;
+      var used = node.budget ? Math.min(100, Math.round(node.spent / node.budget * 100)) : null;
+      parts.push(hubBrGroupRow(gKey, esc(uiText(g.l2)), esc(uiText(kids.length + ' mục')) + (budgetSpendKnown() && used != null ? ' · ' + esc(uiText(expenseFundCostLabel(expenseFundTab, used))) : ''), node, 0));
+      if (!budgetTreeOpen.has(gKey)) return;
+      kids.forEach(function (child) { parts.push(hubBrChildRow(child, 1)); });
+    });
+  }
+  var total = hubBrSum(allChildren);
+  var countLabel = document.getElementById('plans-count-label');
+  var pageLabel = document.getElementById('plans-page-label');
+  var totalLabel = document.getElementById('plans-total-label');
+  if (countLabel) countLabel.textContent = groups.length + ' nhóm · ' + allChildren.length + ' mã';
+  if (pageLabel) pageLabel.textContent = fundDisplayName(expenseFundTab);
+  if (totalLabel) totalLabel.textContent = budgetSpendKnown()
+    ? 'NS duyệt ' + formatShort(total.budget) + ' · Đã duyệt chi ' + formatShort(total.spent) + ' · Còn lại ' + formatShort(budgetRemain(total.budget, total.spent))
+    : 'NS duyệt ' + formatShort(total.budget) + ' · Chưa tải được chi';
+  if (!parts.length) {
+    var hasFilter = !!(document.getElementById('plans-search') && document.getElementById('plans-search').value) || !!(document.getElementById('plans-status-filter') && document.getElementById('plans-status-filter').value) || !!currentProjectFilter || !!kpi;
+    tbody.innerHTML = emptyStateHtml({
+      colspan: 10, icon: 'inbox',
+      title: hasFilter ? 'Không có mã khớp bộ lọc' : 'Chưa có mã chi phí ' + String(expenseFundTab || '').toLowerCase(),
+      hint: hasFilter ? 'Thử xóa tìm kiếm hoặc đổi dự án / năm tài chính.' : 'Danh mục chưa có mã thuộc nhóm này.',
+      showClearFilters: hasFilter, showSync: !hasFilter
+    });
+  } else {
+    tbody.innerHTML = parts.join('');
+  }
+  updateApproveAllPlansButton();
+  renderMonitorBudgetQueue();
+  scheduleFeatherIcons();
+}
+function hubSetPlansHeader() {
+  var thead = document.querySelector('#plans-table thead tr');
+  if (!thead) return;
+  thead.innerHTML = '<th class="px-3 py-2.5 w-8"></th>' +
+    '<th class="px-3 py-2.5">Hạng mục</th>' +
+    '<th class="px-3 py-2.5 text-right w-[120px]">NS duyệt</th>' +
+    '<th class="px-3 py-2.5 text-right w-[110px]">Đã duyệt chi</th>' +
+    '<th class="px-3 py-2.5 text-right w-[110px]">Chờ duyệt chi</th>' +
+    '<th class="px-3 py-2.5 text-right w-[110px]">Còn lại</th>' +
+    '<th class="px-3 py-2.5 text-right w-[120px] br-extra">Còn lại nếu duyệt hết</th>' +
+    '<th class="px-3 py-2.5 text-right w-[110px] br-extra">% dùng</th>' +
+    '<th class="px-3 py-2.5 text-center w-[90px]">Trạng thái</th>' +
+    '<th class="px-3 py-2.5 text-center w-[120px]" id="plans-action-col">Thao tác</th>';
+}
+// Month panel: budget, approved, pending, remaining, cumulative; second tab lists the requests.
+var hubPanelTab = {};
+function hubSetPanelTab(code, tab, month) {
+  hubPanelTab[code] = { tab: tab, month: month || 0 };
+  renderPlans();
+}
+function hubBudgetPanelHtml(child) {
+  var state = hubPanelTab[child.code] || { tab: 'month', month: 0 };
+  var reqs = getFilteredActuals().filter(function (a) { return String(a.Code || '') === String(child.code); });
+  var tabs = '<div class="br-tabs" role="tablist"><button type="button" role="tab" aria-selected="' + (state.tab === 'month') + '" class="br-tab' + (state.tab === 'month' ? ' is-on' : '') + '" onclick="event.stopPropagation();hubSetPanelTab(\'' + esc(child.code) + '\',\'month\')">Theo tháng</button>' +
+    '<button type="button" role="tab" aria-selected="' + (state.tab === 'spend') + '" class="br-tab' + (state.tab === 'spend' ? ' is-on' : '') + '" onclick="event.stopPropagation();hubSetPanelTab(\'' + esc(child.code) + '\',\'spend\')">Khoản chi (' + reqs.length + ')</button></div>';
+  var body = '';
+  if (state.tab === 'spend') {
+    var list = state.month ? reqs.filter(function (a) { return budgetActualMonth(a) === state.month; }) : reqs;
+    body = (state.month ? '<p class="br-muted">Đang lọc tháng T' + state.month + ' · <button type="button" class="br-link" onclick="event.stopPropagation();hubSetPanelTab(\'' + esc(child.code) + '\',\'spend\',0)">Bỏ lọc tháng</button></p>' : '') +
+      (list.length ? '<div class="overflow-auto"><table class="br-table"><thead><tr><th>Tháng NS</th><th class="r">Số tiền</th><th>Trạng thái</th><th>Người lập</th><th>Người duyệt</th><th>Nội dung / lý do</th><th>Chứng từ</th></tr></thead><tbody>' +
+        list.map(function (a) {
+          return '<tr class="cursor-pointer" data-id="' + esc(a.ActualID) + '" onclick="event.stopPropagation();hubOpenActualDetail(this.getAttribute(\'data-id\'))"><td>' + esc(hubBrMonthLabel(a)) + '</td><td class="r tabular-nums">' + esc(formatR(a.Amount)) + '</td><td>' + getStatusBadge(a.Status) + '</td><td>' + esc(a.RequestedBy || '') + '</td><td>' + esc(a.ReviewedBy || '') + '</td><td>' + esc(a.Description || a.Note || '') + '</td><td>' + (attachmentLinksHtml(a.Attachments) || '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="br-muted">Chưa có yêu cầu chi cho mã này.</p>');
+  } else {
+    var head = '<tr><th class="px-2 py-1 text-left">Kỳ</th>';
+    var rows = { b: '<tr><td class="px-2 py-1 font-semibold text-slate-600">Ngân sách</td>', s: '<tr><td class="px-2 py-1 font-semibold text-violet-700">Đã duyệt chi</td>', p: '<tr><td class="px-2 py-1 font-semibold text-amber-700">Chờ duyệt chi</td>', r: '<tr><td class="px-2 py-1 font-semibold text-emerald-700">Còn lại</td>', c: '<tr><td class="px-2 py-1 font-semibold text-slate-600">Lũy kế đến tháng (còn lại)</td>' };
+    var cumB = 0, cumS = 0;
+    var mp = child.monthsP || new Array(13).fill(0);
+    for (var m = 1; m <= 12; m++) {
+      cumB += child.monthsB[m] || 0; cumS += child.monthsS[m] || 0;
+      head += '<th class="px-1.5 py-1 text-right">T' + m + '</th>';
+      rows.b += '<td class="px-1.5 py-1 text-right">' + budgetMoneyHtml(child.monthsB[m]) + '</td>';
+      rows.s += '<td class="px-1.5 py-1 text-right">' + (child.monthsS[m] ? '<button type="button" class="br-link" onclick="event.stopPropagation();hubSetPanelTab(\'' + esc(child.code) + '\',\'spend\',' + m + ')">' + budgetSpendHtml(child.monthsS[m]) + '</button>' : budgetSpendHtml(0)) + '</td>';
+      rows.p += '<td class="px-1.5 py-1 text-right">' + budgetMoneyHtml(mp[m] || 0) + '</td>';
+      rows.r += '<td class="px-1.5 py-1 text-right ' + ((child.monthsB[m] - child.monthsS[m]) < 0 ? 'text-rose-600' : '') + '">' + budgetRemainHtml(child.monthsB[m], child.monthsS[m]) + '</td>';
+      rows.c += '<td class="px-1.5 py-1 text-right ' + (cumB - cumS < 0 ? 'text-rose-600' : '') + '">' + budgetRemainHtml(cumB, cumS) + '</td>';
+    }
+    head += '<th class="px-2 py-1 text-right">Năm</th></tr>';
+    rows.b += '<td class="px-2 py-1 text-right font-bold">' + budgetMoneyHtml(child.budget) + '</td></tr>';
+    rows.s += '<td class="px-2 py-1 text-right font-bold">' + budgetSpendHtml(child.spent) + '</td></tr>';
+    rows.p += '<td class="px-2 py-1 text-right font-bold">' + budgetMoneyHtml(child.pendingSpend || 0) + '</td></tr>';
+    rows.r += '<td class="px-2 py-1 text-right font-bold">' + budgetRemainHtml(child.budget, child.spent) + '</td></tr>';
+    rows.c += '<td class="px-2 py-1 text-right font-bold">' + budgetRemainHtml(cumB, cumS) + '</td></tr>';
+    body = '<div class="overflow-auto"><table class="w-full text-[10px] border-collapse min-w-[760px]"><thead class="text-slate-400">' + head + '</thead><tbody>' + rows.b + rows.s + rows.p + rows.r + rows.c + '</tbody></table></div>';
+  }
+  var plansNote = (child.plans || []).length ? '<div class="flex flex-wrap gap-1.5 mb-2">' + child.plans.map(function (p) {
+    return '<span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">' + esc(normProject(p.Project) === 'N/A' ? 'Chưa gán dự án' : normProject(p.Project)) + ' · ' + esc(getPlanAllocationLabel(p)) + (formatBudgetPeriod(p) ? ' · ' + esc(formatBudgetPeriod(p)) : '') + ' · ' + hubStatusBadge(p.Status) +
+      (p.Status === 'Rejected' && p.ReviewNote ? ' <span class="text-rose-700">' + esc(p.ReviewNote) + '</span>' : '') + (p.RequestNote ? ' · ' + esc(p.RequestNote) : '') + '</span>';
+  }).join('') + '</div>' : '<div class="text-[10px] text-slate-400 mb-2">Chưa ghi ngân sách cho mã này.</div>';
+  return '<div class="px-3 py-2 bg-slate-50 border-t border-slate-100"><div class="mb-2 flex items-center gap-1.5 flex-wrap">' + hubBrCodeChips(child) + '</div>' + plansNote + tabs + body + '</div>';
+}
+
+// ---------- B1-22: one search key per budget line (accent-free, code + FAST + name + group) ----------
+var hubSearchKeys = new WeakMap();
+function hubBudgetSearchKey(row) {
+  if (!row || typeof row !== 'object') return hubBrFold(row);
+  var hit = hubSearchKeys.get(row);
+  if (hit) return hit;
+  var fast = row.FastCode || row.fast || '';
+  var key = ' ' + hubBrFold([row.CatalogCode || row.Code || row.code, fast, row.Name || row.name, row.L2 || row.l2, hubBrFastName(fast)].join(' ')) + ' ';
+  hubSearchKeys.set(row, key);
+  return key;
+}
+function hubBudgetSearchHit(row, query) {
+  var q = hubBrFold(query);
+  if (!q) return true;
+  return hubBudgetSearchKey(row).indexOf(q) >= 0;
+}
+function hubBudgetRecentKey() { return 'ap-budget-recent:' + (window.hubActorId || currentUser || '') + ':' + (currentProjectFilter || ''); }
+function hubBudgetRecent() {
+  try { var list = JSON.parse(hubBrLocal(hubBudgetRecentKey()) || '[]'); return Array.isArray(list) ? list.slice(0, 5) : []; } catch (e) { return []; }
+}
+function hubBudgetRemember(code) {
+  if (!code) return;
+  var list = hubBudgetRecent().filter(function (c) { return c !== code; });
+  list.unshift(code);
+  hubBrLocal(hubBudgetRecentKey(), JSON.stringify(list.slice(0, 5)));
+}
+
+// ---------- B1-23: compact budget picker (one line per code, grouped by FAST, keyboard) ----------
+function hubRenderSpendBudgetList() {
+  var box = document.getElementById('act-budget-list');
+  if (!box) return;
+  var q = (document.getElementById('act-budget-search') || {}).value || '';
+  var known = budgetSpendKnown();
+  var spendMap = getSpendContext({ status: 'Approved' }).spendMap;
+  var month = resolveActualFormMonth();
+  var rows = approvedSpendPlans().filter(function (p) { return hubBudgetSearchHit(p, q); });
+  if (!rows.length) {
+    box.innerHTML = '<div class="text-[11px] text-slate-400 px-2 py-6 text-center">' + (q ? 'Không có mã khớp tìm kiếm.' : 'Chưa có ngân sách đã duyệt trong năm và dự án đang chọn.') + '</div>';
+    return;
+  }
+  var recent = q ? [] : hubBudgetRecent();
+  var groups = {};
+  rows.forEach(function (p) {
+    var g = String(p.FastCode || '').trim() || '__none';
+    (groups[g] = groups[g] || []).push(p);
+  });
+  var line = function (p) {
+    var key = spendPlanKey(p);
+    var on = key === actBudgetPickKey;
+    var yearBudget = getPlanAnnualAmount(p);
+    var yearSpent = known ? getSpentForPlan(p, spendMap) : 0;
+    var monthRemain = getPlanMonthBudget(p, month) - (known ? getMonthSpendForPlan(p, month, ['Approved']) : 0);
+    return '<button type="button" role="option" aria-selected="' + on + '" data-key="' + esc(key) + '" onclick="pickSpendBudget(this.getAttribute(\'data-key\'))" class="br-pick' + (on ? ' is-on' : '') + '">' +
+      '<span class="br-code-ns">' + esc(p.Code) + '</span><span class="br-pick-name" title="' + esc(hubBrPlanName(p)) + '">' + esc(hubBrPlanName(p)) + (currentProjectFilter ? '' : ' · ' + esc(normProject(p.Project))) + '</span>' +
+      '<span class="br-pick-num" title="Còn lại tháng T' + month + '"><small>T' + month + '</small> ' + (known ? esc(formatShort(monthRemain)) : 'chưa có') + '</span>' +
+      '<span class="br-pick-num ' + (known && yearBudget - yearSpent < 0 ? 'text-rose-600' : '') + '" title="Còn lại năm"><small>Năm</small> ' + (known ? esc(formatShort(yearBudget - yearSpent)) : 'chưa có') + '</span></button>';
+  };
+  var html = '';
+  if (recent.length) {
+    var recentRows = recent.map(function (code) { return rows.find(function (p) { return p.Code === code; }); }).filter(Boolean);
+    if (recentRows.length) html += '<div class="br-pick-head">Dùng gần đây</div>' + recentRows.map(line).join('');
+  }
+  Object.keys(groups).sort(function (a, b) { return a === '__none' ? 1 : b === '__none' ? -1 : a.localeCompare(b); }).forEach(function (g) {
+    var name = g === '__none' ? '' : hubBrFastName(g);
+    html += '<details class="br-pick-group" open><summary class="br-pick-head">' + (g === '__none' ? '<span class="text-rose-700">Chưa gán mã FAST</span>' : 'FAST ' + esc(g) + (name ? ' · ' + esc(name) : '')) + ' <span>(' + groups[g].length + ')</span></summary>' + groups[g].map(line).join('') + '</details>';
+  });
+  box.setAttribute('role', 'listbox');
+  box.setAttribute('aria-label', 'Mã ngân sách đã duyệt');
+  box.innerHTML = html;
+  if (!box.dataset.keys) {
+    box.dataset.keys = '1';
+    box.addEventListener('keydown', hubPickKeys);
+    var search = document.getElementById('act-budget-search');
+    if (search) search.addEventListener('keydown', hubPickKeys);
+  }
+}
+function hubPickKeys(e) {
+  if (['ArrowDown', 'ArrowUp', 'Enter'].indexOf(e.key) < 0) return;
+  var box = document.getElementById('act-budget-list');
+  if (!box) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll('.br-pick'));
+  if (!items.length) return;
+  var at = items.indexOf(document.activeElement);
+  if (e.key === 'Enter') {
+    if (at < 0) return;
+    e.preventDefault();
+    items[at].click();
+    var amount = document.getElementById('act-amount');
+    if (amount) amount.focus();
+    return;
+  }
+  e.preventDefault();
+  var next = e.key === 'ArrowDown' ? Math.min(items.length - 1, at + 1) : Math.max(0, at - 1);
+  items[next].focus();
+}
+function hubPickedBanner() {
+  var host = document.getElementById('act-picked');
+  if (!host) return;
+  var plan = actBudgetPickKey ? findSpendPlanByKey(actBudgetPickKey) : null;
+  if (!plan) { host.hidden = true; host.innerHTML = ''; return; }
+  hubBudgetRemember(plan.Code);
+  var known = budgetSpendKnown();
+  var remain = getPlanAnnualAmount(plan) - (known ? getSpentForPlan(plan, getSpendContext({ status: 'Approved' }).spendMap) : 0);
+  host.hidden = false;
+  host.innerHTML = '<span class="br-muted">Đang chọn:</span> <span class="br-code-ns">' + esc(plan.Code) + '</span>' + (plan.FastCode ? '<span class="br-code-fast">FAST ' + esc(plan.FastCode) + '</span>' : '<span class="br-code-nofast">Chưa gán FAST</span>') +
+    ' <span class="truncate">' + esc(hubBrPlanName(plan)) + '</span> <span class="br-muted">· Còn lại năm</span> <b class="' + (remain < 0 ? 'text-rose-600' : '') + '">' + (known ? esc(formatShort(remain)) : 'chưa có') + '</b>' +
+    ' <button type="button" class="br-link" onclick="hubChangePickedBudget()">Đổi</button>';
+}
+function hubChangePickedBudget() {
+  var panel = document.getElementById('act-budget-panel');
+  if (panel) panel.classList.remove('budget-picked');
+  var search = document.getElementById('act-budget-search');
+  if (search) { search.focus(); search.scrollIntoView({ block: 'nearest' }); }
+}
+
+// ---------- B1-27: expense request summary on the overview ----------
+function hubDashboardRequests() {
+  var host = document.getElementById('dash-requests');
+  if (!host) return;
+  var list = getFilteredActuals();
+  var now = new Date();
+  var thisMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  var pending = list.filter(function (a) { return a.Status === 'Pending'; });
+  var old = pending.filter(function (a) { var at = new Date(a.CreatedAt || ''); return !isNaN(at.getTime()) && (now - at) > 7 * 86400000; });
+  var approvedNow = list.filter(function (a) { return a.Status === 'Approved' && String(a.ReviewedAt || '').slice(0, 7) === thisMonth; });
+  var rejected = list.filter(function (a) { return a.Status === 'Rejected'; });
+  var sum = function (rows) { return rows.reduce(function (s, a) { return s + (Number(a.Amount) || 0); }, 0); };
+  var cell = function (chip, label, rows) {
+    return '<button type="button" class="br-kpi" onclick="hubOpenActualsChip(\'' + chip + '\')"><span>' + label + '</span> <b>' + rows.length + ' · ' + esc(formatShort(sum(rows))) + '</b></button>';
+  };
+  host.innerHTML = '<div class="br-h4">Yêu cầu chi</div><div class="br-kpis">' + cell('pending', 'Chờ duyệt', pending) + cell('approved', 'Đã duyệt tháng này', approvedNow) + cell('rejected', 'Bị trả lại', rejected) + cell('pending', 'Chờ quá 7 ngày', old) + '</div>';
+}
+
+// ---------- B1-28: glossary ----------
+function hubOpenGlossary() {
+  var rows = [
+    ['Ngân sách', 'Số đã duyệt cho mã trong năm tài chính.'],
+    ['Đã duyệt chi', 'Tổng các yêu cầu chi đã được duyệt.'],
+    ['Chờ duyệt chi', 'Yêu cầu chi đã gửi, chưa duyệt. Chưa trừ vào Còn lại.'],
+    ['Còn lại', 'Ngân sách đã duyệt trừ Đã duyệt chi.'],
+    ['Vượt ngân sách', 'Đã duyệt chi lớn hơn ngân sách của tháng hoặc của năm.'],
+    ['Mã NS', 'Mã ngân sách chi tiết dùng khi lập yêu cầu chi.'],
+    ['Mã FAST', 'Mã kế toán trên FAST; tổng các mã NS con bằng số của mã FAST.'],
+    ['Quỹ vận hành', 'Nguồn chi phí vận hành tòa nhà; các quỹ khác xem ở tab quỹ.']
+  ];
+  hubBrDialog({ title: 'Giải thích từ ngữ', html: '<dl class="br-glossary">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>', cancelLabel: 'Đóng' });
+}
+
+// ---------- B1-11/B1-17/B1-18: proposal sign-off details, project scope and FAST summary ----------
+function hubProposalKey() { return 'ap-proposal:' + (currentProjectFilter || 'all'); }
+function hubProposalSaved() {
+  try { var v = JSON.parse(hubBrLocal(hubProposalKey()) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
+}
+function hubOpenProposalDialog() {
+  var s = hubProposalSaved();
+  var fy = String(currentFiscalYear);
+  var field = function (id, label, value, type) {
+    return '<label class="br-field"><span>' + label + '</span><input id="' + id + '" class="br-input" type="' + (type || 'text') + '" value="' + esc(value || '') + '"></label>';
+  };
+  var to = Array.isArray(s.to) ? s.to : ['Ban Quản trị', 'Ban Quản lý'];
+  var toBox = function (name) { return '<label class="br-check"><input type="checkbox" name="br-to" value="' + esc(name) + '"' + (to.indexOf(name) >= 0 ? ' checked' : '') + '><span>' + esc(name) + '</span></label>'; };
+  var html = '<div class="br-form">' +
+    field('br-pp-no', 'Số văn bản', s.docNo || ('…/TT-NS-' + fy)) +
+    field('br-pp-place', 'Địa danh', s.place || '') +
+    field('br-pp-date', 'Ngày', s.date || hubLocalDate(), 'date') +
+    '<div class="br-field"><span>Kính gửi</span><div class="flex flex-wrap gap-3">' + toBox('Ban Quản trị') + toBox('Ban Quản lý') + toBox('Chủ đầu tư') + '</div>' +
+      '<input id="br-pp-to-other" class="br-input mt-1" placeholder="Nơi nhận khác (nếu có)" value="' + esc(s.toOther || '') + '"></div>' +
+    field('br-pp-preparer', 'Người lập', s.preparer || '') +
+    field('br-pp-accountant', 'Kế toán trưởng', s.accountant || '') +
+    field('br-pp-manager', 'Trưởng BQL', s.manager || '') +
+    field('br-pp-board', 'Đại diện BQT', s.board || '') +
+    '<div class="br-field"><span>Phạm vi</span><div class="flex flex-wrap gap-3">' +
+      '<label class="br-check"><input type="radio" name="br-pp-scope" value="year"' + (s.scope !== 'pending' ? ' checked' : '') + '><span>Toàn bộ năm</span></label>' +
+      '<label class="br-check"><input type="radio" name="br-pp-scope" value="pending"' + (s.scope === 'pending' ? ' checked' : '') + '><span>Chỉ phần đang chờ duyệt</span></label></div></div>' +
+    '<label class="br-check"><input type="checkbox" id="br-pp-empty"' + (s.includeEmpty ? ' checked' : '') + '><span>Kèm mã chưa có số</span></label>' +
+    '<p class="br-muted">Thông tin được nhớ theo dự án trên máy này.</p></div>';
+  hubBrDialog({
+    title: 'Thông tin trình ký', html: html, okLabel: 'Xuất PDF',
+    onOk: function (box) {
+      var val = function (id) { var el = box.querySelector('#' + id); return el ? el.value.trim() : ''; };
+      var picked = Array.prototype.slice.call(box.querySelectorAll('input[name="br-to"]:checked')).map(function (el) { return el.value; });
+      var scopeEl = box.querySelector('input[name="br-pp-scope"]:checked');
+      var emptyEl = box.querySelector('#br-pp-empty');
+      var opts = {
+        docNo: val('br-pp-no'), place: val('br-pp-place'), date: val('br-pp-date'), to: picked, toOther: val('br-pp-to-other'),
+        preparer: val('br-pp-preparer'), accountant: val('br-pp-accountant'), manager: val('br-pp-manager'), board: val('br-pp-board'),
+        scope: scopeEl ? scopeEl.value : 'year', includeEmpty: !!(emptyEl && emptyEl.checked)
+      };
+      hubBrLocal(hubProposalKey(), JSON.stringify(opts));
+      opts.toText = picked.concat(opts.toOther ? [opts.toOther] : []).join(' / ');
+      window.__hubProposalOpts = opts;
+      Promise.resolve(hubLegacyExportBudgetOfficialDoc()).finally(function () { window.__hubProposalOpts = null; hideLoading(); });
+    }
+  });
+}
+function hubProposalGroups(groups) {
+  var opts = window.__hubProposalOpts;
+  if (!opts) return groups;
+  var pendingMap = hubBrPendingSpendByCode();
+  return groups.map(function (g) {
+    var kids = g.children.filter(function (c) {
+      c.pendingSpend = (pendingMap[c.code] || [0])[0] || 0;
+      if (opts.scope === 'pending') return (c.pendingBudget || 0) > 0 || c.status === 'Pending';
+      return opts.includeEmpty || (Number(c.budget) || 0) > 0 || (Number(c.spent) || 0) > 0 || c.pendingSpend > 0 || (c.pendingBudget || 0) > 0;
+    });
+    var sum = hubBrSum(kids);
+    return Object.assign({}, g, { children: kids, budget: sum.budget, spent: sum.spent });
+  }).filter(function (g) { return g.children.length; });
+}
+function hubProposalChildren(d) {
+  var all = [];
+  (d.packs || []).forEach(function (p) { (p.groups || []).forEach(function (g) { all = all.concat(g.children || []); }); });
+  return all;
+}
+function hubFastCount(d) {
+  var set = new Set();
+  hubProposalChildren(d).forEach(function (c) { if (String(c.fast || '').trim()) set.add(String(c.fast).trim().toUpperCase()); });
+  return set.size;
+}
+function hubNoFastCount(d) {
+  return hubProposalChildren(d).filter(function (c) { return !String(c.fast || '').trim(); }).length;
+}
+function hubProposalFastAppendix(d, docNo) {
+  var kids = hubProposalChildren(d);
+  var groups = {};
+  kids.forEach(function (c) {
+    var f = String(c.fast || '').trim().toUpperCase() || '__none';
+    (groups[f] = groups[f] || []).push(c);
+  });
+  var keys = Object.keys(groups).sort(function (a, b) { return a === '__none' ? 1 : b === '__none' ? -1 : a.localeCompare(b); });
+  var money = function (n) { var v = Math.round(Number(n) || 0); return v ? formatDocMoney(v) : '0'; };
+  var total = hubBrSum(kids);
+  var rows = keys.map(function (k, i) {
+    var s = hubBrSum(groups[k]);
+    var none = k === '__none';
+    var pct = s.budget ? Math.round(s.spent / s.budget * 100) + '%' : '—';
+    return '<tr' + (none ? ' style="color:#b42318"' : '') + '><td class="c">' + (i + 1) + '</td><td class="c code">' + (none ? 'Chưa gán mã FAST' : esc(k)) + '</td><td>' + (none ? '(chưa gán mã FAST)' : esc(hubBrFastName(k))) + '</td>' +
+      '<td class="c">' + groups[k].length + '</td><td class="r">' + money(s.budget) + '</td><td class="r">' + money(s.spent) + '</td><td class="r">' + money(s.pendingSpend) + '</td><td class="r">' + money(s.budget - s.spent) + '</td><td class="c">' + pct + '</td></tr>';
+  }).join('') || '<tr><td colspan="9" class="c">Không có mã.</td></tr>';
+  return '<section class="page sheet-landscape" id="fast-summary"><h3 class="pl-title">PHỤ LỤC FAST</h3>' +
+    '<p class="pl-sub">TỔNG HỢP THEO MÃ FAST<br><span class="normal">Kèm theo Tờ trình số: ' + esc(docNo) + ' &nbsp;|&nbsp; Đơn vị tính: đồng &nbsp;|&nbsp; Số mỗi mã FAST là tổng các mã chi tiết thuộc mã đó</span></p>' +
+    '<table class="grid"><colgroup><col style="width:5%"><col style="width:12%"><col style="width:25%"><col style="width:8%"><col style="width:11%"><col style="width:11%"><col style="width:10%"><col style="width:11%"><col style="width:7%"></colgroup>' +
+    '<thead><tr><th>STT</th><th>Mã FAST</th><th>Tên FAST</th><th>Số mã chi tiết</th><th>NS năm</th><th>Đã duyệt chi</th><th>Chờ duyệt chi</th><th>Còn lại</th><th>% dùng</th></tr></thead><tbody>' + rows +
+    '<tr class="tot"><td colspan="3" class="r">Tổng cộng</td><td class="c">' + kids.length + '</td><td class="r">' + money(total.budget) + '</td><td class="r">' + money(total.spent) + '</td><td class="r">' + money(total.pendingSpend) + '</td><td class="r">' + money(total.budget - total.spent) + '</td><td></td></tr></tbody></table></section>';
+}
+
+// ---------- B1-25: import preview with "will write" and "errors" tabs, every error, error file ----------
+function hubImportPreviewTabs(card, preview, fileName) {
+  var rows = Array.isArray(preview.rows) ? preview.rows : [];
+  var errs = Array.isArray(preview.errors) ? preview.errors : [];
+  var warns = Array.isArray(preview.warnings) ? preview.warnings : [];
+  var spend = rows.some(function (r) { return /^\d{4}-\d{2}-\d{2}$/.test(String(r.years || '')); });
+  var note = document.createElement('p');
+  note.className = 'br-muted';
+  note.textContent = spend ? 'Cột Số tiền = tổng số nhập. Mỗi dòng ghi thành một yêu cầu chi chờ duyệt.' : 'Cột Số tiền = tổng số nhập; Sẽ ghi = sau khi nhân số tháng.';
+  card.appendChild(note);
+  var tabs = document.createElement('div');
+  tabs.className = 'br-tabs';
+  tabs.setAttribute('role', 'tablist');
+  var body = document.createElement('div');
+  body.className = 'br-import-body';
+  var esc3 = function (v) { return esc(v == null ? '' : String(v)); };
+  var money = function (v) { return v == null || v === '' ? '' : Number(v).toLocaleString('vi-VN'); };
+  var views = {
+    rows: function () {
+      if (!rows.length) return '<p class="br-muted">Chưa có dòng nào đạt.</p>';
+      return '<table class="br-table"><thead><tr><th>Dòng</th><th>Dự án</th><th>Mã NS</th><th>Mã FAST</th>' + (spend ? '<th>Ngày</th><th class="r">Số tiền</th>' : '<th>Kiểu</th><th class="r">Số tiền</th><th class="r">Sẽ ghi</th><th>Năm</th>') + '</tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td>' + esc3(r.row) + '</td><td>' + esc3(r.project) + '</td><td>' + esc3(r.code) + '</td><td>' + (r.fastCode ? esc3(r.fastCode) : '<span class="br-code-nofast">Chưa gán FAST</span>') + '</td>' +
+            (spend ? '<td>' + esc3(r.years) + '</td><td class="r">' + money(r.amount) + '</td>' : '<td>' + esc3(r.kind) + '</td><td class="r">' + money(r.amount) + '</td><td class="r">' + money(r.monthAmount) + '</td><td>' + esc3(r.years) + '</td>') + '</tr>';
+        }).join('') + '</tbody></table>';
+    },
+    errors: function () {
+      if (!errs.length) return '<p class="br-muted">Không có lỗi.</p>';
+      return '<table class="br-table"><thead><tr><th>Dòng</th><th>Cột</th><th>Giá trị</th><th>Cách sửa</th></tr></thead><tbody>' +
+        errs.map(function (e) { return '<tr><td>' + esc3(e.row || '—') + '</td><td>' + esc3(e.column) + '</td><td>' + esc3(e.value) + '</td><td>' + esc3(e.fix) + '</td></tr>'; }).join('') + '</tbody></table>';
+    },
+    warnings: function () {
+      return '<table class="br-table"><thead><tr><th>Dòng</th><th>Cột</th><th>Giá trị</th><th>Ghi chú</th></tr></thead><tbody>' +
+        warns.map(function (e) { return '<tr><td>' + esc3(e.row || '—') + '</td><td>' + esc3(e.column) + '</td><td>' + esc3(e.value) + '</td><td>' + esc3(e.fix) + '</td></tr>'; }).join('') + '</tbody></table>';
+    }
+  };
+  var list = [['rows', 'Sẽ ghi (' + rows.length + ')'], ['errors', 'Lỗi (' + errs.length + ')']];
+  if (warns.length) list.push(['warnings', 'Cảnh báo (' + warns.length + ')']);
+  var show = function (key) {
+    Array.prototype.forEach.call(tabs.children, function (b) { var on = b.getAttribute('data-key') === key; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+    body.innerHTML = views[key]();
+  };
+  list.forEach(function (item) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'br-tab';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('data-key', item[0]);
+    b.textContent = item[1];
+    b.onclick = function () { show(item[0]); };
+    tabs.appendChild(b);
+  });
+  if (errs.length) {
+    var dl = document.createElement('button');
+    dl.type = 'button';
+    dl.className = 'br-btn';
+    dl.textContent = 'Tải file lỗi';
+    dl.onclick = function () {
+      hubLoadVendorLibrary('XLSX', 'XLSX').then(function () {
+        var aoa = [['Sheet', 'Dòng', 'Cột', 'Giá trị', 'Lỗi / cách sửa']].concat(errs.map(function (e) { return [e.sheet || '', e.row || '', e.column || '', e.value || '', e.fix || '']; }));
+        var wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Lỗi');
+        XLSX.writeFile(wb, 'Loi_' + String(fileName || 'file').replace(/\.[^.]+$/, '') + '.xlsx');
+      }).catch(function () { showToast('Không tải được thư viện Excel.', 'error'); });
+    };
+    tabs.appendChild(dl);
+  }
+  card.appendChild(tabs);
+  card.appendChild(body);
+  show(errs.length ? 'errors' : 'rows');
+}
+
+// Detailed catalog codes that roll up to a FAST code (never inferred from names).
+function hubFastChildren(code) {
+  var want = String(code || '').trim().toUpperCase();
+  if (!want) return [];
+  return (catalogData || []).filter(function (c) {
+    var own = String(c.CatalogCode || c.Code || '').trim().toUpperCase();
+    return own !== want && String(c.FastCode || '').trim().toUpperCase() === want;
+  }).map(function (c) { return String(c.CatalogCode || c.Code); });
+}
+

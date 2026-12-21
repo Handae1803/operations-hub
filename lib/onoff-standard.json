@@ -1,0 +1,2766 @@
+{
+  "version": "PL1-V1",
+  "source": "AP_PL1_Lich ON-OFF chuan_V1.xlsx",
+  "sha256": "392e7d2a363ed40a653f892f0b4588126761d075e76cb39b3e2257f4197b5122",
+  "groups": [
+    {
+      "id": "CT",
+      "name": "CHIẾU SÁNG TRONG TÒA NHÀ"
+    },
+    {
+      "id": "SL",
+      "name": "SẢNH CHÍNH – LỄ TÂN"
+    },
+    {
+      "id": "NX",
+      "name": "MẶT NGOÀI – NHẬN DIỆN TÒA NHÀ"
+    },
+    {
+      "id": "CQ",
+      "name": "CẢNH QUAN – CHIẾU SÁNG NỘI KHU"
+    },
+    {
+      "id": "TI",
+      "name": "KHU TIỆN ÍCH"
+    },
+    {
+      "id": "TG",
+      "name": "ĐIỀU HÒA KHÔNG KHÍ – THÔNG GIÓ"
+    },
+    {
+      "id": "TM",
+      "name": "THANG MÁY – CỬA – BARRIER"
+    },
+    {
+      "id": "CN",
+      "name": "CẤP THOÁT NƯỚC"
+    },
+    {
+      "id": "PC",
+      "name": "PHÒNG CHÁY CHỮA CHÁY"
+    },
+    {
+      "id": "DN",
+      "name": "ĐIỆN & NGUỒN DỰ PHÒNG"
+    },
+    {
+      "id": "EL",
+      "name": "ĐIỆN NHẸ – AN NINH – ÂM THANH"
+    },
+    {
+      "id": "MT",
+      "name": "VỆ SINH MÔI TRƯỜNG – RÁC – CẢNH QUAN"
+    }
+  ],
+  "items": [
+    {
+      "code": "CT-01",
+      "name": "Chiếu sáng hầm – lối xe chạy, ram dốc",
+      "location": "Hầm B1, B2…",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "22:00–06:00 giữ 50% (bật luân phiên line, đổi line hằng tuần)",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Ram dốc, lối thoát nạn, sảnh thang hầm luôn sáng 100%; ghi nhận đèn hỏng theo trục/cột",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-02",
+      "name": "Chiếu sáng hầm – khu đỗ ô tô, xe máy",
+      "location": "Hầm B1, B2…",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "06:00–22:00 100%; 22:00–06:00 50%; khu ít xe dùng cảm biến chuyển động",
+      "mode": "Timer / Cảm biến",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Không để vùng tối quanh camera và lối đi bộ đến thang máy",
+      "priority": "B",
+      "group": "CT",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CT-03",
+      "name": "Đèn ốp tường hành lang tầng (trước căn hộ, sảnh thang)",
+      "location": "Tầng 1 → mái",
+      "on": "06:00",
+      "off": "23:00",
+      "saving": "23:00–06:00 giữ 1 line đèn (≈30%) cho an ninh",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "KHÔNG tắt toàn bộ hành lang ban đêm – cư dân về khuya phản ánh mất an toàn",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-04",
+      "name": "Đèn downlight hành lang tầng",
+      "location": "Tầng 1 → mái",
+      "on": "17:30",
+      "off": "22:00",
+      "saving": "Ban ngày tắt nếu đủ sáng tự nhiên; luân phiên line, sáng 50%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Đổi line luân phiên để các đèn hao mòn đều",
+      "priority": "B",
+      "group": "CT",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CT-05",
+      "name": "Sảnh thang máy các tầng",
+      "location": "Tầng 1 → mái",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "22:00–06:00 sáng 50%",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "Đèn hỏng tại sảnh thang tầng phải thay trong ngày",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-06",
+      "name": "Chiếu sáng cầu thang bộ thoát nạn",
+      "location": "Các lõi thang bộ",
+      "on": "24/24 (cảm biến)",
+      "off": "24/24 (cảm biến)",
+      "saving": "Cảm biến chuyển động: có người ON, không người OFF",
+      "mode": "Cảm biến",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3 (đi thử 1 trục/đêm, luân phiên)",
+      "note": "Cảm biến hỏng → thang bộ tối, nguy hiểm khi thoát nạn; ghi nhận ngay",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ],
+        "extra": "đi thử 1 trục/đêm, luân phiên"
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-07",
+      "name": "Đèn chiếu sáng sự cố (mắt ếch)",
+      "location": "Thang bộ, hành lang, khu công cộng",
+      "on": "Chờ (Standby)",
+      "off": "Chờ (Standby)",
+      "saving": "Không áp dụng",
+      "mode": "Auto",
+      "settings": "Khi mất điện sáng ≥ 2 giờ",
+      "operator": "Kỹ thuật",
+      "inspector": "QA/BQL",
+      "roundsText": "Hằng tháng",
+      "note": "Test nút nhấn hằng tháng; xả acquy 6 tháng/lần; đèn báo nạp phải sáng",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [],
+      "rule": {
+        "type": "monthly",
+        "day": 5
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-08",
+      "name": "Đèn EXIT / chỉ dẫn thoát nạn",
+      "location": "Phòng đệm, hành lang, hầm",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "KHÔNG được tắt",
+      "mode": "Auto",
+      "settings": "Khi mất điện sáng ≥ 2 giờ",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "Đèn EXIT tắt/mờ là lỗi PCCC – xử lý ngay",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CT-09",
+      "name": "Chiếu sáng phòng rác tầng",
+      "location": "Phòng rác các tầng",
+      "on": "Cảm biến",
+      "off": "Cảm biến",
+      "saving": "Cảm biến chuyển động",
+      "mode": "Cảm biến",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Vệ sinh",
+      "roundsText": "TT1",
+      "note": "Đèn tắt trong phòng rác gây phản ánh khi cư dân đổ rác tối",
+      "priority": "B",
+      "group": "CT",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CT-10",
+      "name": "Phòng kỹ thuật điện/nước tầng, hộp kỹ thuật",
+      "location": "Các tầng, mái",
+      "on": "OFF thường trực",
+      "off": "—",
+      "saving": "Chỉ bật khi thao tác, tắt khi rời phòng",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "Phòng kỹ thuật phải khóa; đèn sáng không người = quên tắt",
+      "priority": "C",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CT-11",
+      "name": "Nhà vệ sinh công cộng (sảnh, khối đế)",
+      "location": "Sảnh, khối đế",
+      "on": "06:00",
+      "off": "22:00",
+      "saving": "Cảm biến chuyển động",
+      "mode": "Cảm biến",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Vệ sinh",
+      "roundsText": "TT1, TT3",
+      "note": "Kiểm tra kèm vòi nước, giấy, mùi",
+      "priority": "B",
+      "group": "CT",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CT-12",
+      "name": "Phòng sinh hoạt cộng đồng / phòng họp cư dân",
+      "location": "Khối đế / tiện ích",
+      "on": "Theo lịch đăng ký",
+      "off": "≤ 15' sau khi kết thúc",
+      "saving": "Tắt đèn, ĐHKK ngay sau khi sử dụng hoặc không có người sử dụng",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "Đối chiếu sổ đăng ký sử dụng",
+      "priority": "B",
+      "group": "CT",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CT-13",
+      "name": "Văn phòng Ban Quản lý",
+      "location": "Văn phòng BQL",
+      "on": "07:30",
+      "off": "17:30 (giữ 1 line cho ca trực)",
+      "saving": "Tắt ĐHKK giờ nghỉ trưa nếu vắng người",
+      "mode": "Man",
+      "settings": "ĐHKK 26°C",
+      "operator": "Hành chính BQL",
+      "inspector": "Trưởng BQL",
+      "roundsText": "Cuối ngày",
+      "note": "Làm gương tiết kiệm điện",
+      "priority": "C",
+      "group": "CT",
+      "rounds": [],
+      "rule": {
+        "type": "daily",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CT-14",
+      "name": "Phòng trực an ninh / trung tâm điều khiển (FCC)",
+      "location": "Sảnh / hầm",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "Không áp dụng",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Mỗi ca",
+      "note": "Màn hình CCTV, tủ báo cháy luôn có người trực",
+      "priority": "A",
+      "group": "CT",
+      "rounds": [],
+      "rule": {
+        "type": "shift",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "SL-01",
+      "name": "Đèn hắt trần sảnh lễ tân, phòng chờ",
+      "location": "Sảnh G",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "23:00–05:30 sáng 50%",
+      "mode": "Man / Timer",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT2, TT3",
+      "note": "Sảnh là bộ mặt tòa nhà – không để đèn hỏng qua đêm",
+      "priority": "A",
+      "group": "SL",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "SL-02",
+      "name": "Đèn sảnh thang máy tầng G (downlight & đèn tường)",
+      "location": "Sảnh G",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "Sáng 100%",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "A",
+      "group": "SL",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "SL-03",
+      "name": "Đèn LED chùm trang trí sảnh",
+      "location": "Sảnh G",
+      "on": "17:30",
+      "off": "22:00",
+      "saving": "Lễ Tết: đến 23:00",
+      "mode": "Man / Timer",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "B",
+      "group": "SL",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "SL-04",
+      "name": "Đèn trang trí phòng thư / mailbox",
+      "location": "Sảnh G",
+      "on": "17:30",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT3",
+      "note": "",
+      "priority": "C",
+      "group": "SL",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "SL-05",
+      "name": "Màn hình LED / TV thông tin sảnh, thang máy",
+      "location": "Sảnh, cabin thang",
+      "on": "06:00",
+      "off": "22:00",
+      "saving": "Tắt ngoài giờ; cập nhật nội dung hằng tuần",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "BQL",
+      "roundsText": "TT1, TT3",
+      "note": "Màn hình đen/treo hình là lỗi hình ảnh – báo ngay",
+      "priority": "B",
+      "group": "SL",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "SL-06",
+      "name": "Cửa tự động / cửa xoay sảnh",
+      "location": "Sảnh G",
+      "on": "05:30 (mở tự động)",
+      "off": "23:00 (chuyển chế độ quẹt thẻ)",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1, TT3",
+      "note": "Kiểm tra cảm biến chống kẹp, khóa từ",
+      "priority": "A",
+      "group": "SL",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "SL-07",
+      "name": "Nhạc nền sảnh",
+      "location": "Sảnh G",
+      "on": "07:00",
+      "off": "21:00",
+      "saving": "Âm lượng cố định, nhỏ",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "BQL",
+      "roundsText": "TT3",
+      "note": "Không phát trước 07:00 / sau 21:00",
+      "priority": "C",
+      "group": "SL",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "NX-01",
+      "name": "Logo tòa nhà / logo dự án trên đỉnh tòa",
+      "location": "Mái / thân tòa",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "23:00 (Lễ Tết, sự kiện: 24:00)",
+      "saving": "Không giảm độ sáng khi đang bật",
+      "mode": "Timer + cảm biến quang",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2 (chụp ảnh xác nhận)",
+      "note": "Chụp ảnh logo gửi nhóm điều hành mỗi tối; chữ mất nét/chớp/tắt 1 phần = báo ngay (hình ảnh dự án)",
+      "priority": "A",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ],
+        "extra": "chụp ảnh xác nhận"
+      },
+      "locked": false,
+      "photo": true,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "NX-02",
+      "name": "Biển tên tòa nhà / biển tên dự án",
+      "location": "Cổng, sảnh, trước đài phun",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "22:00 (Lễ Tết: 23:00)",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Kiểm tra đủ chữ, không cháy bóng",
+      "priority": "A",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "NX-03",
+      "name": "Chiếu sáng façade / đèn hắt thân tòa",
+      "location": "Thân tòa",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "22:00",
+      "saving": "Lễ Tết: 23:00",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Đèn hắt lệch hướng chiếu vào căn hộ → cư dân phản ánh chói",
+      "priority": "B",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "NX-04",
+      "name": "Đèn Iconic / đèn pha sát",
+      "location": "Khu vực công cộng",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "",
+      "priority": "B",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "NX-05",
+      "name": "Đèn mái Canopy sảnh đón",
+      "location": "Sảnh đón xe",
+      "on": "17:45",
+      "off": "06:00",
+      "saving": "22:00–06:00 sáng 50% (sảnh đón xe đêm)",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "B",
+      "group": "NX",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "NX-06",
+      "name": "Đèn báo không (đèn báo độ cao)",
+      "location": "Mái, thân tòa",
+      "on": "18:00 (hoặc 24/24 theo cấp phép)",
+      "off": "06:00",
+      "saving": "KHÔNG được tắt trong khung yêu cầu",
+      "mode": "Auto / cảm biến quang",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Yêu cầu an toàn hàng không – đèn hỏng xử lý trong ngày",
+      "priority": "A",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "NX-07",
+      "name": "Đèn cổng chính / cổng chào khu đô thị",
+      "location": "Cổng chính",
+      "on": "17:45",
+      "off": "05:30",
+      "saving": "23:00–05:30 sáng 50%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Bộ mặt khu đô thị – ưu tiên xử lý",
+      "priority": "A",
+      "group": "NX",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "NX-08",
+      "name": "Đèn cổng phụ, chốt bảo vệ, barrier",
+      "location": "Các cổng, chốt",
+      "on": "17:45",
+      "off": "05:45",
+      "saving": "Sáng 100%, không giảm",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Chốt bảo vệ tối → mất khả năng nhận diện phương tiện",
+      "priority": "A",
+      "group": "NX",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "NX-09",
+      "name": "Pano, biển quảng cáo của CĐT / đối tác (nếu có)",
+      "location": "Ngoại khu",
+      "on": "18:00",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "BQL",
+      "roundsText": "TT2",
+      "note": "Chi phí điện theo hợp đồng khai thác (nếu có)",
+      "priority": "C",
+      "group": "NX",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CQ-01",
+      "name": "Đèn đường nội khu (cao áp / LED trụ)",
+      "location": "Đường nội bộ",
+      "on": "17:45",
+      "off": "05:30",
+      "saving": "23:00–05:00 sáng 50% hoặc bật xen kẽ",
+      "mode": "Timer / Astro",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT2, TT3",
+      "note": "Đèn đường do đơn vị khác quản lý: ghi rõ đầu mối phối hợp",
+      "priority": "A",
+      "group": "CQ",
+      "rounds": [
+        "TT1",
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CQ-02",
+      "name": "Đèn sân vườn, đèn nấm 0,8–1,2 m lối đi bộ",
+      "location": "Lối đi bộ",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "23:00",
+      "saving": "Sau 23:00 chỉ giữ lối đi chính",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "B",
+      "group": "CQ",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CQ-03",
+      "name": "Đèn trụ công viên 3,5 m",
+      "location": "Công viên các zone",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "05:30",
+      "saving": "22:00–05:30 sáng 30%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "A",
+      "group": "CQ",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CQ-04",
+      "name": "Đèn pha cột cao (≈ 25 m)",
+      "location": "Công viên, quảng trường",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "05:30",
+      "saving": "22:00–05:30 sáng 30%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "",
+      "priority": "B",
+      "group": "CQ",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CQ-05",
+      "name": "Đèn hắt gốc cây, đèn hắt tường cảnh quan",
+      "location": "Sân vườn tầng G",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Đèn âm đất ngập nước/vỡ kính → nguy cơ rò điện, xử lý ngay",
+      "priority": "C",
+      "group": "CQ",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CQ-06",
+      "name": "Đèn LED quấn cây tuyến đường",
+      "location": "Tuyến đường nội khu",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "21:00",
+      "saving": "Lễ Tết: 23:00",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Dây LED đứt/chập khi mưa → kiểm tra sau mưa",
+      "priority": "C",
+      "group": "CQ",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CQ-07",
+      "name": "Đèn trang trí công viên chủ đề, tiểu cảnh",
+      "location": "Công viên",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "",
+      "priority": "C",
+      "group": "CQ",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "CQ-08",
+      "name": "Đài phun nước – bơm & đèn",
+      "location": "Đài phun, tiểu cảnh",
+      "on": "07:00 / 17:30",
+      "off": "09:00 / 21:00",
+      "saving": "Không vận hành khi mưa to, gió lớn",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "Nước đục, rêu, bơm kêu → cư dân phản ánh; vệ sinh hồ hằng tuần",
+      "priority": "B",
+      "group": "CQ",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CQ-09",
+      "name": "Hồ cảnh quan / suối nhân tạo – bơm tuần hoàn, sục khí",
+      "location": "Hồ cảnh quan",
+      "on": "06:00 / 16:00",
+      "off": "08:00 / 17:30",
+      "saving": "Né giờ cao điểm giá điện 17:30–22:30",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Cảnh quan",
+      "roundsText": "TT1",
+      "note": "Theo dõi mùi, màu nước, cá chết",
+      "priority": "B",
+      "group": "CQ",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CQ-10",
+      "name": "Bờ kè, đường dạo ven hồ/sông, cầu đi bộ",
+      "location": "Ven hồ/sông",
+      "on": "17:45",
+      "off": "05:30",
+      "saving": "23:00–05:30 sáng 50%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Khu ven nước không được tối – rủi ro đuối nước",
+      "priority": "A",
+      "group": "CQ",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CQ-11",
+      "name": "Bãi đỗ xe ngoài trời",
+      "location": "Bãi xe ngoại khu",
+      "on": "17:45",
+      "off": "05:45",
+      "saving": "23:00–05:45 sáng 50%",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "A",
+      "group": "CQ",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CQ-12",
+      "name": "Hệ thống tưới cây tự động",
+      "location": "Thảm cỏ, cây xanh",
+      "on": "05:00 (mùa khô thêm 16:30)",
+      "off": "06:30 (17:15)",
+      "saving": "Né 17:30–22:30; không tưới khi mưa",
+      "mode": "Timer",
+      "settings": "Theo vùng tưới",
+      "operator": "Cảnh quan",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1",
+      "note": "Béc tưới phun vào lối đi giờ cư dân tập thể dục → chỉnh hướng/giờ",
+      "priority": "B",
+      "group": "CQ",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-01",
+      "name": "Hồ bơi – chiếu sáng (đèn bờ hồ, đèn âm nước)",
+      "location": "Hồ bơi",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "21:30 (30' sau giờ đóng cửa)",
+      "saving": "21:30–06:00 giữ đèn an ninh quanh hồ",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Cứu hộ / An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Đèn âm nước hỏng/rò điện → đóng hồ, khóa nguồn, xử lý ngay",
+      "priority": "A",
+      "group": "TI",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TI-02",
+      "name": "Hồ bơi – bơm lọc tuần hoàn",
+      "location": "Phòng máy hồ bơi",
+      "on": "06:00 / 14:00",
+      "off": "10:00 / 17:30",
+      "saving": "Né giờ cao điểm 17:30–22:30; có thể bù 22:30–24:00",
+      "mode": "Timer",
+      "settings": "Áp lực lọc theo thiết kế",
+      "operator": "Kỹ thuật",
+      "inspector": "Cứu hộ",
+      "roundsText": "TT1, TT2",
+      "note": "Đo Clo/pH tối thiểu 2 lần/ngày, công bố tại hồ",
+      "priority": "A",
+      "group": "TI",
+      "rounds": [
+        "TT1",
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TI-03",
+      "name": "Hồ bơi – châm hóa chất / bơm nhiệt (nếu có)",
+      "location": "Phòng máy hồ bơi",
+      "on": "Theo bơm lọc",
+      "off": "Theo bơm lọc",
+      "saving": "Liên động bơm lọc",
+      "mode": "Liên động",
+      "settings": "Clo 0,5–1,0 mg/L; pH 7,2–7,8 (theo QCVN hiện hành của dự án)",
+      "operator": "Kỹ thuật",
+      "inspector": "Cứu hộ",
+      "roundsText": "TT1",
+      "note": "",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-04",
+      "name": "Phòng Gym – chiếu sáng, ĐHKK",
+      "location": "Gym",
+      "on": "05:30",
+      "off": "22:00",
+      "saving": "ĐHKK tắt khi không người > 30'",
+      "mode": "Timer / Man",
+      "settings": "ĐHKK 25–26°C",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1, TT3",
+      "note": "Máy tập báo hỏng phải dán biển tạm ngưng trong ngày",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-05",
+      "name": "Phòng Gym – TV, âm thanh, nguồn máy chạy bộ",
+      "location": "Gym",
+      "on": "05:30",
+      "off": "22:00",
+      "saving": "Ngắt nguồn tổng sau giờ đóng cửa",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "",
+      "priority": "C",
+      "group": "TI",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "TI-06",
+      "name": "Sân Tennis / Pickleball / cầu lông ngoài trời",
+      "location": "Sân thể thao",
+      "on": "Theo đăng ký",
+      "off": "21:30",
+      "saving": "Chỉ bật khi có người chơi",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT3",
+      "note": "Không bật quá 21:30 – chói, ồn căn hộ tầng thấp",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-07",
+      "name": "Sân bóng đá mini / bóng rổ",
+      "location": "Sân thể thao",
+      "on": "17:30",
+      "off": "21:30",
+      "saving": "Chỉ bật khi có người chơi",
+      "mode": "Man / Timer",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT2, TT3",
+      "note": "",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-08",
+      "name": "Sân chơi trẻ em",
+      "location": "Khu vui chơi",
+      "on": "18:00 (T4–T9)\n17:30 (T10–T3)",
+      "off": "21:30",
+      "saving": "Sáng đủ toàn khu khi trẻ chơi",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT2",
+      "note": "TT1 kiểm tra thêm thiết bị trò chơi (ốc, mối hàn, sàn cao su)",
+      "priority": "A",
+      "group": "TI",
+      "rounds": [
+        "TT1",
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TI-09",
+      "name": "Khu BBQ",
+      "location": "Khu BBQ",
+      "on": "Theo đăng ký",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Lễ tân/CSKH",
+      "roundsText": "TT3",
+      "note": "Kiểm tra bếp/gas đã khóa sau sử dụng",
+      "priority": "C",
+      "group": "TI",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "TI-10",
+      "name": "Khu Yoga / thiền / vườn trên mái",
+      "location": "Sân thượng, vườn",
+      "on": "05:00",
+      "off": "21:30",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT3",
+      "note": "Khóa cửa sân thượng sau giờ đóng",
+      "priority": "C",
+      "group": "TI",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "TI-11",
+      "name": "Clubhouse / Kids club / thư viện",
+      "location": "Khối tiện ích",
+      "on": "08:00",
+      "off": "21:00",
+      "saving": "ĐHKK bật trước 15', tắt ngay sau đóng cửa",
+      "mode": "Timer / Man",
+      "settings": "ĐHKK 25–26°C",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-12",
+      "name": "Trạm sạc / khu để xe điện",
+      "location": "Hầm, bãi xe",
+      "on": "Chiếu sáng 24/24; sạc theo khung giờ dự án",
+      "off": "Theo quy định dự án",
+      "saving": "Không sạc ngoài khu vực, ngoài khung giờ cho phép",
+      "mode": "Auto / Man",
+      "settings": "Theo quy định PCCC xe điện hiện hành",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2, TT3",
+      "note": "Kiểm tra dây sạc, ổ cắm nóng, bình chữa cháy, camera",
+      "priority": "A",
+      "group": "TI",
+      "rounds": [
+        "TT2",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TI-13",
+      "name": "Phòng thay đồ, vệ sinh khu tiện ích",
+      "location": "Hồ bơi, Gym",
+      "on": "05:30",
+      "off": "22:00",
+      "saving": "Cảm biến chuyển động; quạt hút theo giờ mở cửa",
+      "mode": "Cảm biến",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Vệ sinh",
+      "roundsText": "TT1, TT3",
+      "note": "Sàn trơn, mùi hôi là lý do phản ánh phổ biến",
+      "priority": "B",
+      "group": "TI",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TI-14",
+      "name": "Tủ đồ thông minh, máy bán hàng tự động",
+      "location": "Sảnh, tiện ích",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Lễ tân/CSKH",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1",
+      "note": "",
+      "priority": "C",
+      "group": "TI",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "TG-01",
+      "name": "ĐHKK sảnh lễ tân, sảnh thang máy G",
+      "location": "Sảnh G",
+      "on": "06:00",
+      "off": "23:00",
+      "saving": "Cửa sảnh đóng kín khi chạy ĐHKK",
+      "mode": "Timer",
+      "settings": "25°C (thống nhất 1 mức)",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT3",
+      "note": "File gốc có 2 mức 23°C và 25°C – nên chốt 25°C",
+      "priority": "B",
+      "group": "TG",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TG-02",
+      "name": "ĐHKK / quạt cabin thang máy",
+      "location": "Cabin thang",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "Quạt, đèn cabin tự tắt khi thang chờ",
+      "mode": "Auto",
+      "settings": "25–27°C",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT2",
+      "note": "",
+      "priority": "B",
+      "group": "TG",
+      "rounds": [
+        "TT2"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT2"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TG-03",
+      "name": "ĐHKK phòng server / ELV / BMS / FCC",
+      "location": "Phòng kỹ thuật",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "Không áp dụng",
+      "mode": "Auto",
+      "settings": "22–24°C",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Mỗi ca",
+      "note": "Quá nhiệt → treo CCTV/BMS",
+      "priority": "A",
+      "group": "TG",
+      "rounds": [],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TG-04",
+      "name": "Quạt cấp gió tươi + hút thải tầng hầm",
+      "location": "Hầm",
+      "on": "Theo cảm biến CO + khung cố định 06:30–09:00, 16:30–20:00",
+      "off": "Theo cảm biến CO",
+      "saving": "Số quạt chạy theo thực tế",
+      "mode": "BMS / Auto",
+      "settings": "CO > 60 ppm chạy; CO < 30 ppm dừng",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "Hầm ngột, mùi khói xe là phản ánh thường gặp giờ cao điểm",
+      "priority": "A",
+      "group": "TG",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TG-05",
+      "name": "Quạt hút phòng điện, máy phát, trạm biến áp, buồng thang",
+      "location": "Hầm, mái",
+      "on": "Theo cảm biến nhiệt",
+      "off": "Theo cảm biến nhiệt",
+      "saving": "—",
+      "mode": "BMS / Auto",
+      "settings": "≥ 37°C chạy; ≤ 32°C dừng",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "",
+      "priority": "A",
+      "group": "TG",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TG-06",
+      "name": "Quạt hút mùi nhà rác tổng / phòng rác tầng",
+      "location": "Nhà rác, hành lang",
+      "on": "06:00 / 11:00 / 18:00",
+      "off": "08:00 / 13:00 / 21:00",
+      "saving": "Chạy thêm khi thu gom rác",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Vệ sinh",
+      "roundsText": "TT1",
+      "note": "Mùi rác lan hành lang → phản ánh ngay",
+      "priority": "B",
+      "group": "TG",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TG-07",
+      "name": "Quạt tăng áp cầu thang, tăng áp thang máy, hút khói",
+      "location": "Mái, hầm",
+      "on": "Thường trực AUTO",
+      "off": "—",
+      "saving": "TUYỆT ĐỐI không để OFF/MAN",
+      "mode": "Auto (liên động báo cháy)",
+      "settings": "Liên động tủ báo cháy",
+      "operator": "Kỹ thuật",
+      "inspector": "QA/BQL",
+      "roundsText": "Hằng tháng chạy thử",
+      "note": "Để MAN/OFF là vi phạm PCCC nghiêm trọng",
+      "priority": "A",
+      "group": "TG",
+      "rounds": [],
+      "rule": {
+        "type": "monthly",
+        "day": 5
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TG-08",
+      "name": "Gió tươi hành lang / thang máy",
+      "location": "Hành lang, cabin",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "",
+      "priority": "B",
+      "group": "TG",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TM-01",
+      "name": "Thang máy khách",
+      "location": "Các lõi thang",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "23:00–05:00: bật chế độ tiết kiệm (tắt đèn/quạt khi chờ). Chỉ cho 1 thang nghỉ luân phiên nếu lõi có ≥ 3 thang",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT3",
+      "note": "Thang dừng không báo trước → khiếu nại; phải có thông báo",
+      "priority": "A",
+      "group": "TM",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TM-02",
+      "name": "Thang chở hàng / thang PCCC",
+      "location": "Các lõi thang",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto / MAN",
+      "settings": "MAN khi vận chuyển hàng, trả AUTO ngay sau",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT3",
+      "note": "Quên trả AUTO → thang PCCC không về tầng khi có cháy",
+      "priority": "A",
+      "group": "TM",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "TM-03",
+      "name": "Thang cuốn (khối đế thương mại, nếu có)",
+      "location": "Khối đế",
+      "on": "08:00",
+      "off": "22:00",
+      "saving": "Chạy chậm khi không có người",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "TT1, TT3",
+      "note": "",
+      "priority": "B",
+      "group": "TM",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "TM-04",
+      "name": "Barrier, cổng tự động hầm xe",
+      "location": "Lối vào hầm, cổng",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Mỗi ca",
+      "note": "Barrier hỏng giờ cao điểm gây ùn xe → ưu tiên",
+      "priority": "A",
+      "group": "TM",
+      "rounds": [],
+      "rule": {
+        "type": "shift",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-01",
+      "name": "Bơm tăng áp tầng áp mái",
+      "location": "Phòng máy mái",
+      "on": "Auto",
+      "off": "Auto",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "1,45–2,0 bar (theo thiết kế)",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "Yếu áp các tầng trên cùng → phản ánh ngay",
+      "priority": "A",
+      "group": "CN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-02",
+      "name": "Bơm cấp nước sinh hoạt lên bể mái",
+      "location": "Hầm",
+      "on": "Auto (que/phao)",
+      "off": "Auto",
+      "saving": "Ưu tiên bơm đầy bể trước 17:30; hạn chế bơm 17:30–22:30",
+      "mode": "Auto",
+      "settings": "Mức bể theo thiết kế",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "",
+      "priority": "A",
+      "group": "CN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-03",
+      "name": "Bơm bể phốt / bơm nước thải trong tòa",
+      "location": "Hầm",
+      "on": "Auto (phao)",
+      "off": "Auto",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "Tràn bể → mùi, ngập hầm",
+      "priority": "A",
+      "group": "CN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-04",
+      "name": "Hệ thống xử lý nước thải (XLNT)",
+      "location": "Trạm XLNT",
+      "on": "Liên tục",
+      "off": "Liên tục",
+      "saving": "Máy thổi khí chạy luân phiên",
+      "mode": "Auto (phao)",
+      "settings": "Theo vận hành nhà thầu",
+      "operator": "Kỹ thuật / Nhà thầu",
+      "inspector": "QA/BQL",
+      "roundsText": "PM mỗi ca",
+      "note": "Theo quy định giám sát nhà thầu HTXLNT",
+      "priority": "A",
+      "group": "CN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-05",
+      "name": "Bơm thoát nước hố ga hầm / bơm nước mưa",
+      "location": "Hầm, ram dốc",
+      "on": "Auto (phao)",
+      "off": "Auto",
+      "saving": "Luôn sẵn sàng",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "PM mỗi ca; mùa mưa 2 lần/ca",
+      "note": "Bơm kẹt phao khi mưa lớn → ngập hầm",
+      "priority": "A",
+      "group": "CN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ],
+        "extra": "mùa mưa 2 lần/ca"
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "CN-06",
+      "name": "Máy nước nóng / bơm nhiệt khu tiện ích",
+      "location": "Phòng thay đồ",
+      "on": "05:00",
+      "off": "21:00",
+      "saving": "Tắt ngoài giờ mở cửa",
+      "mode": "Timer",
+      "settings": "55–60°C",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1",
+      "note": "",
+      "priority": "B",
+      "group": "CN",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "CN-07",
+      "name": "Đồng hồ nước & đồng hồ điện tổng – ghi chỉ số",
+      "location": "Phòng máy, tủ điện",
+      "on": "07:00 hằng ngày",
+      "off": "23:00 (đọc đối chiếu)",
+      "saving": "So chỉ số 23:00 với 05:00 để phát hiện rò rỉ/tiêu hao đêm",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Trưởng BP Kỹ thuật",
+      "roundsText": "TT1, TT3",
+      "note": "Tiêu thụ đêm tăng bất thường = rò rỉ / thiết bị quên tắt",
+      "priority": "B",
+      "group": "CN",
+      "rounds": [
+        "TT1",
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "PC-01",
+      "name": "Bơm chữa cháy (điện, diesel, bù áp)",
+      "location": "Phòng bơm PCCC",
+      "on": "Thường trực AUTO",
+      "off": "—",
+      "saving": "KHÔNG để MAN/OFF",
+      "mode": "Auto",
+      "settings": "≈ 5 bar (theo thiết kế)",
+      "operator": "Kỹ thuật",
+      "inspector": "QA/BQL",
+      "roundsText": "PM mỗi ca; chạy thử hằng tuần",
+      "note": "Ghi áp lực, mức dầu diesel, mức bể nước PCCC",
+      "priority": "A",
+      "group": "PC",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ],
+        "extra": "chạy thử hằng tuần"
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "PC-02",
+      "name": "Tủ trung tâm báo cháy",
+      "location": "Phòng FCC",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "KHÔNG tắt chuông / disable zone khi chưa có biên bản",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "An ninh / Kỹ thuật",
+      "inspector": "QA/BQL",
+      "roundsText": "Mỗi ca",
+      "note": "Ghi sổ mọi lỗi (fault) và báo động giả",
+      "priority": "A",
+      "group": "PC",
+      "rounds": [],
+      "rule": {
+        "type": "shift",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "PC-03",
+      "name": "Âm thanh công cộng (PA) – liên động báo cháy",
+      "location": "Hành lang, hầm",
+      "on": "Thường trực",
+      "off": "—",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "An ninh",
+      "roundsText": "Hằng tháng",
+      "note": "Test thông báo liên động hằng tháng, báo trước cư dân",
+      "priority": "A",
+      "group": "PC",
+      "rounds": [],
+      "rule": {
+        "type": "monthly",
+        "day": 5
+      },
+      "locked": true,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "DN-01",
+      "name": "Trạm biến áp, tủ hạ thế tổng (MSB)",
+      "location": "Trạm điện",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Trưởng BP Kỹ thuật",
+      "roundsText": "PM mỗi ca",
+      "note": "Đo nhiệt độ đầu cos, dòng 3 pha, cân pha",
+      "priority": "A",
+      "group": "DN",
+      "rounds": [
+        "PM"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "DN-02",
+      "name": "Máy phát điện dự phòng + ATS",
+      "location": "Phòng máy phát",
+      "on": "AUTO (ATS)",
+      "off": "—",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "Chạy thử không tải 15'/tuần",
+      "operator": "Kỹ thuật",
+      "inspector": "QA/BQL",
+      "roundsText": "Hằng tuần",
+      "note": "Mức dầu, acquy đề, nước làm mát",
+      "priority": "A",
+      "group": "DN",
+      "rounds": [],
+      "rule": {
+        "type": "weekly",
+        "weekday": 1
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "DN-03",
+      "name": "Tủ tụ bù",
+      "location": "Trạm điện",
+      "on": "Auto",
+      "off": "Auto",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "cos φ ≥ 0,9",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Hằng ngày",
+      "note": "cos φ thấp → bị tính tiền mua công suất phản kháng",
+      "priority": "B",
+      "group": "DN",
+      "rounds": [],
+      "rule": {
+        "type": "daily",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "DN-04",
+      "name": "UPS hệ ELV / BMS / CCTV",
+      "location": "Phòng server",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Hằng ngày",
+      "note": "",
+      "priority": "B",
+      "group": "DN",
+      "rounds": [],
+      "rule": {
+        "type": "daily",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "EL-01",
+      "name": "Hệ thống CCTV",
+      "location": "Toàn khu",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "Lưu trữ ≥ 30 ngày (theo quy định dự án)",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Mỗi ca",
+      "note": "Camera mất hình phải ghi nhận ngay, không chờ đến khi cần trích xuất",
+      "priority": "A",
+      "group": "EL",
+      "rounds": [],
+      "rule": {
+        "type": "shift",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "EL-02",
+      "name": "Kiểm soát ra vào (thẻ, khuôn mặt), intercom",
+      "location": "Sảnh, thang, hầm",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "—",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "An ninh",
+      "inspector": "Kỹ thuật",
+      "roundsText": "Mỗi ca",
+      "note": "",
+      "priority": "A",
+      "group": "EL",
+      "rounds": [],
+      "rule": {
+        "type": "shift",
+        "rounds": [
+          "TT1",
+          "TT2",
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "EL-03",
+      "name": "Âm thanh công cộng – nhạc nền, thông báo",
+      "location": "Hành lang, tiện ích",
+      "on": "07:00",
+      "off": "21:00",
+      "saving": "Thông báo thường chỉ phát 08:00–20:00, trừ khẩn cấp",
+      "mode": "Timer / Man",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "BQL",
+      "roundsText": "TT3",
+      "note": "Phát ngoài giờ là nguyên nhân khiếu nại tiếng ồn",
+      "priority": "B",
+      "group": "EL",
+      "rounds": [
+        "TT3"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT3"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "EL-04",
+      "name": "BMS / phần mềm giám sát",
+      "location": "Phòng FCC",
+      "on": "24/24",
+      "off": "24/24",
+      "saving": "Rà soát lịch timer trên BMS khớp bảng này mỗi tháng",
+      "mode": "Auto",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Trưởng BP Kỹ thuật",
+      "roundsText": "Hằng tháng",
+      "note": "",
+      "priority": "A",
+      "group": "EL",
+      "rounds": [],
+      "rule": {
+        "type": "monthly",
+        "day": 5
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 4
+    },
+    {
+      "code": "EL-05",
+      "name": "Wifi công cộng khu tiện ích",
+      "location": "Tiện ích",
+      "on": "05:30",
+      "off": "22:00",
+      "saving": "—",
+      "mode": "Timer",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Lễ tân/CSKH",
+      "roundsText": "TT1",
+      "note": "",
+      "priority": "C",
+      "group": "EL",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "MT-01",
+      "name": "Máy ép / máy nén rác",
+      "location": "Nhà rác tổng",
+      "on": "07:00 / 13:30",
+      "off": "11:00 / 17:00",
+      "saving": "Không vận hành 22:00–06:00 và 11:30–13:30",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Vệ sinh / Nhà thầu",
+      "inspector": "Kỹ thuật",
+      "roundsText": "TT1",
+      "note": "Tiếng ồn giờ nghỉ là nguồn khiếu nại",
+      "priority": "B",
+      "group": "MT",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    },
+    {
+      "code": "MT-02",
+      "name": "Đèn UV / máy khử mùi nhà rác",
+      "location": "Nhà rác",
+      "on": "Theo quạt hút",
+      "off": "Theo quạt hút",
+      "saving": "Liên động quạt hút",
+      "mode": "Liên động",
+      "settings": "–",
+      "operator": "Kỹ thuật",
+      "inspector": "Vệ sinh",
+      "roundsText": "TT1",
+      "note": "",
+      "priority": "C",
+      "group": "MT",
+      "rounds": [
+        "TT1"
+      ],
+      "rule": {
+        "type": "round",
+        "rounds": [
+          "TT1"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 72
+    },
+    {
+      "code": "MT-03",
+      "name": "Máy cắt cỏ, máy thổi lá (nhà thầu cảnh quan)",
+      "location": "Toàn khu",
+      "on": "08:00 / 14:00",
+      "off": "11:00 / 17:00",
+      "saving": "Không trước 07:30; Chủ nhật, lễ không trước 08:30",
+      "mode": "Man",
+      "settings": "–",
+      "operator": "Nhà thầu cảnh quan",
+      "inspector": "BQL",
+      "roundsText": "Hằng ngày",
+      "note": "Ồn sáng sớm cuối tuần → khiếu nại",
+      "priority": "B",
+      "group": "MT",
+      "rounds": [],
+      "rule": {
+        "type": "daily",
+        "rounds": [
+          "PM"
+        ]
+      },
+      "locked": false,
+      "photo": false,
+      "defaultApplicable": true,
+      "hours": 24
+    }
+  ],
+  "special": [
+    {
+      "name": "Lễ, Tết, sự kiện cộng đồng",
+      "items": "NX-01→NX-04, CQ-06, SL-03",
+      "instruction": "Logo, biển tên, façade, LED trang trí kéo dài đến 23:00–24:00; trang trí thêm theo kế hoạch sự kiện được duyệt.",
+      "approver": "Trưởng BQL",
+      "notice": "Thông báo cư dân về chương trình sự kiện (nếu có hoạt động)."
+    },
+    {
+      "name": "Đổi mùa (01/4 và 01/10)",
+      "items": "Chiếu sáng ngoài trời (NX, CQ, TI-01, TI-08)",
+      "instruction": "Chuyển giờ ON theo mùa (hè 18:00 / đông 17:30, phía Bắc lệch thêm nếu cần); Kỹ thuật cài lại timer/BMS, đối chiếu và ký xác nhận.",
+      "approver": "Trưởng BP Kỹ thuật",
+      "notice": "Bộ phận An ninh cập nhật giờ tuần tra TT2."
+    },
+    {
+      "name": "Giờ cao điểm giá điện 17:30–22:30 (T2–T7)",
+      "items": "CN-02, TI-02, CQ-09, CQ-12",
+      "instruction": "Không bơm đầy bể mái, lọc hồ bơi, tưới cây, bơm hồ cảnh quan trong khung này (trừ khi thiếu nước sinh hoạt).",
+      "approver": "Trưởng BP Kỹ thuật",
+      "notice": "—"
+    },
+    {
+      "name": "Mưa lớn, bão, triều cường, ngập",
+      "items": "CQ-05→CQ-08, CQ-12, TI-06→TI-09, CN-05",
+      "instruction": "Tắt đài phun, tưới, đèn âm đất/đèn trang trí ngoài trời; đóng sân thể thao, BBQ; trực bơm hố ga hầm 2 lần/ca, chuẩn bị bao cát/vách chắn ram dốc.",
+      "approver": "Trưởng BQL",
+      "notice": "Thông báo cư dân di dời xe khỏi khu vực trũng (nếu có nguy cơ)."
+    },
+    {
+      "name": "Mất điện lưới – chạy máy phát",
+      "items": "DN-02 và toàn bộ tải",
+      "instruction": "Ưu tiên tải: PCCC → thang máy (luân phiên) → bơm sinh hoạt → chiếu sáng hành lang, thang bộ, hầm → CCTV/kiểm soát ra vào. Cắt toàn bộ tải trang trí, logo, ĐHKK tiện ích.",
+      "approver": "Trưởng BP Kỹ thuật",
+      "notice": "Thông báo cư dân thời gian dự kiến có điện lại."
+    },
+    {
+      "name": "Có báo cháy / sự cố cháy",
+      "items": "TG-07, PC-01→PC-03, TM-02",
+      "instruction": "KHÔNG can thiệp tắt quạt tăng áp, hút khói, bơm chữa cháy; thang máy về tầng thoát nạn; thực hiện theo Phương án chữa cháy của cơ sở.",
+      "approver": "Chỉ huy chữa cháy tại chỗ",
+      "notice": "Phát thông báo PA theo kịch bản."
+    },
+    {
+      "name": "Bảo trì định kỳ, cắt điện/nước theo kế hoạch",
+      "items": "Theo hạng mục bảo trì",
+      "instruction": "Lập kế hoạch, khóa – treo thẻ (LOTO); khôi phục đúng chế độ AUTO sau bảo trì và ký xác nhận.",
+      "approver": "Trưởng BQL",
+      "notice": "Thông báo cư dân trước tối thiểu 24 giờ."
+    },
+    {
+      "name": "Yêu cầu tiết kiệm điện của cơ quan nhà nước / Giờ Trái Đất",
+      "items": "NX, CQ, SL-03",
+      "instruction": "Tắt chiếu sáng trang trí, logo theo khung yêu cầu; giữ nguyên chiếu sáng an ninh, an toàn.",
+      "approver": "Trưởng BQL",
+      "notice": "Thông báo cư dân hưởng ứng."
+    },
+    {
+      "name": "Nắng nóng cực đoan",
+      "items": "TG-01, TI-04, TI-11, TG-03",
+      "instruction": "Không hạ nhiệt độ ĐHKK dưới 25°C khu chung; tăng tần suất kiểm tra phòng điện, trạm biến áp, máy phát.",
+      "approver": "Trưởng BP Kỹ thuật",
+      "notice": "—"
+    }
+  ]
+}

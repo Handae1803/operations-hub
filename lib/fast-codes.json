@@ -1,0 +1,1105 @@
+{
+ "source": "Code list in Fast system.xls",
+ "groups": [
+  {
+   "code": "IN.BR",
+   "kind": "revenue",
+   "en": "BMB Income from residents",
+   "vi": "Thu từ cư dân"
+  },
+  {
+   "code": "IN.BS",
+   "kind": "revenue",
+   "en": "BMB Service Income",
+   "vi": "Thu phí dịch vụ"
+  },
+  {
+   "code": "IN.CS",
+   "kind": "revenue",
+   "en": "CS Contract Income",
+   "vi": "Thu từ hợp đồng bảo trì"
+  },
+  {
+   "code": "IN.FC",
+   "kind": "revenue",
+   "en": "Family Center",
+   "vi": "Family Center"
+  },
+  {
+   "code": "IN.HM",
+   "kind": "revenue",
+   "en": "Collection from Hi.Mart",
+   "vi": "Thu phí từ Hi.Mart"
+  },
+  {
+   "code": "IN.OI",
+   "kind": "revenue",
+   "en": "Other Income",
+   "vi": "Thu nhập khác"
+  },
+  {
+   "code": "IN.RA",
+   "kind": "revenue",
+   "en": "Collection from Raum",
+   "vi": "Thu phí từ nhà hàng Raum"
+  },
+  {
+   "code": "IN.RE",
+   "kind": "revenue",
+   "en": "Real Estate",
+   "vi": "Bất động sản"
+  },
+  {
+   "code": "IN.SH",
+   "kind": "revenue",
+   "en": "Solor heat system",
+   "vi": "Hệ thống năng lương mặt trời"
+  },
+  {
+   "code": "CF.AE",
+   "kind": "expense",
+   "en": "Management Expense",
+   "vi": "Chi Phí Quản Lý Chung"
+  },
+  {
+   "code": "CF.CS",
+   "kind": "expense",
+   "en": "Customer Service",
+   "vi": "Phí bảo trì"
+  },
+  {
+   "code": "CF.FM",
+   "kind": "expense",
+   "en": "Facilties / System / Equipment Management",
+   "vi": "Facilties / System / Equipment Management"
+  },
+  {
+   "code": "CF.MP",
+   "kind": "expense",
+   "en": "Man Power",
+   "vi": "Chi Phí Nhân Sự"
+  },
+  {
+   "code": "CF.MS",
+   "kind": "expense",
+   "en": "Office supplies",
+   "vi": "Vật tư, Công cụ, Dụng cụ"
+  },
+  {
+   "code": "CF.OE",
+   "kind": "expense",
+   "en": "Operation Expense",
+   "vi": "Chi Phí Hoạt Động"
+  },
+  {
+   "code": "CF.OS",
+   "kind": "expense",
+   "en": "Outsourced Services",
+   "vi": "Outsourced Services"
+  },
+  {
+   "code": "CF.OT",
+   "kind": "expense",
+   "en": "Other Expense Code",
+   "vi": "Other Expense Code"
+  },
+  {
+   "code": "CF.SE",
+   "kind": "expense",
+   "en": "Service Expense",
+   "vi": "Service Expense"
+  },
+  {
+   "code": "CF.SP",
+   "kind": "expense",
+   "en": "Solar Power",
+   "vi": "Năng Lượng Mặt Trời"
+  }
+ ],
+ "codes": [
+  {
+   "code": "IN.BR001",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect management fee",
+   "vi": "Thu phí quản lý",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR002",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect water fee",
+   "vi": "Thu tiền nước",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR003",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect monthly parking fee",
+   "vi": "Thu phí giữ xe tháng",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR004",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect daily parking fee",
+   "vi": "Thu phí giữ xe ngày",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR005",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Garbage collection fee",
+   "vi": "Thu tiền rác",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR006",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect electricity fee",
+   "vi": "Thu tiền điện",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR007",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect fee for making parking cards",
+   "vi": "Thu phí phát sinh làm thẻ xe",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR008",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect facility leasing fee",
+   "vi": "Thu phí cho thuê tiện ích",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR009",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect penalty",
+   "vi": "Thu phạt",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR010",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Deposit for construction",
+   "vi": "Thu tiền ký quỹ thi công",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR011",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect other service fee from residents",
+   "vi": "Thu phí dịch vụ khác từ cư dân",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR012",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Wrong collection from residents",
+   "vi": "Cư dân chuyển nhầm",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR013",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect monthly parking fee - Bicycle",
+   "vi": "Thu phí giữ xe tháng - Xe đạp",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR014",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect monthly parking fee - Motorbike",
+   "vi": "Thu phí giữ xe tháng - Xe máy",
+   "status": "1"
+  },
+  {
+   "code": "IN.BR015",
+   "group": "IN.BR",
+   "kind": "revenue",
+   "en": "Collect monthly parking fee - Car",
+   "vi": "Thu phí giữ xe tháng - Xe ô tô",
+   "status": "1"
+  },
+  {
+   "code": "IN.BS001",
+   "group": "IN.BS",
+   "kind": "revenue",
+   "en": "BMB service contract with owner",
+   "vi": "Hợp đồng dịch vụ với CĐT",
+   "status": "1"
+  },
+  {
+   "code": "IN.BS002",
+   "group": "IN.BS",
+   "kind": "revenue",
+   "en": "BMB other service fee from owner",
+   "vi": "Phí dịch vụ khác từ CĐT",
+   "status": "1"
+  },
+  {
+   "code": "IN.BS003",
+   "group": "IN.BS",
+   "kind": "revenue",
+   "en": "Leasing fee (advertisement, space, etc)",
+   "vi": "Phí cho thuê (quảng cáo, mặt bằng,…)",
+   "status": "1"
+  },
+  {
+   "code": "IN.BS004",
+   "group": "IN.BS",
+   "kind": "revenue",
+   "en": "Collect other service fee (commission, etc)",
+   "vi": "Phí dịch vụ khác (hoa hồng,…)",
+   "status": "1"
+  },
+  {
+   "code": "IN.BS005",
+   "group": "IN.BS",
+   "kind": "revenue",
+   "en": "Revenue from Artek",
+   "vi": "Thu tiền từ dịch vụ khai thác mạng viễn thông tại dự án",
+   "status": "1"
+  },
+  {
+   "code": "IN.CS001",
+   "group": "IN.CS",
+   "kind": "revenue",
+   "en": "Collect for project construction",
+   "vi": "Thu tiền thi công dự án",
+   "status": "1"
+  },
+  {
+   "code": "IN.FC001",
+   "group": "IN.FC",
+   "kind": "revenue",
+   "en": "Family Center service contract from owner",
+   "vi": "Hợp đồng dịch vụ Family Center với CĐT",
+   "status": "1"
+  },
+  {
+   "code": "IN.FC002",
+   "group": "IN.FC",
+   "kind": "revenue",
+   "en": "Family Center service fee from residents",
+   "vi": "Phí dịch vụ Family Center thu từ cư dân",
+   "status": "1"
+  },
+  {
+   "code": "IN.HM001",
+   "group": "IN.HM",
+   "kind": "revenue",
+   "en": "Collection from Hi.Mart",
+   "vi": "Doanh thu Hi.Mart",
+   "status": "1"
+  },
+  {
+   "code": "IN.OI001",
+   "group": "IN.OI",
+   "kind": "revenue",
+   "en": "Deposit interest",
+   "vi": "Lãi tiền gửi",
+   "status": "1"
+  },
+  {
+   "code": "IN.OI002",
+   "group": "IN.OI",
+   "kind": "revenue",
+   "en": "Donation",
+   "vi": "Từ thiện",
+   "status": "1"
+  },
+  {
+   "code": "IN.OI003",
+   "group": "IN.OI",
+   "kind": "revenue",
+   "en": "Other income",
+   "vi": "Thu khác",
+   "status": "1"
+  },
+  {
+   "code": "IN.RA001",
+   "group": "IN.RA",
+   "kind": "revenue",
+   "en": "Collection from Raum",
+   "vi": "Doanh thu nhà hàng Raum",
+   "status": "1"
+  },
+  {
+   "code": "IN.RE001",
+   "group": "IN.RE",
+   "kind": "revenue",
+   "en": "Sales commission",
+   "vi": "Hoa hồng bán hàng",
+   "status": "1"
+  },
+  {
+   "code": "IN.SH001",
+   "group": "IN.SH",
+   "kind": "revenue",
+   "en": "Solar heat system installment",
+   "vi": "Lắp đặt hệ thống năng lương mặt trời, MEP",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE01",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Legal advising, audit, etc",
+   "vi": "Phí dịch vụ chuyên môn (tư vấn luật, kiểm toán,…)",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE02",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Translation, notarization",
+   "vi": "Dịch thuật, công chứng",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE03",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Bank fee",
+   "vi": "Phí ngân hàng",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE04",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "VAT",
+   "vi": "Thuế GTGT",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE05",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "CIT",
+   "vi": "Thuế TNDN",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE06",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Other tax (license, etc)",
+   "vi": "Thuế, các loại phí khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE07",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Fixed asset investment, long-term allocation costs",
+   "vi": "Đầu tư TSCĐ, chi phí phân bổ dài hạn",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE08",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Loan interest",
+   "vi": "Lãi vay",
+   "status": "1"
+  },
+  {
+   "code": "CF.AE99",
+   "group": "CF.AE",
+   "kind": "expense",
+   "en": "Other administrative expenses",
+   "vi": "Chi phí quản lý khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS01",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Material Civil",
+   "vi": "Vật tư công tác civil",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS02",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Material MEP",
+   "vi": "Vật tư công tác điện",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS03",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Small equipment (machine etc)",
+   "vi": "Thiết bị nhỏ",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS04",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Subcontractor civil",
+   "vi": "Thầu phụ công tác civil",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS05",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Subcontractor MEP",
+   "vi": "Thầu phụ công tác điện",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS06",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Call Center Operation Cost",
+   "vi": "Trung tâm chăm sóc KH",
+   "status": "1"
+  },
+  {
+   "code": "CF.CS99",
+   "group": "CF.CS",
+   "kind": "expense",
+   "en": "Other customer service costs",
+   "vi": "Chi phí bảo trì khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM01",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "WWT (repairing,…)",
+   "vi": "Xử lý nước thải",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM02",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Swimming pool",
+   "vi": "Hồ bơi",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM03",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Fire protection and prevention",
+   "vi": "PCCC",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM04",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Generator system (oil, etc)",
+   "vi": "Hệ thống phát điện",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM05",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "E-parking",
+   "vi": "E-parking",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM06",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Electric system & accessories",
+   "vi": "Điện",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM07",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Water suppling system",
+   "vi": "Nước (valve, đồng hồ,…..)",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM08",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "CCTV system",
+   "vi": "Camera",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM09",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Renovation, defect, reparing work",
+   "vi": "Cải tạo, bảo trì, sữa chửa",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM10",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Elevator system (periodic maintainance, repairing service....)",
+   "vi": "Hệ thống thang máy (bảo dưỡng định kỳ, sửa chữa,...)",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM11",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Septic waste disposal cost",
+   "vi": "Hút hầm phân, bể tự hoại định kỳ",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM12",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Rainwater drainage system",
+   "vi": "Hệ thống thoát nước mưa",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM13",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Public light system",
+   "vi": "Hệ thống chiếu sáng công cộng",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM14",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Domestic water pump system",
+   "vi": "Hệ thống bơm nước sinh hoạt",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM15",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Lighting & Earthning Safety Certificate",
+   "vi": "Kiểm định chống sét (đo điện trở)",
+   "status": "1"
+  },
+  {
+   "code": "CF.FM99",
+   "group": "CF.FM",
+   "kind": "expense",
+   "en": "Other facilties / system / equipment management",
+   "vi": "Chi phí tiện ích, hệ thống và trang thiết bị khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP01",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Salary",
+   "vi": "Lương",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP02",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Insurance (health, social, etc)",
+   "vi": "Bảo hiểm bắt buộc (BHXH, BHYT, BHTN)",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP03",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Benefit",
+   "vi": "Thưởng",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP04",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Reward & bonus",
+   "vi": "Phúc lợi khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP05",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Union",
+   "vi": "Công đoàn",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP06",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Training, workshop, entertainment, appraisal",
+   "vi": "Đào tạo, chi phí tổ chức workshop, tiếp khách",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP07",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "PIT",
+   "vi": "Thuế TNCN",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP08",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Commission",
+   "vi": "Hoa hồng",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP09",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Visa, work permit",
+   "vi": "Visa, giấy phép lao động",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP10",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Recruitment",
+   "vi": "Tuyển dụng",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP11",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Salary partime",
+   "vi": "Lương partime",
+   "status": "1"
+  },
+  {
+   "code": "CF.MP99",
+   "group": "CF.MP",
+   "kind": "expense",
+   "en": "Other manpower cost",
+   "vi": "Chi phí nhân sự khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS01",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Equipment, material, furniture, technician tools",
+   "vi": "Trang thiết bị, vật tư, đồ nghề kỹ thuật",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS02",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Photo copy, printing, ink etc",
+   "vi": "Chi phí thuê máy photocopy, photocopy, in ấn",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS03",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Stationery",
+   "vi": "Văn phòng phẩm",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS04",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Drinking water, snack for Staff",
+   "vi": "Nước uống, chi phí ăn uống",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS05",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Food ingredients",
+   "vi": "Nguyên vật liệu",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS06",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Fuel",
+   "vi": "Nhiên liệu",
+   "status": "1"
+  },
+  {
+   "code": "CF.MS99",
+   "group": "CF.MS",
+   "kind": "expense",
+   "en": "Other office supplies",
+   "vi": "Dụng cụ văn phòng khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE01",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Water",
+   "vi": "Nước sinh hoạt",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE02",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Electricity",
+   "vi": "Điện",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE03",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Hotline, landline, internet",
+   "vi": "Điện thoại bàn, di động, internet",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE04",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Software, program",
+   "vi": "Phần mềm",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE05",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Medical",
+   "vi": "Y tế",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE06",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Business trip (air ticket, meals, hotel, etc)",
+   "vi": "Chi phí công tác",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE07",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Transportation (car, taxi, grab, etc)",
+   "vi": "Vận chuyển",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE08",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Rent office, rent domitory, management fee, etc",
+   "vi": "Chi phí thuê văn phòng",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE09",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Uniform, protection, etc",
+   "vi": "Chi phí đồng phục, dụng cụ bảo hộ",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE10",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Chi phí gas",
+   "vi": "Chi phí gas",
+   "status": "1"
+  },
+  {
+   "code": "CF.OE99",
+   "group": "CF.OE",
+   "kind": "expense",
+   "en": "Other operating cost (advertising, martketing)",
+   "vi": "Chi phí hoạt động khác (quảng cáo, marketing, thẻ xe, bảng hiệu...)",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS01",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Security",
+   "vi": "Bảo vệ",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS02",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Cleaning",
+   "vi": "Vệ sinh",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS03",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Garden care",
+   "vi": "Chăm sóc cảnh quan (nhân công, chi phí khác,…)",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS04",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Household, hazardous garbage",
+   "vi": "Rác thải sinh hoạt, nguy hại",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS05",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Yearly compulsory explosive & fire insurance",
+   "vi": "Bảo hiểm Cháy nổ bắt buộc",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS06",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "WWT operation (manpower, chemical, EIA yearly report)",
+   "vi": "Vận hành XLNT (nhân công, hóa chất, lập báo cáo)",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS07",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Pest control",
+   "vi": "Diệt côn trùng",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS08",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Construction (Subcontractor, DCT, etc)",
+   "vi": "Chi phí thầu phụ, tổ đội",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS09",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Management software (App, online payemnt.. )",
+   "vi": "Phần mềm quản lý vận hành",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS10",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Periodical Testing water",
+   "vi": "Chi phí kiểm định nước",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS11",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Cleaning Underground & Water Tank",
+   "vi": "Vệ sinh bể nước ngầm và bể chứa nước",
+   "status": "1"
+  },
+  {
+   "code": "CF.OS99",
+   "group": "CF.OS",
+   "kind": "expense",
+   "en": "Other outsourced service",
+   "vi": "Other outsourced services",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT01",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Internal transfer",
+   "vi": "Lưu chuyển tiền",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT02",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Captial contribution",
+   "vi": "Capital contribution",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT03",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Pay or receive on behalf",
+   "vi": "Thu hộ, chi hộ",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT04",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Commodity cancellation",
+   "vi": "Hủy hàng NVL",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT05",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Inventory difference",
+   "vi": "Chênh lệch kiểm kê",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT06",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "New store opening",
+   "vi": "NSO",
+   "status": "1"
+  },
+  {
+   "code": "CF.OT07",
+   "group": "CF.OT",
+   "kind": "expense",
+   "en": "Store closing",
+   "vi": "Đóng cửa hàng",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE01",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "RC Salary, fund return",
+   "vi": "Ban Quản Trị: lương, chi phí hoàn trả",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE02",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "Gift, entertainment, compensation, etc",
+   "vi": "Quà tặng, tiếp khách",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE03",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "Decoration, event by session",
+   "vi": "Trang trí, sự kiện tòa nhà",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE04",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "CSR (Donation, Covide-19 etc)",
+   "vi": "Trách nhiệm cộng đồng",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE05",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "Re-investment (event, program, facility, cleaning, repair etc as a re-investment)",
+   "vi": "Tái đầu tư",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE06",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "For site staff",
+   "vi": "Chi phí dưới dự án",
+   "status": "1"
+  },
+  {
+   "code": "CF.SE99",
+   "group": "CF.SE",
+   "kind": "expense",
+   "en": "Other service expense",
+   "vi": "Phí dịch vụ khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.SP01",
+   "group": "CF.SP",
+   "kind": "expense",
+   "en": "Material",
+   "vi": "Nguyên vật liệu",
+   "status": "1"
+  },
+  {
+   "code": "CF.SP02",
+   "group": "CF.SP",
+   "kind": "expense",
+   "en": "Labor",
+   "vi": "Nhân công",
+   "status": "1"
+  },
+  {
+   "code": "CF.SP03",
+   "group": "CF.SP",
+   "kind": "expense",
+   "en": "Other cost (MEP)",
+   "vi": "Chi phí khác",
+   "status": "1"
+  },
+  {
+   "code": "CF.SP04",
+   "group": "CF.SP",
+   "kind": "expense",
+   "en": "Subcon, Labor Civil",
+   "vi": "Thầu phụ, Nhân công Civil",
+   "status": "1"
+  },
+  {
+   "code": "CF.SP99",
+   "group": "CF.SP",
+   "kind": "expense",
+   "en": "Other costs",
+   "vi": "Chi phí khác",
+   "status": "1"
+  }
+ ]
+}

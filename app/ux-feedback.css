@@ -1,0 +1,69 @@
+/* Discoverable controls, keyboard focus, touch targets, and state feedback. */
+html { scroll-behavior: smooth; }
+button, select, a { touch-action: manipulation; }
+::selection { background: color-mix(in srgb, var(--pri) 20%, transparent); color: var(--tx); }
+:focus-visible { outline-width: 3px; outline-offset: 2px; }
+a:focus-visible { border-radius: 6px; }
+button:focus-visible { outline-color: var(--pri); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--pri); }
+.skip:focus-visible { top: 12px; box-shadow: var(--shadow-overlay); }
+.side-nav a:focus-visible { box-shadow: inset 0 0 0 2px var(--pri); }
+.nav-search:focus-within { border-color: var(--pri); }
+.nav-search input::-webkit-search-cancel-button, .directory-search input::-webkit-search-cancel-button { display: none; }
+.nav-no-results button { min-height: 32px; }
+.nav-no-results button:hover { text-decoration: underline; }
+.text-button { min-height: 32px; padding-inline: 5px; }
+.text-button:hover { color: var(--pri); text-decoration: underline; }
+.filter-chip { cursor: pointer; }
+.filter-chip:hover { border-color: var(--pri); }
+.directory-tabs button { cursor: pointer; }
+.directory-tabs button:focus-visible { outline-offset: -3px; }
+.directory-tabs-scroll { min-width: 44px; min-height: 44px; }
+.pin-button { min-width: 36px; min-height: 36px; }
+.pin-button:focus-visible { opacity: 1; }
+.module-row:focus-within { border-color: var(--pri); }
+.quick-links a:focus-visible { background: var(--pri2); }
+.recent-links a:focus-visible { color: var(--pri); text-decoration: underline; }
+.insights-refresh:active { transform: translateY(1px); }
+.insight-metric:active { transform: translateY(0); }
+.insight-signal:focus-visible { background: var(--pri2); }
+.today-item:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 14%, transparent); }
+.fnbar button:focus-visible, .tabs button:focus-visible { outline-offset: -3px; }
+.fnbar button.on, .tabs button.on { font-weight: 700; }
+.mobile-tab-picker select { cursor: pointer; }
+.primary, .secondary, .danger { transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast); }
+.primary:active, .secondary:active, .danger:active { transform: translateY(1px); }
+.primary:disabled, .secondary:disabled, .danger:disabled { box-shadow: none; }
+.primary[aria-busy="true"], .secondary[aria-busy="true"] { cursor: progress; }
+.field input, .labeled input, .labeled select, .labeled textarea { transition: border-color var(--motion-fast), box-shadow var(--motion-fast); }
+.field input:hover, .labeled input:hover, .labeled select:hover, .labeled textarea:hover { border-color: var(--pri); }
+[aria-invalid="true"]:focus-visible { outline-color: var(--bad); }
+.field-reason { font-weight: 600; }
+.file-pick:focus-within { border-color: var(--pri); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 12%, transparent); }
+.it:not(.static) { cursor: pointer; }
+.it:not(.static):focus-visible { outline-offset: -3px; }
+.ticket-items button { min-height: 58px; }
+.ticket-items button:focus-visible { background: var(--pri2); }
+.ticket-items button[aria-current] { font-weight: 600; }
+.report-period { min-height: 58px; }
+.report-period:focus-visible { border-color: var(--pri); }
+.permission-editor-group summary { min-height: 48px; }
+.permission-editor-group summary:focus-visible { outline-offset: -3px; }
+.access-table-wrap:focus-visible { outline-offset: 2px; }
+.patrol-export-preview .primary { min-width: 170px; }
+.quiet-btn:focus-visible { border-color: var(--pri); }
+.tabbar a:active, .tabbar button:active { background: var(--pri2); }
+.connection-warning { border-radius: 10px; }
+@media (pointer: coarse) {
+  .icon-button { min-width: 44px; min-height: 44px; }
+  .directory-tabs button { min-height: 48px; }
+  .fnbar button, .tabs button { min-height: 48px; }
+  .pin-button { min-width: 44px; min-height: 44px; }
+  .recent-links a { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .primary:active, .secondary:active, .danger:active, .insights-refresh:active { transform: none; }
+}
+/* Function-bar group label: reads as a section caption, not an unclickable tab. */
+.fnbar .fn-group > .fn-label { align-self: center; margin-right: 0; padding-right: 16px; border-right: 1px solid var(--line); color: var(--faint); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 16px; user-select: none; }

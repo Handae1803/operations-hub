@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules
+.next
+.next-*
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# Secrets: keep only the example file
+.env
+.env.*
+!.env.example
+
+# Local tooling and machine-specific state
+.vercel
+
+# Local data snapshots and backups (not source)
+data/catalog.json
+data/work.json
+backups/
+
