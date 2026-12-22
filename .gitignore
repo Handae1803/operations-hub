@@ -19,3 +19,6 @@ data/catalog.json
 data/work.json
 backups/
 
+
+# Supabase CLI state
+supabase/.temp/
