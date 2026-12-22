@@ -4,6 +4,8 @@ An internal management web app for a property management company that runs sever
 
 > Personal portfolio project. Company, building and people names are fictional; all data is demo data.
 
+The budget and receivables tables behind this hub are modeled into a tested data warehouse and Power BI dashboard in [property-finance-dwh](https://github.com/Handae1803/property-finance-dwh).
+
 ## Modules
 
 | Module | What it does |
